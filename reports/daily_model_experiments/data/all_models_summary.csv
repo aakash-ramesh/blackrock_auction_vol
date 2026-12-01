@@ -14,3 +14,8 @@ nn_mlp_tabular,16e  MLP on 61 features,Neural networks,0.4700433879189916,0.4248
 nn_cnn_lstm_sequence,"16e  CNN-inception-LSTM, history only",Neural networks,0.4850903704424252,0.4277195376538937,-0.0027900106238453737
 nn_cnn_lstm_hybrid,16e  CNN-inception-LSTM + features,Neural networks,0.4785358577215502,0.42452470054268143,-0.009344523344720357
 blend_hybrid_lgbm,16e  50/50 blend hybrid + LightGBM,Blend,0.4632972317254033,0.41839194506457233,-0.02458314934086725
+bias_rolling,16f  champion + rolling-mean bias,Stock bias,0.4628939007717436,0.4202528318194541,-0.02498648029452699
+bias_ewma,16f  champion + EWMA bias,Stock bias,0.4627140103995015,0.4196096851899625,-0.025166370666769078
+bias_kalman,16f  champion + Kalman bias,Stock bias,0.46271783808219763,0.4192818013048457,-0.025162542984072944
+lgbm_plus_kalman_bias,16g  + Kalman bias feature,Stock bias,0.4634986707253437,0.42342229225922245,-0.0243817103409269
+lgbm_plus_bias_features,16g  + all bias features,Stock bias,0.46258861029578585,0.4246366979073585,-0.025291770770484723

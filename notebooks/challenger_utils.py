@@ -158,9 +158,19 @@ def load_benchmark_predictions(year):
 
 
 def attach_extra(frame, extra_frame):
-    """Left-join date-level extra features (a DataFrame indexed by date) onto a panel frame."""
+    """Left-join extra features onto a panel frame, keeping the frame's row order.
+
+    Date-level features: a DataFrame indexed by date. Stock-level features: a DataFrame with
+    "date" and "permno" columns (one row per stock-day).
+    """
     if extra_frame is None:
         return frame
+    if "permno" in extra_frame.columns:
+        right = extra_frame.assign(_join_date=pd.to_datetime(extra_frame["date"]).astype("datetime64[ns]"))
+        right = right.drop(columns="date")
+        left = frame.assign(_join_date=pd.to_datetime(frame["date"]).astype("datetime64[ns]"))
+        merged = left.merge(right, on=["_join_date", "permno"], how="left", validate="many_to_one")
+        return merged.drop(columns="_join_date")
     extra_frame = extra_frame.copy()
     extra_frame.index = pd.to_datetime(extra_frame.index).astype("datetime64[ns]")
     left = frame.assign(_join_date=pd.to_datetime(frame["date"]).astype("datetime64[ns]"))
@@ -185,7 +195,7 @@ def prepare_tier(test_year, tier, extra=None):
     continuous = list(CONTINUOUS)
     if extra is not None:
         tune_extra, refit_extra = extra(test_year, "tune"), extra(test_year, "refit")
-        continuous += [c for c in tune_extra.columns if c not in continuous]
+        continuous += [c for c in tune_extra.columns if c not in continuous and c not in ("date", "permno")]
         tune, validation = attach_extra(tune, tune_extra), attach_extra(validation, tune_extra)
         refit = attach_extra(refit, refit_extra)
 
