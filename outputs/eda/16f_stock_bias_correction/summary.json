@@ -1,0 +1,42 @@
+{
+  "development_rmse_log": {
+    "rolling5_residual_auction_calendar_liquidity": 0.48788,
+    "lgbm_61_ratios_large_tuned": 0.46357,
+    "bias_rolling": 0.46289,
+    "bias_ewma": 0.46271,
+    "bias_kalman": 0.46272,
+    "bias_kalman_group": 0.46277,
+    "hindsight_kalman": 0.46254
+  },
+  "confirmation_rmse_log": {
+    "rolling5_residual_auction_calendar_liquidity": 0.44665,
+    "lgbm_61_ratios_large_tuned": 0.42417,
+    "bias_rolling": 0.42025,
+    "bias_ewma": 0.41961,
+    "bias_kalman": 0.41928,
+    "bias_kalman_group": 0.41924,
+    "hindsight_kalman": 0.41829
+  },
+  "mean_development_change_vs_champion": {
+    "bias_rolling": -0.00068,
+    "bias_ewma": -0.00086,
+    "bias_kalman": -0.00085,
+    "bias_kalman_group": -0.0008,
+    "hindsight_kalman": -0.00103
+  },
+  "passes_gate_vs_champion": [],
+  "best_honest_family": "bias_ewma",
+  "stock_year_variance_share": 0.0122,
+  "stock_bias_persistence": {
+    "2017": 0.329,
+    "2018": 0.376,
+    "2019": 0.385,
+    "2020": 0.437,
+    "2021": 0.433,
+    "2022": 0.34,
+    "2023": 0.316,
+    "2024": 0.356,
+    "2025": 0.577
+  },
+  "smoke_mode": false
+}

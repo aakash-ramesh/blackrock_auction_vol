@@ -89,6 +89,11 @@ outputs/eda/16b_catboost_challenger/predictions/
 outputs/eda/16b_catboost_challenger/combined/
 outputs/eda/16d_hmm_regime_features/predictions/
 outputs/eda/16e_sequence_neural_networks/predictions/
+# Row-level forecasts and the cached walk-forward error stream from Notebooks 16f-16h (about 250 MB).
+outputs/eda/16f_stock_bias_correction/predictions/
+outputs/eda/16f_stock_bias_correction/error_stream/
+outputs/eda/16g_stock_bias_features/predictions/
+outputs/eda/16h_refit_frequency_pilot/predictions/
 
 # IPython
 profile_default/

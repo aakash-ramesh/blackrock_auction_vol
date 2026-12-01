@@ -1,0 +1,35 @@
+{
+  "kalman_feature_settings": {
+    "q": 1e-05,
+    "p0": 0.005,
+    "clip": 1.0,
+    "skip_events": true,
+    "boundary": "carry"
+  },
+  "window_length_feature_added": true,
+  "control_matches_16a": 0.0,
+  "development_rmse_log": {
+    "rolling5_residual_auction_calendar_liquidity": 0.48788,
+    "lgbm_tuned_control": 0.46357,
+    "bias_ewma": 0.46271,
+    "lgbm_plus_kalman_bias": 0.4635,
+    "lgbm_plus_bias_features": 0.46259
+  },
+  "confirmation_rmse_log": {
+    "rolling5_residual_auction_calendar_liquidity": 0.44665,
+    "lgbm_tuned_control": 0.42417,
+    "bias_ewma": 0.41961,
+    "lgbm_plus_kalman_bias": 0.42342,
+    "lgbm_plus_bias_features": 0.42464
+  },
+  "mean_development_change_vs_champion": {
+    "bias_ewma": -0.00086,
+    "lgbm_plus_kalman_bias": -7e-05,
+    "lgbm_plus_bias_features": -0.00098
+  },
+  "passes_gate_vs_champion": [],
+  "passes_gate_vs_16f_best": [],
+  "best_16f_family": "bias_ewma",
+  "learned_trust_overall": 0.057593258147341175,
+  "smoke_mode": false
+}
