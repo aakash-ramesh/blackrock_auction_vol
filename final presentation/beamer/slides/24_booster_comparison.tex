@@ -1,0 +1,21 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{LightGBM, CatBoost and XGBoost: results}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=3.3cm,xmin=0.458,ymin=0.4,ymax=3.6,ytick={1,2,3},yticklabels={{XGBoost},{CatBoost},{LightGBM refit}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.473]
+\addplot[fill=Teal,draw=none] coordinates {(0.46402284,3) (0.46393848,2) (0.46665442,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\begin{center}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Model} & \textbf{Stock WAPE} & \textbf{2025 log RMSE}\\
+\midrule
+LightGBM & 34.86\% & 0.4222\\[0.15cm]
+CatBoost & 35.15\% & 0.4240\\[0.15cm]
+XGBoost & 35.10\% & 0.4265\\[0.15cm]
+\bottomrule
+\end{tabular}
+\end{center}
+\source{Source: fresh matched four-fold booster comparison. Same fitting rows, sources, preprocessing and forecast bounds.}
+\note{CatBoost depth 6/8 crossed with L2 3/10, learning rate .08. XGBoost four declared configurations vary depth, shrinkage and regularization. LightGBM reuses historically chosen eight-grid settings rather than rerunning its full search. CatBoost is ahead by only 0.000084, with higher WAPE; neither challenger passes replacement. The historical CatBoost result 0.46367 remains separately recorded. Suggested time: 50 seconds.}
+\end{frame}

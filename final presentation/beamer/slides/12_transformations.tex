@@ -1,0 +1,27 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Transformations and relative-activity ratios}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\textbf{Fitted within each historical window}\par\medskip
+\begin{itemize}\setlength{\itemsep}{0.5em}
+\item Log skewed nonnegative inputs.
+\item Clip at fitted predictor quantiles.
+\item Impute missing values and add flags.
+\item Encode categories and scale for ridge.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Three ratios added to the compact tree}\par
+\begin{align*}
+x_1&=\log\frac{1+A_{t-1}}{1+M_{20,t}}\\[0.15cm]
+x_2&=\log\frac{1+\overline A_{5,t}}{1+M_{20,t}}\\[0.15cm]
+x_3&=\log\frac{1+A_{t-1}}{1+M_{60,t}}
+\end{align*}
+\end{column}
+\end{columns}
+\medskip\lead{Every realized input ends at the preceding stock row}
+
+\source{Source: master research notebook 03 and daily preprocessing helpers.}
+\note{Predictor clipping uses historical 0.5 and 99.5 percentiles. Forecast clipping is separate, using label 0.1 and 99.9 percentiles. The three ratios are logged smoothed ratios, not simple raw ratios. Ridge can express a log ratio by differencing logged inputs. Explicit ratios help trees split on relative activity directly. Suggested time: 40 seconds.}
+\end{frame}

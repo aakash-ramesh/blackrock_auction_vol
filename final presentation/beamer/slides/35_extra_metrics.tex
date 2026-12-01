@@ -1,0 +1,19 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Appendix: additional metrics and aggregation}
+
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}X@{}}\toprule
+\textbf{Diagnostic}&\textbf{Interpretation}\\\midrule
+MAE in shares & Average absolute share miss per stock-day.\\[0.25cm]
+RMSE in shares & Strongly emphasizes the largest share misses.\\[0.25cm]
+Share $R^2$ & Squared-share error relative to an evaluation-sample constant mean.\\[0.25cm]
+Rank correlation & Rank association, including persistent differences in stock scale.\\[0.25cm]
+Forecast coverage & Valid forecasts divided by eligible observed labels.\\[0.25cm]
+Daily-total WAPE & Absolute errors after summing stocks within each date.\\\bottomrule\end{tabularx}
+\par\vspace{0.3cm}
+\textbf{Development aggregation:} calculate each annual metric first, then average 2022--2024 equally.\par\medskip
+\textbf{Bias:} opposite share errors can cancel. \textbf{Stock WAPE:} absolute errors cannot cancel.
+
+\source{Source: master research notebooks 04 and 08.}
+\note{Do not substitute mean daily WAPE or daily-total WAPE for stock WAPE. On an identical sample daily-total WAPE cannot exceed stock WAPE. Annual averaging differs from pooling all stock-days before computing a nonlinear metric. Suggested time: 0 seconds.}
+\end{frame}

@@ -1,0 +1,14 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{3. Problem-specific methods: splines}
+
+\small
+\[\widehat r_i=\alpha+\sum_j g_j(x_{ij})+z_i^\top\gamma,
+\qquad \delta_s=\frac{n_s}{n_s+k}\overline e_s\]
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=3.3cm,xmin=0.46,ymin=0.4,ymax=3.6,ytick={1,2,3},yticklabels={{Splines + shrunk stock effect},{Pooled cubic splines},{Verified compact LightGBM}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.494]
+\addplot[fill=Teal,draw=none] coordinates {(0.46941412,3) (0.48534635,2) (0.48525577,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\lead{Smooth effects help relative to ridge, but stock corrections add little}
+\source{Source: saved spline models reconstructed across all four evaluation years. Reference is the verified compact tree.}
+\note{Cubic B-splines use quantile-spaced knots; binary and categorical columns pass linearly. Search knots 4/6/8 and normalized ridge strengths 1e-5/1e-4/1e-3. Stock correction shrinkage searches 25/100/250 and is zero for unseen stocks. A paired log-MAE interval for adding stock effects includes zero. Historical source ridge discrepancies are not used to claim a precise matched ridge improvement. Suggested time: 50 seconds.}
+\end{frame}

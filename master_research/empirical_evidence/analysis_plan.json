@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "seed": 20261130,
+  "window": [
+    2017,
+    2025
+  ],
+  "periods": {
+    "early": [
+      2017,
+      2021
+    ],
+    "later": [
+      2022,
+      2025
+    ]
+  },
+  "disclosure": "Retrospective association study; later years were previously inspected in model research. No untouched holdout or causal identification.",
+  "outcomes": [
+    "log1p auction",
+    "log1p auction minus log1p strictly prior 20-row median",
+    "auction / positive CRSP daily volume (only 0<=fraction<=1)"
+  ],
+  "calendar_tests": [
+    "month end excluding quarter end",
+    "quarter end",
+    "monthly expiry excluding quarterly expiry",
+    "quarterly expiry",
+    "scheduled FOMC",
+    "early close"
+  ],
+  "factor_tests": [
+    "size",
+    "ADV20",
+    "turnover20",
+    "Amihud20",
+    "quoted spread lag1",
+    "volatility20",
+    "absolute return lag1",
+    "momentum20",
+    "abnormal volume lag1",
+    "auction lag1 relative to median20",
+    "same-day absolute return",
+    "same-day volume relative to ADV20"
+  ],
+  "inference": "Date is the inference unit. Calendar regressions use daily equal-stock outcomes, year-month and weekday effects and HAC standard errors. Factor tests use daily top-minus-bottom quintile contrasts with HAC. Benjamini-Hochberg within explicitly labelled families.",
+  "robustness": [
+    "early/later periods",
+    "exclude 2020",
+    "exclude short sessions",
+    "HAC 5/20/60",
+    "continuously covered 2022-25 stocks",
+    "month-end/quarter-end overlap controls"
+  ],
+  "limitations": [
+    "No passive ownership, index constituent changes, earnings dates, indicative auction prices, order imbalance or timestamped pre-close quotes.",
+    "Do not use same-day returns/volume as daily forecast inputs.",
+    "Supplied options flags identify calendar dates, not stock-specific optionability or hedger flows."
+  ]
+}

@@ -1,0 +1,22 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Project scope and objective}
+
+\textbf{Objective}\par\smallskip
+Estimate closing-auction liquidity to inform how much a trader can plan to execute at the close.
+\par\vspace{0.15cm}
+\small
+\renewcommand{\arraystretch}{1.25}
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sponsor mandate} & \textbf{Requested deliverable}\\\midrule
+Daily model & Predict end-of-day / closing-auction volume using information available through the previous close.\\[0.15cm]
+Intraday model & Update the daily forecast using information that arrives during the trading day.\\[0.15cm]
+Venue coverage & NYSE, Nasdaq, LSE, and ATS / dark pools in US or GB markets.\\[0.15cm]
+Research handoff & A findings report and Python code / notebooks to reproduce the analysis.\\\bottomrule
+\end{tabularx}
+\par\medskip
+\textbf{This presentation:} daily closing-auction volume for NYSE-primary US common stocks.
+
+\source{Source: BlackRock sponsor-brief excerpts supplied with the midterm materials.}
+\note{The sponsor screenshots distinguish a broad multi-venue mandate from what our available sources and completed modeling cover. Do not imply that Nasdaq, LSE or ATS/dark-pool models were implemented. The stated strategic benefit is to optimize execution at the close. Forecast accuracy supports that decision; this work does not demonstrate execution savings. Original screenshots: midterm presentation/sources/sponsor\_brief\_excerpt\_1.png and sponsor\_brief\_excerpt\_2.png. Suggested time: 35 seconds.}
+\end{frame}

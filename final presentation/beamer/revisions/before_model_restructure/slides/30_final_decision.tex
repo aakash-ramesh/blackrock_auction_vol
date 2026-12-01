@@ -1,0 +1,20 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{The daily model decision}
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Role} & \textbf{Selected model or evidence} & \textbf{Development log RMSE}\\
+\midrule
+Daily champion & Tuned 61-source LightGBM (published) & 0.4636\\[0.15cm]
+Fresh refit check & Same selected LightGBM recipe & 0.4640\\[0.15cm]
+Linear benchmark & Compact 58-source global ridge & 0.4876\\[0.15cm]
+Close challenger & CatBoost in fresh matched study & 0.4639\\[0.15cm]
+\bottomrule
+\end{tabular}
+\end{center}\medskip
+\textbf{Why this choice:} clear improvement from the compact tree through ratios, larger samples and tuning.\par\medskip
+\textbf{Research extensions:} event history for the champion; Tweedie for an aggregate-volume objective.
+
+\source{Source: consolidated daily-model results ledger. Rows retain their evidence type; this is a role summary, not one matched leaderboard.}
+\note{Published tuning metrics use source study summaries; original tuned row forecasts are absent in this checkout. The fresh selected-recipe LightGBM, CatBoost and XGBoost have full saved forecasts and verification. The authoritative ridge is .48764 rather than the slightly different .48788 local tuning-study reference. Preserve both numbers and their provenance. Suggested time: 50 seconds.}
+\end{frame}

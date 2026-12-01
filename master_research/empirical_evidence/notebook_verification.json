@@ -1,0 +1,20 @@
+{
+  "executed_code_cells": 15,
+  "total_cells": 38,
+  "notebook_errors": 0,
+  "notebook_sha256": "ad60ce9712677d2c929105051a409302ae5f47feb07f27fe05eabeadbb27d9bc",
+  "script_sha256": {
+    "research_auction_partial_associations.py": "09eb14a40829ab6260357d05c3230bbfbae77225cd4bb8fa5b88b2abc846259c",
+    "research_auction_relationships.py": "3c2f5baeb7b2f80e5874b80ab09ca1244b76919bcafde28812c7e6d3a8416282",
+    "research_auction_robustness.py": "5b7986fb332aef374a8b7a597d9e19a3f4388335e4ddcbb677ab7b0a16f1f9d0",
+    "validate_auction_empirical_statistics.py": "d2c95da4ad60fba9abaad854cd09797356bf29360defc2911c6ac769ebd328e6"
+  },
+  "statistical_validation_passed": true,
+  "figures_visually_reviewed": [
+    "calendar_and_concentration",
+    "factor_contrasts",
+    "event_windows",
+    "intraday_common_sample",
+    "fomc_overlap_robustness"
+  ]
+}

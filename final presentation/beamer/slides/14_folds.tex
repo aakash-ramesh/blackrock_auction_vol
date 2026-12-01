@@ -1,0 +1,21 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Chronological tuning, validation and refitting}
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{Forecast year} & \textbf{Tuning fit} & \textbf{Validation} & \textbf{Final refit}\\
+\midrule
+2022 & 2016--2020 & 2021 & 2017--2021\\[0.15cm]
+2023 & 2017--2021 & 2022 & 2018--2022\\[0.15cm]
+2024 & 2018--2022 & 2023 & 2019--2023\\[0.15cm]
+2025 & 2019--2023 & 2024 & 2020--2024\\[0.15cm]
+\bottomrule
+\end{tabular}
+\end{center}\small
+\textbf{Development:} 2022--2024. \quad\textbf{Retrospective confirmation:} 2025.\par\medskip
+\textbf{Challenger replacement:} at least 0.002 lower mean development log RMSE, no year more than 0.002 worse, and favorable paired log-MAE uncertainty.
+
+\source{Source: master research notebooks 04--06. All eligible test rows are scored. Earlier studies have documented rule variants.}
+\note{No random train-test split. The preceding year selects penalties, tree count and configurations; final refitting includes that year. Histories update during the forecast year but model parameters stay fixed. All years were already inspected; 2025 is not an untouched holdout. Ridge finalist selection uses a practical tie rule, while later challenger replacement has additional conditions. Some spline/tail gates also require no WAPE deterioration. Resampling methods differ by study. Suggested time: 65 seconds.}
+\end{frame}

@@ -1,0 +1,21 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Data sources}
+
+\fontsize{8.5}{10.5}\selectfont
+\renewcommand{\arraystretch}{1.18}
+\par\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Data table} & \textbf{Source} & \textbf{Period} & \textbf{Information carried}\\\midrule
+Auction daily & NYSE TAQ & 2015--2025 & Official closing-auction shares and price; historical auction activity.\\[0.12cm]
+Stock daily & CRSP & 2011--2025 & Daily volume, prices, returns, market capitalization and corporate-action fields.\\[0.12cm]
+Market daily & CRSP-derived & 2011--2025 & Market returns, volume, volatility and breadth.\\[0.12cm]
+Sector daily & CRSP-derived & 2011--2025 & Sector-level returns, activity and dispersion.\\[0.12cm]
+Event calendar & Project calendar & 2011--2025 & Month/quarter/year boundaries, expiry dates and short sessions.\\[0.12cm]
+Industry history & CRSP reference & 1969--2025 & Industry classification with validity intervals; joined to study dates.\\[0.12cm]
+Trade\newline checkpoints & NYSE TAQ & 2015--2025 & Cumulative and recent trading activity at five checkpoints; intraday work.\\[0.12cm]
+Source\newline anomalies & Supplied flags & 12 Aug 2019 & Identifies the date excluded because auction records are abnormally incomplete.\\\bottomrule
+\end{tabularx}
+
+\source{Source: source-file inventory and extraction documentation. Stock-level tables join on PERMNO and date.}
+\note{These are the eight directly read input tables documented in the raw-data audit. Source inventories and historical reference ranges are distinct from the modeling sample. Market and sector data are derived aggregates rather than independent exchange feeds. Industry-history coverage starts December 19, 1969, but only classifications valid on study dates enter the daily panel. Intraday checkpoint outcomes do not enter the prior-close daily model. Sources: midterm presentation/descriptive\_stats/tables/dataset\_inventory.csv and report.md; project data handoff. Suggested time: 30 seconds.}
+\end{frame}

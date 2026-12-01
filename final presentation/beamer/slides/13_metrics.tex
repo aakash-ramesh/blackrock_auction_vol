@@ -1,0 +1,20 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Model evaluation metrics}
+
+\small
+Let $e_i=\log(1+\widehat A_i)-\log(1+A_i)$.
+\medskip
+\renewcommand{\arraystretch}{1.15}
+\par\noindent\begin{tabularx}{\textwidth}{@{}p{2.0cm}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule\textbf{Metric} & \textbf{Definition} & \textbf{Why it suits this problem}\\\midrule
+Log RMSE & $\sqrt{n^{-1}\sum_i e_i^2}$ & Auction sizes span orders of magnitude. Proportional error lets small and large stocks contribute, while squaring penalizes serious relative misses.\\[0.22cm]
+Stock WAPE & $\sum_i|\widehat A_i-A_i|/\sum_i A_i$ & Execution planning concerns shares. This measures total absolute share error without unstable division by each tiny auction.\\[0.22cm]
+Aggregate bias & $\sum_i\widehat A_i/\sum_i A_i-1$ & Persistent over- or underprediction misstates total available liquidity, even when other errors look acceptable.\\[0.22cm]
+Log MAE & $n^{-1}\sum_i|e_i|$ & A less outlier-sensitive companion checks whether gains are broad and supports paired uncertainty comparisons.\\\bottomrule
+\end{tabularx}
+\par\medskip
+\textbf{Primary selection:} log RMSE. Report WAPE and bias alongside it.
+
+\source{Source: model-evaluation specifications. Development metrics average 2022--2024 annual values equally.}
+\note{Raw-share MAE/RMSE, R-squared, rank correlation and coverage remain in the appendix. A pure share-RMSE objective can be dominated by the largest auctions, while MAPE gives unstable weights to tiny realized volumes. WAPE still emphasizes larger share errors by design. Bias permits cancellation, so it cannot replace WAPE. Log MAE uncertainty and the primary log RMSE practical threshold are deliberately different diagnostics. Suggested time: 50 seconds.}
+\end{frame}

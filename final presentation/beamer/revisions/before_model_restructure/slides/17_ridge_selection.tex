@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Selecting the compact global ridge}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=11.7cm,height=4.4cm,xmin=0.48,ymin=0.4,ymax=7.6,ytick={1,2,3,4,5,6,7},yticklabels={{Recent-weighted full, 99},{Full residual, 99},{Compact + liquidity, 58},{Auction + calendar, 42},{Rolling 3y, residual, 99},{Rolling 5y, log level, 99},{Expanding, log level, 99}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.505]
+\addplot[fill=Teal,draw=none] coordinates {(0.49897713,7) (0.49609171,6) (0.49220277,5) (0.49058764,4) (0.48764270,3) (0.48710268,2) (0.48676537,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\small\color{Teal}Compact ridge: 0.48764. Best larger model: 0.48677. Gap: 0.00088.
+\source{Source: global ridge finalist study. Within 0.002 of best, prefer fewer source features.}
+\note{The 58-source auction/calendar/liquidity model is within the practical tie range, so it becomes the frozen linear benchmark. The 42-source auction/calendar model falls outside that range. Rolling versus expanding, residual versus level, recent weights and broader inputs were compared. Fewer features is a tie-break, not a claim that the compact model has the lowest numerical score. Suggested time: 45 seconds.}
+\end{frame}

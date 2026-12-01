@@ -1,0 +1,38 @@
+number,file,title,suggested_seconds,section,chapter
+1,01_opening.tex,Closing-Auction Volume Forecasting,15,main,Opening
+2,02_opening.tex,Project scope and objective,35,main,Opening
+3,03_opening.tex,Data sources,30,main,Opening
+4,04_opening.tex,Auction volume distribution,30,main,Opening
+5,05_opening.tex,Missing values and data treatment,35,main,Opening
+6,06_opening.tex,Literature review: auction concentration,40,main,Opening
+7,07_literature.tex,Literature review: calendar effects,40,main,Opening
+8,08_target.tex,Target variable exploration,55,main,Opening
+9,09_target_comparison.tex,Target variable comparison,45,main,Opening
+10,10_feature_families.tex,Feature engineering: compact inputs,45,main,Opening
+11,11_calendar.tex,Feature engineering: broader inputs and ratios,40,main,Opening
+12,12_transformations.tex,Transformations and relative-activity ratios,40,main,Opening
+13,13_metrics.tex,Model evaluation metrics,50,main,Opening
+14,14_folds.tex,"Chronological tuning, validation and refitting",65,main,Opening
+15,15_ridge_model.tex,1. Ridge: model specification,40,main,Ridge and specification
+16,16_baselines.tex,Ridge: historical baselines,35,main,Ridge and specification
+17,17_ridge_selection.tex,Ridge: specification exploration,45,main,Ridge and specification
+18,18_segmentation.tex,Ridge: global and segmented models,40,main,Ridge and specification
+19,19_ridge_importance.tex,Ridge: coefficients and variable interpretation,40,main,Ridge and specification
+20,20_tree_methods.tex,2. Tree methods,45,main,Tree methods
+21,21_lightgbm_development.tex,LightGBM: development and specification,55,main,Tree methods
+22,22_tree_tuning.tex,Tree methods: chronological tuning,50,main,Tree methods
+23,23_tree_importance.tex,Tree methods: variable importance,35,main,Tree methods
+24,24_booster_comparison.tex,"LightGBM, CatBoost and XGBoost: results",50,main,Tree methods
+25,25_booster_years.tex,Tree methods: results by year,45,main,Tree methods
+26,26_splines.tex,3. Problem-specific methods: splines,50,main,Splines and tail mixture
+27,27_tail_mixture.tex,Problem-specific methods: tail-aware mixture,55,main,Splines and tail mixture
+28,28_hmm_motivation.tex,4. HMM regimes: motivation and construction,50,main,HMM regimes
+29,29_hmm_results.tex,HMM regimes: forecast results,45,main,HMM regimes
+30,30_final_decision.tex,Daily model selection,50,main,Conclusion
+31,31_forecast_example.tex,Daily forecasts and remaining spike errors,40,main,Conclusion
+32,32_conclusion.tex,Daily-model conclusions and handoff,40,main,Conclusion
+33,33_neural_appendix.tex,Appendix: neural models and the fixed blend,0,appendix,Appendix
+34,34_search_appendix.tex,Appendix: tuning budgets and model settings,0,appendix,Appendix
+35,35_extra_metrics.tex,Appendix: additional metrics and aggregation,0,appendix,Appendix
+36,36_limitations.tex,Appendix: evidence and uncertainty limits,0,appendix,Appendix
+37,37_references.tex,Appendix: references and project evidence,0,appendix,Appendix

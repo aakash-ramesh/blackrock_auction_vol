@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Ridge: historical baselines}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=4cm,xmin=0.4,ymin=0.4,ymax=5.6,ytick={1,2,3,4,5},yticklabels={{Initial global ridge},{Previous auction},{5-row average},{60-row median},{20-row median with fallback}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.05,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.77]
+\addplot[fill=Teal,draw=none] coordinates {(0.62113569,5) (0.62872615,4) (0.69825359,3) (0.71392039,2) (0.50039544,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\lead{Learned adjustments add signal beyond a trailing historical level}
+\source{Source: historical baseline annual files, recomputed as equal-year 2022--2024 averages. Rule coverage differs.}
+\note{The initial global ridge uses 99 sources and direct log level; it is not the final compact ridge. Unfallbacked historical rules are scored on available rows, while the fallback median and ridge cover the eligible universe. Therefore the unfallbacked rule comparisons also reflect slight sample differences. All headline baseline metrics are development-only despite some original tables averaging four years. Suggested time: 35 seconds.}
+\end{frame}

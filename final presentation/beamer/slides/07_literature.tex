@@ -1,0 +1,21 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Literature review: calendar effects}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.40\textwidth}
+\small\textbf{Published finding}\par\medskip
+NYSE Research (2024) reports larger closing-auction fractions around quarterly options expiry and major index rebalances.\par\bigskip
+\textbf{Our evidence}\par\medskip
+Auction concentration is higher on month-end, quarter-end and quarterly-expiry dates.
+\end{column}
+\begin{column}{0.57\textwidth}
+\begin{tikzpicture}\begin{axis}[deck,width=7.5cm,height=4.0cm,ybar,bar width=9pt,ymax=45,xtick={0,1,2},xticklabels={Month-end,Quarter-end,Quarterly expiry},xticklabel style={font=\tiny},ylabel={Auction fraction (\%)},legend style={font=\tiny,draw=none,at={(0.5,-0.2)},anchor=north,legend columns=-1}]
+\addplot[fill=Muted!55,draw=none] coordinates {(0,11.401398) (1,11.468820) (2,11.236681)};\addlegendentry{Other dates}
+\addplot[fill=Teal,draw=none] coordinates {(0,16.873160) (1,18.177821) (2,32.525332)};\addlegendentry{Event dates}
+\end{axis}\end{tikzpicture}
+\end{column}\end{columns}
+\medskip\textbf{Model implication:} include known calendar flags and test historical event-response features.
+
+\source{Sources: NYSE Research, 16 September 2024; project calendar comparisons, 2017--2025.}
+\note{Each event uses its own complement as control. Month-end here excludes quarter-end; quarter-end is separate. Quarterly expiry can overlap the other calendar categories. These are unadjusted descriptive means of daily equal-stock fractions, not causal estimates or verified index-rebalance effects. The separate adjusted project regressions retain positive associations. No expiry date is silently relabeled a rebalance. Source: master\_research/empirical\_evidence/calendar\_raw\_annual.csv. Literature: https://www.nyse.com/data-insights/nyse-introduces-daily-us-equity-market-statistics-report . Suggested time: 40 seconds.}
+\end{frame}

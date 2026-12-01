@@ -1,0 +1,23 @@
+% Model chapter revision. Edit this frame directly.
+\begin{frame}{Ridge: coefficients and variable interpretation}
+\begin{center}\begin{tikzpicture}\begin{axis}[deck,width=12cm,height=4cm,xmin=-0.8,xmax=1.9,ymin=0.4,ymax=6.6,ytick={1,...,6},yticklabels={{20-row mean dollar volume},{5-row mean auction},{Previous auction},{Early close},{Month-end},{Quarterly options expiry}},ymajorgrids=false,xmajorgrids=true,xlabel={Coefficient in transformed inputs},xtick={-0.5,0,0.5,1,1.5}]
+\addplot[Muted,dashed] coordinates {(0,0.4)(0,6.6)};
+\addplot[Teal,thick] coordinates {(1.6100937,6)(1.6229275,6)};
+\addplot[only marks,Teal,mark=*,mark size=2.5pt] coordinates {(1.6185868,6)};
+\addplot[Teal,thick] coordinates {(0.7010388,5)(0.7254675,5)};
+\addplot[only marks,Teal,mark=*,mark size=2.5pt] coordinates {(0.7105293,5)};
+\addplot[Teal,thick] coordinates {(-0.6403203,4)(-0.5031148,4)};
+\addplot[only marks,Teal,mark=*,mark size=2.5pt] coordinates {(-0.5851792,4)};
+\addplot[Teal,thick] coordinates {(0.3274767,3)(0.3925012,3)};
+\addplot[only marks,Teal,mark=*,mark size=2.5pt] coordinates {(0.3578020,3)};
+\addplot[Teal,thick] coordinates {(0.1514916,2)(0.2109482,2)};
+\addplot[only marks,Teal,mark=*,mark size=2.5pt] coordinates {(0.1883145,2)};
+\addplot[Teal,thick] coordinates {(0.2180656,1)(0.2920359,1)};
+\addplot[only marks,Teal,mark=*,mark size=2.5pt] coordinates {(0.2504473,1)};
+\end{axis}\end{tikzpicture}\end{center}
+\small Dots show mean coefficients across development fits. Lines show the fitted minimum--maximum range.\par\medskip
+Signs are stable for these inputs. Coefficient magnitudes are not a universal importance ranking across flags and scaled continuous variables.
+
+\source{Source: selected compact ridge, coefficients from the 2022--2024 evaluation fits. Ranges are not confidence intervals.}
+\note{Interpret coefficients jointly with model specification and feature-family tests. These are conditional associations, not causal effects. Correlated histories can share or offset signal. The negative median20 coefficient partly reflects target normalization, so this display uses selected calendar, auction and liquidity inputs rather than ranking all slopes by magnitude. Full evidence remains in data/ridge\_coefficient\_evidence.csv. Suggested time: 40 seconds.}
+\end{frame}

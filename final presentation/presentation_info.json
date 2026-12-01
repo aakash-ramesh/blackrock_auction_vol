@@ -1,0 +1,35 @@
+{
+  "title": "Closing-Auction Volume Forecasting: Daily Model",
+  "current_sections": [
+    "Introduction",
+    "Scope",
+    "Data",
+    "Literature",
+    "Targets",
+    "Feature engineering",
+    "Metrics and evaluation",
+    "Ridge",
+    "LightGBM",
+    "CatBoost and XGBoost",
+    "Splines",
+    "Tail mixtures",
+    "Tweedie and events",
+    "HMM regimes",
+    "Final model and handoff"
+  ],
+  "slide_count": 37,
+  "cloud_attempt": {
+    "page_id": "page_5a4df9b89f2c81919d608d62edf342cd",
+    "status": "empty: artifact preparation failed; local fallback used"
+  },
+  "deliverable": "beamer/daily_model_final.pdf",
+  "authoring_script": ".build/build.mjs",
+  "suggested_opening_duration_minutes": 3.75,
+  "editable_master": "beamer/daily_model_final.tex",
+  "individual_slide_directory": "beamer/slides",
+  "main_slides": 32,
+  "appendix_slides": 5,
+  "suggested_main_duration_minutes": 22.916666666666668,
+  "revision": "Four model chapters; compact rerun and Tweedie material removed; opening preserved",
+  "model_chapters": 4
+}

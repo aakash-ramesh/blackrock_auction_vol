@@ -1,0 +1,15 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Tail-aware mixture: normal and spike forecasts}
+
+\small
+\textbf{Spike classifier:} $p_i=P(r_i>q\mid x_i)$, with historical $q$.\par\medskip
+\textbf{Component regressors:} normal residual $z_{0,i}$ and spike residual $z_{1,i}$.
+\[\widehat r_i=(1-p_i)z_{0,i}+p_i z_{1,i}\]
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=3cm,xmin=0.46,ymin=0.4,ymax=3.6,ytick={1,2,3},yticklabels={{Mixture in share space},{Mixture in log space},{Verified compact LightGBM}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.49]
+\addplot[fill=Teal,draw=none] coordinates {(0.46941412,3) (0.46851609,2) (0.48276136,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\small\color{Teal}Log mixture improves by 0.00090, below 0.002; aggregate underprediction worsens.
+\source{Source: saved tail-mixture study and four-year reconstruction. Historical 90th/95th residual-percentile thresholds.}
+\note{A spike is relative to the stock historical median, not membership in the largest raw-volume stocks. AUC ranges .828--.923 across four years, but class ranking does not guarantee a good point forecast. Log-mixture WAPE 35.14 versus 35.45 percent; bias -16.08 versus -14.40 percent. Component and aggregate clipping occur at different stages in the two implementations. Suggested time: 55 seconds.}
+\end{frame}

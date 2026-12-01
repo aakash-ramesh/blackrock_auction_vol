@@ -1,0 +1,113 @@
+DAILY MODEL PRESENTATION
+Four model chapters. Speaking guide: 22m 55s.
+
+01. Closing-Auction Volume Forecasting
+Both groups worked on the daily and intraday models. Group 2 presents the daily model first; the next group presents intraday updates. Names are taken from the midterm title page. Suggested time: 15 seconds.
+
+02. Project scope and objective
+The sponsor screenshots distinguish a broad multi-venue mandate from what our available sources and completed modeling cover. Do not imply that Nasdaq, LSE or ATS/dark-pool models were implemented. The stated strategic benefit is to optimize execution at the close. Forecast accuracy supports that decision; this work does not demonstrate execution savings. Original screenshots: midterm presentation/sources/sponsor\_brief\_excerpt\_1.png and sponsor\_brief\_excerpt\_2.png. Suggested time: 35 seconds.
+
+03. Data sources
+These are the eight directly read input tables documented in the raw-data audit. Source inventories and historical reference ranges are distinct from the modeling sample. Market and sector data are derived aggregates rather than independent exchange feeds. Industry-history coverage starts December 19, 1969, but only classifications valid on study dates enter the daily panel. Intraday checkpoint outcomes do not enter the prior-close daily model. Sources: midterm presentation/descriptive\_stats/tables/dataset\_inventory.csv and report.md; project data handoff. Suggested time: 30 seconds.
+
+04. Auction volume distribution
+Histograms are rebuilt from raw eligible auction labels and the same common-reference sample used for target-distribution comparisons. Select 200,000 eligible stock-days by deterministic hash ordering, then retain observed positive references, leaving 198,858. Each bin is a fraction of all retained sample observations, so displayed mass is approximately 99 percent. This sample is descriptive; no training rows are dropped by the display cap. Log compression does not prove normality. Suggested time: 30 seconds.
+
+05. Missing values and data treatment
+Continuous clipping uses the historical 0.5 and 99.5 percentiles; forecast bounds use label 0.1 and 99.9 percentiles. These are different operations. Binary fields use zero fill and a missing flag where needed. Rolling windows end before the forecast row; preserve missing history until fitting. A source anomaly is excluded as a label, while historical windows retain the recorded project treatment of that source row. No global full-sample median is used for imputation. Suggested time: 35 seconds.
+
+06. Literature review: auction concentration
+The graph averages stock-level auction/daily-volume ratios within each date and then averages dates within a year. It is equal-stock concentration, not volume-weighted market share. Invalid fractions are excluded. It qualitatively supports growth in our universe; it is not a direct replication of the paper period or all-US population. Index holdings are unavailable, so we cannot identify an ETF or passive-ownership mechanism. Literature: https://doi.org/10.1016/j.finmar.2023.100852 . Empirical source: master\_research/empirical\_evidence/daily\_panel.csv. Suggested time: 40 seconds.
+
+07. Literature review: calendar effects
+Each event uses its own complement as control. Month-end here excludes quarter-end; quarter-end is separate. Quarterly expiry can overlap the other calendar categories. These are unadjusted descriptive means of daily equal-stock fractions, not causal estimates or verified index-rebalance effects. The separate adjusted project regressions retain positive associations. No expiry date is silently relabeled a rebalance. Source: master\_research/empirical\_evidence/calendar\_raw\_annual.csv. Literature: https://www.nyse.com/data-insights/nyse-introduces-daily-us-equity-market-statistics-report . Suggested time: 40 seconds.
+
+08. Target variable exploration
+All 13 targets: raw volume, square root, log level, one-day log growth, one-day simple growth, log residuals around median20/60 and mean20/60, median20 ratio, ADV20 ratio, ADV20 log residual, and median20 share residual. The six plots show representative families; the score comparison and stability evidence determine the retained target. Axes are native target units and are intentionally different. Source: raw reconstruction matching master notebook 02; data/revised\_target\_histograms.csv. Suggested time: 55 seconds.
+
+09. Target variable comparison
+2022--2024 equal-year averages. Current target 0.48811 versus growth 0.49098. The separate controlled tree study also retained the median-relative target. Stability tests on a balanced 1,003-stock cohort are descriptive and favor continuously covered stocks. Avoid treating a stationarity test as sufficient for target selection. Suggested time: 45 seconds.
+
+10. Feature engineering: compact inputs
+Rows group the 58 source features rather than encoded matrix columns. Prior observation counts, days since last auction, and auction-history missingness are also included in the auction family. Log decisions, clipping thresholds, imputation and scale parameters are learned in each historical fitting window. No same-day realized auction share or final daily volume enters the daily forecast. Suggested time: 45 seconds.
+
+11. Feature engineering: broader inputs and ratios
+The broader catalog adds 11 return/price, 10 size/history, eight market, eight sector and four security/action sources to the compact 58. The ratio additions are separate from those 99. Continuous transformation rules are fit historically; do not imply every variable receives every transformation. Slide 12 retains the exact ratio equations as requested. Suggested time: 40 seconds.
+
+12. Transformations and relative-activity ratios
+Predictor clipping uses historical 0.5 and 99.5 percentiles. Forecast clipping is separate, using label 0.1 and 99.9 percentiles. The three ratios are logged smoothed ratios, not simple raw ratios. Ridge can express a log ratio by differencing logged inputs. Explicit ratios help trees split on relative activity directly. Suggested time: 40 seconds.
+
+13. Model evaluation metrics
+Raw-share MAE/RMSE, R-squared, rank correlation and coverage remain in the appendix. A pure share-RMSE objective can be dominated by the largest auctions, while MAPE gives unstable weights to tiny realized volumes. WAPE still emphasizes larger share errors by design. Bias permits cancellation, so it cannot replace WAPE. Log MAE uncertainty and the primary log RMSE practical threshold are deliberately different diagnostics. Suggested time: 50 seconds.
+
+14. Chronological tuning, validation and refitting
+No random train-test split. The preceding year selects penalties, tree count and configurations; final refitting includes that year. Histories update during the forecast year but model parameters stay fixed. All years were already inspected; 2025 is not an untouched holdout. Ridge finalist selection uses a practical tie rule, while later challenger replacement has additional conditions. Some spline/tail gates also require no WAPE deterioration. Resampling methods differ by study. Suggested time: 65 seconds.
+
+15. 1. Ridge: model specification
+Preprocessing is learned historically. The selected finalist uses tuning/validation/refit caps of 250k/120k/350k and a seven-penalty grid from 1e-7 to 1e-1. Ridge is not being presented as a causal explanation. The next slides summarize the specification search and separate models. Suggested time: 40 seconds.
+
+16. Ridge: historical baselines
+The initial global ridge uses 99 sources and direct log level; it is not the final compact ridge. Unfallbacked historical rules are scored on available rows, while the fallback median and ridge cover the eligible universe. Therefore the unfallbacked rule comparisons also reflect slight sample differences. All headline baseline metrics are development-only despite some original tables averaging four years. Suggested time: 35 seconds.
+
+17. Ridge: specification exploration
+The 58-source auction/calendar/liquidity model is within the practical tie range, so it becomes the frozen linear benchmark. The 42-source auction/calendar model falls outside that range. Rolling versus expanding, residual versus level, recent weights and broader inputs were compared. Fewer features is a tie-break, not a claim that the compact model has the lowest numerical score. Suggested time: 45 seconds.
+
+18. Ridge: global and segmented models
+Tested interactions, hard splits by size/liquidity/intensity, a 2x2 split, event specialists and a short-history specialist. The size split WAPE is 36.41 versus 36.80 percent for compact pooled ridge, but bias becomes more negative. Event and history specialists fall back to global models where necessary. The segmentation study uses a four-point penalty grid versus seven in the finalist study. Suggested time: 40 seconds.
+
+19. Ridge: coefficients and variable interpretation
+Interpret coefficients jointly with model specification and feature-family tests. These are conditional associations, not causal effects. Correlated histories can share or offset signal. The negative median20 coefficient partly reflects target normalization, so this display uses selected calendar, auction and liquidity inputs rather than ranking all slopes by magnitude. Full evidence remains in data/ridge\_coefficient\_evidence.csv. Suggested time: 40 seconds.
+
+20. 2. Tree methods
+Open the tree section as its own model-development stage. The starting LightGBM fit uses the 58 compact sources; its later ratios make 61. The fresh three-family comparison uses 750k tuning, 150k validation and 1M refit caps with shared samples and preprocessing. LightGBM historical choices came from eight configurations; CatBoost and XGBoost each search four. The learning procedures differ, so this is a comparison of declared recipes, not exhaustive family optimization. Suggested time: 45 seconds.
+
+21. LightGBM: development and specification
+A/B base caps 250k/120k/350k; C/D large caps 750k/150k/1M. D searches eight regularization/complexity configurations. Individual tuning gain is below 0.002 but D as a complete candidate clears the rule versus A. C is slightly better on inspected 2025, which does not determine selection. Published D 0.46357 is distinct from the fresh selected-recipe refit 0.46402. Suggested time: 55 seconds.
+
+22. Tree methods: chronological tuning
+Configuration numbers are display labels beginning at one. LightGBM chooses published config 0 (display 1) with 671 trees; CatBoost chooses config 3 (display 4), and XGBoost config 3 (display 4). Historical LightGBM and fresh booster searches have slightly different runtime/sample provenance. Use curves to show within-family selection, not a new matched validation ranking. The subsequent fresh out-of-time comparison supplies the matched performance conclusion. Suggested time: 50 seconds.
+
+23. Tree methods: variable importance
+These are mean gain shares across the three development fits, not causal importance and not out-of-sample permutation effects. Do not infer a feature has standalone predictive value simply because it has high gain. The ratio ablation gives stronger evidence for the three added ratios. Suggested time: 35 seconds.
+
+24. LightGBM, CatBoost and XGBoost: results
+CatBoost depth 6/8 crossed with L2 3/10, learning rate .08. XGBoost four declared configurations vary depth, shrinkage and regularization. LightGBM reuses historically chosen eight-grid settings rather than rerunning its full search. CatBoost is ahead by only 0.000084, with higher WAPE; neither challenger passes replacement. The historical CatBoost result 0.46367 remains separately recorded. Suggested time: 50 seconds.
+
+25. Tree methods: results by year
+Lower is better. 2025 is confirmation and must not be averaged into the displayed development intervals. CatBoost and LightGBM log errors are highly correlated, around .984 pooled. XGBoost loses most strongly in 2022. Intervals condition on the fitted models and omit research-selection and refitting uncertainty. Suggested time: 45 seconds.
+
+26. 3. Problem-specific methods: splines
+Cubic B-splines use quantile-spaced knots; binary and categorical columns pass linearly. Search knots 4/6/8 and normalized ridge strengths 1e-5/1e-4/1e-3. Stock correction shrinkage searches 25/100/250 and is zero for unseen stocks. A paired log-MAE interval for adding stock effects includes zero. Historical source ridge discrepancies are not used to claim a precise matched ridge improvement. Suggested time: 50 seconds.
+
+27. Problem-specific methods: tail-aware mixture
+A spike is relative to the stock historical median, not membership in the largest raw-volume stocks. AUC ranges .828--.923 across four years, but class ranking does not guarantee a good point forecast. Log-mixture WAPE 35.14 versus 35.45 percent; bias -16.08 versus -14.40 percent. Component and aggregate clipping occur at different stages in the two implementations. Suggested time: 55 seconds.
+
+28. 4. HMM regimes: motivation and construction
+The plot is a fresh worked historical example, not the original four-year HMM fit. Inputs are standardized historically. Original mean daily model error has lag-one correlation around .024 despite highly persistent regime inputs. Hindsight group-bias removal gains only about .00108 on the pooled four-year sample; it bounds that correction, not every possible regime use. Suggested time: 50 seconds.
+
+29. HMM regimes: forecast results
+Historical BIC searches 1--6 states and selects six in every saved fit. Full-covariance Gaussian HMMs use ten restarts; forward-filtered features contain calm/stress probabilities, ranked state, entropy, state age and expected inputs. Feature importance is not evidence of forecast value. Regime descriptions may help uncertainty work, which remains outside the point-forecast objective. Suggested time: 45 seconds.
+
+30. Daily model selection
+Published tuning metrics use source study summaries; original tuned row forecasts are absent in this checkout. The fresh selected-recipe LightGBM, CatBoost and XGBoost have full saved forecasts and verification. The authoritative ridge is .48764 rather than the slightly different .48788 local tuning-study reference. Preserve both numbers and their provenance. Suggested time: 50 seconds.
+
+31. Daily forecasts and remaining spike errors
+This example is not the original published tuned-model prediction panel. Model parameters were fitted before 2024; lagged histories update during 2024. One stock and one period cannot establish overall performance. Use this chart to explain why event and tail errors remain a limitation, without suggesting that all peaks are missed. Suggested time: 40 seconds.
+
+32. Daily-model conclusions and handoff
+Reiterate shared contribution by both groups if useful. Do not introduce intraday results here. Handoff: the next group starts from the daily forecast and investigates updates using same-day information. An untouched forward period and a cost-linked acceptance rule remain future validation needs. Suggested time: 40 seconds.
+
+33. Appendix: neural models and the fixed blend
+Each sequence has 60 prior stock rows and 13 channels. No architecture beats the champion alone. Two of three development years worsen for the fixed blend. Its large inspected-2025 gain does not justify adoption. Error diversification is real but the blend weight must be chosen historically for a valid tuned ensemble. Original and fresh missing-reference fallback behavior differs on rare-history rows. Suggested time: 0 seconds.
+
+34. Appendix: tuning budgets and model settings
+The fresh booster LightGBM refit reuses historical selections. CatBoost and XGBoost each search four settings. These are bounded searches; results do not rank every possible implementation of a model family. Suggested time: 0 seconds.
+
+35. Appendix: additional metrics and aggregation
+Do not substitute mean daily WAPE or daily-total WAPE for stock WAPE. On an identical sample daily-total WAPE cannot exceed stock WAPE. Annual averaging differs from pooling all stock-days before computing a nonlinear metric. Suggested time: 0 seconds.
+
+36. Appendix: evidence and uncertainty limits
+Tuning/HMM/neural and spline/tail source intervals use independent whole dates, despite some filenames saying date-block. Fresh booster supplementary intervals use 20-session blocks. Source ridge summary discrepancies are recorded in master notebooks 08--09. Suggested time: 0 seconds.
+
+37. Appendix: references and project evidence
+References checked against publisher, author-hosted or university primary sources. The per-slide notes and data source manifest identify the project artifacts. All presented model results are saved studies or labelled fresh historical refits, not new model training during slide preparation. Suggested time: 0 seconds.

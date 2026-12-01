@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Compact LightGBM: losses and ridge blends}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=3.9cm,xmin=0.46,ymin=0.4,ymax=4.6,ytick={1,2,3,4},yticklabels={{50/50 ridge + L2 tree},{LightGBM Huber},{LightGBM squared error},{Reconciled compact ridge}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.495]
+\addplot[fill=Teal,draw=none] coordinates {(0.48764270,4) (0.46941412,3) (0.47207845,2) (0.46962646,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\lead{Retain compact sources and squared-error loss for further tuning}
+\source{Source: verified compact rerun. Saved models and forecasts reconstructed; this study has its own preprocessing and samples.}
+\note{Trees can capture threshold effects and interactions. The broader 99-source model trailed its compact counterpart in the original matched exploration. Huber had slightly better WAPE but worse primary log RMSE; fixed ridge/tree blending did not improve the standalone L2 tree. This verified study scores 0.46941, while the later tuning control scores 0.47254; do not conflate them. Suggested time: 40 seconds.}
+\end{frame}

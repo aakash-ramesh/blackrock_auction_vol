@@ -1,0 +1,18 @@
+MODEL CHAPTERS
+
+1. Ridge and model specification (slides 15-19)
+Model and regularization; simple historical rules; global specifications; segmented versus global models; coefficient stability and variable interpretation.
+
+2. Tree methods (slides 20-25)
+Introduce LightGBM, CatBoost and XGBoost; LightGBM development from an initial fit; historical tuning for all families; variable importance; matched results; annual stability and uncertainty.
+
+3. Splines and tail-aware mixtures (slides 26-27)
+Smooth additive effects and shrunk stock corrections; normal/spike mixture design; whether the added structure earns a replacement under the primary metric.
+
+4. HMM regimes (slides 28-29)
+Regime motivation and forward-filtered construction; matched control and regime-feature results.
+
+Closing (slides 30-32)
+Final model choice; stock-level illustration; limitations and intraday handoff.
+
+Former slide 19 (compact tree rerun) and former slides 26-27 (Tweedie and event/loss comparison) are excluded. The earlier version is archived. Neural experiments stay in the appendix.

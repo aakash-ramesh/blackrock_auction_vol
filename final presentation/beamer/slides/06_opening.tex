@@ -1,0 +1,18 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Literature review: auction concentration}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.40\textwidth}
+\small\textbf{Published finding}\par\medskip
+Bogousslavsky and Muravyev (2023) document growth in US closing-auction activity and links to indexing / ETFs.\par\bigskip
+\textbf{Our evidence}\par\medskip
+Average auction concentration rises from 8.26\% in 2017 to 14.91\% in 2025 in our NYSE sample.
+\end{column}
+\begin{column}{0.57\textwidth}
+\begin{tikzpicture}\begin{axis}[deck,width=7.6cm,height=4.0cm,ymax=18,ytick={0,5,10,15},xtick={2017,2019,2021,2023,2025},xticklabel={\pgfmathprintnumber[1000 sep={}]{\tick}},ylabel={Auction fraction (\%)}]\addplot[Teal,thick,mark=*,mark size=2pt] coordinates {(2017,8.253665) (2018,9.549561) (2019,10.727874) (2020,10.643605) (2021,11.173337) (2022,11.186697) (2023,12.903176) (2024,14.844126) (2025,14.913330)};\end{axis}\end{tikzpicture}
+\end{column}\end{columns}
+\medskip\textbf{Model implication:} use an adaptive historical auction reference and evaluate models chronologically.
+
+\source{Sources: Bogousslavsky and Muravyev (2023); project empirical study, 2017--2025.}
+\note{The graph averages stock-level auction/daily-volume ratios within each date and then averages dates within a year. It is equal-stock concentration, not volume-weighted market share. Invalid fractions are excluded. It qualitatively supports growth in our universe; it is not a direct replication of the paper period or all-US population. Index holdings are unavailable, so we cannot identify an ETF or passive-ownership mechanism. Literature: https://doi.org/10.1016/j.finmar.2023.100852 . Empirical source: master\_research/empirical\_evidence/daily\_panel.csv. Suggested time: 40 seconds.}
+\end{frame}

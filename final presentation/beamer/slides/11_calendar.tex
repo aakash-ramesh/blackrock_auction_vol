@@ -1,0 +1,13 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Feature engineering: broader inputs and ratios}
+\fontsize{8.5}{10.0}\selectfont\renewcommand{\arraystretch}{1.05}\par\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule\textbf{Family} & \textbf{Features considered} & \textbf{Transformations} & \textbf{Rationale}\\\midrule
+Returns / price & Lagged return and gap; momentum and volatility over 5/20/60 rows; price & Signed returns; rolling moments; fitted clipping & Test whether recent movement and uncertainty affect demand.\\[0.17cm]
+Size / history & Market cap, shares outstanding, history/coverage counts, cross-sectional ranks & Lagged logs; prior-close percentiles; history counts & Distinguish stock scale, liquidity and short histories.\\[0.17cm]
+Market / sector & Return, volume, volatility, breadth, dispersion & Prior-close aggregates and rolling statistics & Test common trading conditions beyond stock history.\\[0.17cm]
+Security / actions & Dated industry; lagged dividend/distribution flags & Validity-interval joins; historical category encoding & Represent classification and corporate-event information.\\[0.17cm]
+Explicit ratios & Prior auction / median20; mean5 / median20; prior auction / median60 & $\log[(1+x)/(1+m)]$ from prior-only histories & Let trees split directly on relative auction activity.\\[0.17cm]\bottomrule\end{tabularx}
+\par\vspace{0.18cm}\small Broad catalog: 99 sources. Compact 58 + three ratios = 61-source tree.
+\source{Sources: feature catalog and ratio definitions. Broader candidate families are not all retained by the final daily model.}
+\note{The broader catalog adds 11 return/price, 10 size/history, eight market, eight sector and four security/action sources to the compact 58. The ratio additions are separate from those 99. Continuous transformation rules are fit historically; do not imply every variable receives every transformation. Slide 12 retains the exact ratio equations as requested. Suggested time: 40 seconds.}
+\end{frame}

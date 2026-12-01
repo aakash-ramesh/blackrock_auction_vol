@@ -1,0 +1,15 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Missing values and data treatment}
+
+\begin{itemize}\setlength{\itemsep}{0.8em}
+\item \textbf{Missing auction labels:} retain as missing and exclude from supervised fitting and scoring. Do not replace with zero volume.
+\item \textbf{Source anomaly:} exclude 12 August 2019 as a supervised outcome date.
+\item \textbf{Missing continuous predictors:} use a median fitted on historical training data; add a missingness indicator when required.
+\item \textbf{Categories and flags:} fit category levels historically; encode unknown levels and distinguish missing flags when required.
+\item \textbf{Extreme inputs:} learn transformations, clipping thresholds and scaling inside each training window.
+\item \textbf{Short auction histories:} use a training-label median when the target reference is unavailable; learn forecast bounds historically.
+\end{itemize}
+
+\source{Sources: raw-data audit and model preprocessing / reconstruction specifications.}
+\note{Continuous clipping uses the historical 0.5 and 99.5 percentiles; forecast bounds use label 0.1 and 99.9 percentiles. These are different operations. Binary fields use zero fill and a missing flag where needed. Rolling windows end before the forecast row; preserve missing history until fitting. A source anomaly is excluded as a label, while historical windows retain the recorded project treatment of that source row. No global full-sample median is used for imputation. Suggested time: 35 seconds.}
+\end{frame}

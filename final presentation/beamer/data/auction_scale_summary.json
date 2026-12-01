@@ -1,0 +1,55 @@
+{
+  "source": "master_research/01_raw_data_eda_and_imputation.ipynb",
+  "eligible_rows": 3499401,
+  "percentiles": {
+    "median": 55226,
+    "p90": 420623,
+    "p99": 2075293
+  },
+  "annual_median": [
+    {
+      "year": 2015,
+      "median_shares": 26179.5
+    },
+    {
+      "year": 2016,
+      "median_shares": 33463
+    },
+    {
+      "year": 2017,
+      "median_shares": 36875
+    },
+    {
+      "year": 2018,
+      "median_shares": 46948
+    },
+    {
+      "year": 2019,
+      "median_shares": 52923
+    },
+    {
+      "year": 2020,
+      "median_shares": 60827.5
+    },
+    {
+      "year": 2021,
+      "median_shares": 52176.5
+    },
+    {
+      "year": 2022,
+      "median_shares": 62564.5
+    },
+    {
+      "year": 2023,
+      "median_shares": 74877
+    },
+    {
+      "year": 2024,
+      "median_shares": 93278.5
+    },
+    {
+      "year": 2025,
+      "median_shares": 123273
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+% Model chapter revision. Edit this frame directly.
+\begin{frame}{2. Tree methods}
+
+\small
+\renewcommand{\arraystretch}{1.25}
+\par\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule\textbf{Model} & \textbf{Fitting approach} & \textbf{Tuning explored}\\\midrule
+LightGBM & Leaf-wise boosted trees & Leaves, learning rate, minimum leaf size, row/feature sampling and penalties. Eight final configurations.\\[0.2cm]
+CatBoost & Symmetric boosted trees & Depth 6/8 and L2 penalty 3/10, with learning rate 0.08. Four configurations.\\[0.2cm]
+XGBoost & Regularized histogram-based boosting & Depth 4/6/8, learning rate, child weight, sampling and penalties. Four declared configurations.\\\bottomrule
+\end{tabularx}
+\par\medskip
+\textbf{Common comparison:} median-relative log target, 61 sources, historical validation and the same eligible evaluation rows.\par\medskip
+Trees allow thresholds and interactions between auction history, liquidity and known events.
+
+\source{Sources: saved LightGBM search and fresh CatBoost/XGBoost experiment plan. Grids are bounded research searches.}
+\note{Open the tree section as its own model-development stage. The starting LightGBM fit uses the 58 compact sources; its later ratios make 61. The fresh three-family comparison uses 750k tuning, 150k validation and 1M refit caps with shared samples and preprocessing. LightGBM historical choices came from eight configurations; CatBoost and XGBoost each search four. The learning procedures differ, so this is a comparison of declared recipes, not exhaustive family optimization. Suggested time: 45 seconds.}
+\end{frame}

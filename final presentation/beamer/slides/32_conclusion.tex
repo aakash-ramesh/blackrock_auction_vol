@@ -1,0 +1,15 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Daily-model conclusions and handoff}
+
+\lead{Tuned LightGBM is the selected daily stock-level forecast}
+\begin{itemize}\setlength{\itemsep}{0.8em}
+\item \textbf{Historical scale and known events matter.} A median-relative target and compact auction/calendar/liquidity features form the base.
+\item \textbf{Inputs and training data deliver the clearest gains.} Explicit ratios and larger samples improve the tree.
+\item \textbf{Residual limits remain.} Extreme auctions and aggregate underprediction require further work.
+\end{itemize}
+\vspace{0.4cm}
+{\large\color{Teal}\bfseries Next: what does information arriving during the day add?}
+
+\source{Conclusions apply to the tested daily recipes and retrospectively evaluated years. Forecast accuracy does not establish execution savings.}
+\note{Reiterate shared contribution by both groups if useful. Do not introduce intraday results here. Handoff: the next group starts from the daily forecast and investigates updates using same-day information. An untouched forward period and a cost-linked acceptance rule remain future validation needs. Suggested time: 40 seconds.}
+\end{frame}

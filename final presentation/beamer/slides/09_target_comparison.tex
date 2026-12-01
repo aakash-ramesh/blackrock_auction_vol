@@ -1,0 +1,19 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Target variable comparison}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=3.7cm,xmin=0.48,ymin=0.4,ymax=4.6,ytick={1,2,3,4},yticklabels={{Direct log level},{One-day log growth},{60-row median residual},{20-row median residual}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.503]
+\addplot[fill=Teal,draw=none] coordinates {(0.48811061,4) (0.48818075,3) (0.49098418,2) (0.49647913,1)};
+\end{axis}
+\end{tikzpicture}\end{center}
+\small
+\textbf{Selected target:} median-relative log residual.
+\[
+r_t=\log(1+A_t)-\log(1+M_{20,t}),\qquad
+\widehat A_t=\max\{0,\exp[\log(1+M_{20,t})+\widehat r_t]-1\}.
+\]
+The log compresses large values. The trailing median removes persistent stock scale and adapts to changing volume levels.
+\par\medskip
+\textbf{Selection evidence:} lowest development log RMSE in the controlled ridge comparison, with much less level drift than direct log volume.
+\source{Source: 13-target ridge experiment. Same 58 sources, historical samples, log-RMSE selection and common forecast bounds.}
+\note{2022--2024 equal-year averages. Current target 0.48811 versus growth 0.49098. The separate controlled tree study also retained the median-relative target. Stability tests on a balanced 1,003-stock cohort are descriptive and favor continuously covered stocks. Avoid treating a stationarity test as sufficient for target selection. Suggested time: 45 seconds.}
+\end{frame}

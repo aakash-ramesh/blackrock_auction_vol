@@ -1,0 +1,21 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Ridge provides the global linear benchmark}
+
+\lead{Shrink correlated coefficients while retaining an interpretable model}
+\[
+(\hat\alpha,\hat\beta)=\arg\min_{\alpha,\beta}
+\left\{\frac{1}{n}\sum_i(r_i-\alpha-x_i^\top\beta)^2
++\lambda\sum_j\beta_j^2\right\}
+\]
+\medskip
+\begin{itemize}\setlength{\itemsep}{0.55em}
+\item One pooled model across stocks, with an unpenalized intercept.
+\item Chronological validation selects shrinkage and the final recipe.
+\item Test windows, weights, feature groups, targets and segmentation.
+\end{itemize}
+\medskip
+\textbf{Selected recipe:} 58 sources, median-relative log target, uniform weights, five-year rolling fit.
+
+\source{Source: master research notebook 04. Coefficients describe conditional associations in transformed inputs.}
+\note{Preprocessing is learned historically. The selected finalist uses tuning/validation/refit caps of 250k/120k/350k and a seven-penalty grid from 1e-7 to 1e-1. Ridge is not being presented as a causal explanation. The next slides summarize the specification search and separate models. Suggested time: 40 seconds.}
+\end{frame}

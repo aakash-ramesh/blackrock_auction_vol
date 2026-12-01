@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Tree methods: variable importance}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=10.8cm,height=4.6cm,xmin=0,ymin=0.4,ymax=8.6,ytick={1,2,3,4,5,6,7,8},yticklabels={{Previous-day abnormal volume},{Trading day within month},{Days to year-end},{Average5 / median20},{Previous auction / median20},{Days to month-end},{Days to quarter-end},{Quarterly options expiry}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Mean split-gain share across development fits (percent)},point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=1},clip=true,xmax=22.1782825891297]
+\addplot[fill=Teal,draw=none] coordinates {(17.74262607,8) (7.85705931,7) (7.37007147,6) (5.89531967,5) (4.91621146,4) (4.78922746,3) (4.40344475,2) (3.75753982,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\small\color{Muted}Split gain describes fitted training use. Correlated features can share the same signal.
+\source{Source: published tuned LightGBM feature importance. Encoded-column gain is aggregated to each source feature.}
+\note{These are mean gain shares across the three development fits, not causal importance and not out-of-sample permutation effects. Do not infer a feature has standalone predictive value simply because it has high gain. The ratio ablation gives stronger evidence for the three added ratios. Suggested time: 35 seconds.}
+\end{frame}

@@ -1,0 +1,16 @@
+Opening edit round
+
+1: title, Group 2 and exact midterm team names.
+2: sponsor scope and objective from supplied screenshots.
+3: eight source tables, providers, periods and purposes.
+4: raw/log volume distributions.
+5: missingness and treatment decisions.
+6-7: literature claims, project evidence graphs, modeling implications.
+8-9: alternative target distributions, comparison and selected definition.
+10-11: matching feature/transformation/rationale tables.
+12: unchanged.
+13: evaluation metrics with problem-specific rationale.
+14: unchanged.
+15 onward: unchanged.
+
+Total remains 37 pages (32 main + 5 appendix).

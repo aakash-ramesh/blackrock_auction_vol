@@ -1,0 +1,24 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Tweedie targets the conditional share mean}
+
+\lead{Changing the loss changes which errors the model prioritizes}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\textbf{Squared log error}\par\medskip
+Fit a median-relative log residual.\par\medskip
+Balances proportional errors across a broad range of stock sizes.\par\medskip
+Reconstruction can underpredict arithmetic share totals.
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Tweedie loss with a log link}\par\medskip
+Fit scaled raw shares with a historical median offset.\par\medskip
+$\mathrm{Var}(A\mid x)\propto\mu^p$, with $p\in\{1.3,1.7\}$.\par\medskip
+Evaluated separately for stock and daily-total accuracy.
+\end{column}
+\end{columns}
+\medskip
+\small\textbf{Daily-total WAPE:} $\displaystyle\frac{\sum_d|\sum_i\widehat A_{di}-\sum_i A_{di}|}{\sum_{d,i}A_{di}}$.
+
+\source{Source: matched log/Tweedie and event-feature study. Daily-total errors permit cancellation across stocks.}
+\note{Use Tweedie as a distribution/loss choice, not a claim that observed auction volume follows an established Tweedie law. Training response is A divided by 1+historical median(A); initial score is log1p(M20)-log(scale). Each power uses its own deviance for early stopping; common validation deviance at p=1.5 compares powers. This study uses 180k/100k/300k row caps and a bounded tree setup, not the tuned champion budget. Suggested time: 55 seconds.}
+\end{frame}

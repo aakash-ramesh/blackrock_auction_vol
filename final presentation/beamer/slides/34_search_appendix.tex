@@ -1,0 +1,18 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Appendix: tuning budgets and model settings}
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Family} & \textbf{Historical search} & \textbf{Tune / validate / refit}\\
+\midrule
+Ridge & 7 penalties, $10^{-7}$ to $10^{-1}$ & 250k / 120k / 350k\\[0.15cm]
+Tuned LightGBM & 8 LightGBM configurations & 750k / 150k / 1M\\[0.15cm]
+CatBoost & Depth 6/8 $\times$ L2 3/10 & 750k / 150k / 1M\\[0.15cm]
+XGBoost & 4 declared configurations & 750k / 150k / 1M\\[0.15cm]
+Spline & Knots 4/6/8 $\times$ 3 penalties & 250k / 120k / 350k\\[0.15cm]
+\bottomrule
+\end{tabular}
+\end{center}\small The full tuning-grid snapshot is saved with the presentation data.
+\source{Sources: model plans and saved validation tables. Hyperparameters are selected before each evaluation year.}
+\note{The fresh booster LightGBM refit reuses historical selections. CatBoost and XGBoost each search four settings. These are bounded searches; results do not rank every possible implementation of a model family. Suggested time: 0 seconds.}
+\end{frame}

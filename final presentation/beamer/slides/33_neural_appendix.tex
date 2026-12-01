@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Appendix: neural models and the fixed blend}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=4cm,xmin=0.455,ymin=0.4,ymax=5.6,ytick={1,2,3,4,5},yticklabels={{50/50 hybrid + LightGBM},{Hybrid sequence + tabular},{CNN / Inception / LSTM},{Tabular MLP},{Tuned LightGBM}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.493]
+\addplot[fill=Teal,draw=none] coordinates {(0.46357074,5) (0.47004339,4) (0.48509037,3) (0.47853586,2) (0.46329723,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\small Fixed blend: 0.46330 development and 0.41839 in 2025. The 0.00027 development gain fails replacement.
+\source{Source: saved four-year neural study. Fresh worked refits are separately reported in master notebook 07.}
+\note{Each sequence has 60 prior stock rows and 13 channels. No architecture beats the champion alone. Two of three development years worsen for the fixed blend. Its large inspected-2025 gain does not justify adoption. Error diversification is real but the blend weight must be chosen historically for a valid tuned ensemble. Original and fresh missing-reference fallback behavior differs on rare-history rows. Suggested time: 0 seconds.}
+\end{frame}

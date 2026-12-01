@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Do HMM features improve point forecasts?}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=4cm,xmin=0.46,ymin=0.4,ymax=5.6,ytick={1,2,3,4,5},yticklabels={{Raw inputs + BIC HMM},{BIC-selected HMM},{Fixed 3-state HMM},{Raw regime inputs},{Untuned large-tier control}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.48]
+\addplot[fill=Teal,draw=none] coordinates {(0.46540918,5) (0.46949479,4) (0.46718913,3) (0.47210799,2) (0.47303766,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\lead{Retain the control: every tested addition worsens development and 2025}
+\source{Source: saved matched HMM study. The reference is the untuned large-tier tree, not the tuned champion.}
+\note{Historical BIC searches 1--6 states and selects six in every saved fit. Full-covariance Gaussian HMMs use ten restarts; forward-filtered features contain calm/stress probabilities, ranked state, entropy, state age and expected inputs. Feature importance is not evidence of forecast value. Regime descriptions may help uncertainty work, which remains outside the point-forecast objective. Suggested time: 45 seconds.}
+\end{frame}

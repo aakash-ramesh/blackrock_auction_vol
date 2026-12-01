@@ -1,0 +1,21 @@
+{
+  "source": "master_research/01_raw_data_eda_and_imputation.ipynb, Calendar effects",
+  "values": [
+    [
+      "Ordinary month dates",
+      53637
+    ],
+    [
+      "Month-end",
+      97770
+    ],
+    [
+      "Non-quarterly-expiry",
+      53898
+    ],
+    [
+      "Quarterly options expiry",
+      371849
+    ]
+  ]
+}

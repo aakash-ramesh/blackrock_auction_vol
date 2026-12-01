@@ -1,0 +1,57 @@
+[
+  {
+    "source": "outputs/experiments/31_daily_model_summary/development_and_confirmation.csv",
+    "snapshot": "data/outputs__experiments__31_daily_model_summary__development_and_confirmation.csv",
+    "sha256": "54db1902d68193a780b575713eabec8957b0205c26bb5aa657567bb7f70bedb4"
+  },
+  {
+    "source": "outputs/experiments/31_daily_model_summary/annual_results_ledger.csv",
+    "snapshot": "data/outputs__experiments__31_daily_model_summary__annual_results_ledger.csv",
+    "sha256": "6760efeb2db8e6194e41f2bd9f1cb5f739e3fe2a231e1d9f3ff80f9c89533a53"
+  },
+  {
+    "source": "outputs/experiments/21_ridge_target_definitions/development_metrics.csv",
+    "snapshot": "data/outputs__experiments__21_ridge_target_definitions__development_metrics.csv",
+    "sha256": "ee6d686b486513a1be6ed2ff09214d632faed03662bbf3780c507d5d19c6e5ed"
+  },
+  {
+    "source": "outputs/experiments/21_ridge_target_definitions/target_stability.csv",
+    "snapshot": "data/outputs__experiments__21_ridge_target_definitions__target_stability.csv",
+    "sha256": "966178236872014690d7ae2219881a58919df8123553dd177b3fd955761d3408"
+  },
+  {
+    "source": "outputs/eda/05_feature_engineering/enriched_feature_catalog.csv",
+    "snapshot": "data/outputs__eda__05_feature_engineering__enriched_feature_catalog.csv",
+    "sha256": "2b59f0a48c08342fe110f0e103c396585edd2f2b67e89d3da4f253e9134be1a5"
+  },
+  {
+    "source": "outputs/eda/16a_lightgbm_improvements/feature_importance.csv",
+    "snapshot": "data/outputs__eda__16a_lightgbm_improvements__feature_importance.csv",
+    "sha256": "f5a90cfd2be8930253321f0c13f9234fcf37ba8af257a5c207d0dc89565713a4"
+  },
+  {
+    "source": "outputs/experiments/28_daily_booster_comparison/paired_intervals.csv",
+    "snapshot": "data/outputs__experiments__28_daily_booster_comparison__paired_intervals.csv",
+    "sha256": "a6aff5de6eb64535695d0ae322787e39a11d1f5c20ff61071a3461274f151d89"
+  },
+  {
+    "source": "outputs/experiments/23_tweedie_and_rebalance/development_metrics.csv",
+    "snapshot": "data/outputs__experiments__23_tweedie_and_rebalance__development_metrics.csv",
+    "sha256": "9ef227fb55d6379ace4aae02e61db0a895f2a75eb3825d73a2a0ac0701c87fc4"
+  },
+  {
+    "source": "outputs/eda/16a_lightgbm_improvements/tuned_search_space.csv",
+    "snapshot": "data/outputs__eda__16a_lightgbm_improvements__tuned_search_space.csv",
+    "sha256": "31cd9887b72e89376ba822de4540f2e112bf20f6b90d813503a8bb78a6d718ad"
+  },
+  {
+    "source": "outputs/eda/16c_regime_motivation/q5_oracle_gain_upper_bound.csv",
+    "snapshot": "data/outputs__eda__16c_regime_motivation__q5_oracle_gain_upper_bound.csv",
+    "sha256": "36b9849064bcc280b381837105a0af143f67e35d1cbccbafe34e8b2f80a3d9b9"
+  },
+  {
+    "source": "outputs/eda/16a_lightgbm_improvements/hyperparameter_validation.csv",
+    "snapshot": "data/outputs__eda__16a_lightgbm_improvements__hyperparameter_validation.csv",
+    "sha256": "3f450b313caa48b8f70cbcff5ae31e71bda2dc57484a1c513805c307f01077df"
+  }
+]

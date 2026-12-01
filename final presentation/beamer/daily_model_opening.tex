@@ -1,0 +1,167 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{Navy}{HTML}{101B2B}
+\definecolor{Teal}{HTML}{087E83}
+\definecolor{Mint}{HTML}{56CDC2}
+\definecolor{Muted}{HTML}{526174}
+\definecolor{Orange}{HTML}{CB5B31}
+\definecolor{Grid}{HTML}{DBE2E8}
+\definecolor{Paper}{HTML}{FAFBFC}
+\setbeamercolor{normal text}{fg=Navy,bg=Paper}
+\setbeamercolor{frametitle}{fg=Navy}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vspace{0.20cm}\insertframetitle\par\vspace{0.10cm}}
+\setbeamertemplate{footline}{\hfill{\color{Muted}\scriptsize\insertframenumber}\hspace{0.65cm}\vspace{0.20cm}}
+\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+\setbeameroption{hide notes}
+\newcommand{\lead}[1]{{\large\color{Teal}\bfseries #1}\par\medskip}
+\newcommand{\source}[1]{\par\vfill{\fontsize{6.5}{8}\selectfont\color{Muted}#1\par}}
+\newcommand{\bigstat}[1]{{\fontsize{25}{29}\selectfont\color{Teal}\bfseries #1}\par\smallskip}
+\pgfplotsset{deck/.style={axis line style={draw=none},tick style={draw=none},tick label style={font=\scriptsize,text=Muted},label style={font=\scriptsize,text=Muted},ymajorgrids=true,grid style={Grid},axis on top,scaled y ticks=false,ymin=0,clip=false}}
+\input{chart_data.tex}
+\title{Closing-Auction Volume Forecasting}
+\subtitle{Daily model}
+\begin{document}
+
+\begingroup
+\setbeamercolor{background canvas}{bg=Navy}
+\begin{frame}[plain]
+\vspace{0.35cm}
+{\color{white!65}\small\bfseries BLACKROCK CAPSTONE\par}
+\vspace{1.0cm}
+{\fontsize{29}{35}\selectfont\color{white}\bfseries Closing-Auction\\Volume Forecasting\par}
+\vspace{0.6cm}
+{\color{Mint}\Large\bfseries Daily model\par}
+\vspace{0.45cm}
+{\color{white!80}\large Forecasting stock-level auction shares using information\\available by the previous trading day's close\par}
+\vfill
+\note{Both groups contributed to both daily and intraday modeling. We divided the presentations by forecasting stage. Our group covers the daily forecast, and the next group covers intraday updates. Suggested time: 20 seconds.}
+\end{frame}
+\endgroup
+
+\begin{frame}{The daily forecasting task}
+\lead{Estimate auction liquidity before the trading day begins}
+\vspace{0.4cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.31\textwidth}
+{\large\bfseries Previous trading day}\par\medskip
+{\color{Muted}Observed auction history\par Daily stock and market data}
+\end{column}
+\begin{column}{0.28\textwidth}
+{\large\bfseries\color{Teal} Daily forecast}\par\medskip
+{\color{Muted}One volume forecast\par per stock and date}
+\end{column}
+\begin{column}{0.29\textwidth}
+{\large\bfseries Trading day}\par\medskip
+{\color{Muted}Closing-auction shares\par realized at the close}
+\end{column}
+\end{columns}
+\vspace{0.65cm}
+{\color{Teal}Known calendar events can describe the forecast date}\par\medskip
+{\color{Muted}The next presentation adds information observed during that day}
+\source{Scope: official NYSE closing-auction shares for each stock and trading date}
+\note{Realized predictors end at t-1. Calendar events known in advance may describe t. We forecast auction shares, not the auction price. Accuracy can inform participation planning but does not establish execution savings. Same-day volume and order-flow updates belong to the next presentation. Sources: master\_research/01\_raw\_data\_eda\_and\_imputation.ipynb and the daily model experiments report. Suggested time: 40 seconds.}
+\end{frame}
+
+\begin{frame}{Data sources and observation unit}
+\lead{One row represents a stock on a trading date}
+\vspace{0.10cm}
+\renewcommand{\arraystretch}{1.0}
+\begingroup\small
+\begin{tabularx}{\textwidth}{@{}p{4.0cm}p{2.5cm}X@{}}
+\toprule
+\textbf{Source} & \textbf{Period} & \textbf{Inventory}\\
+\midrule
+\textbf{Auction daily} & 2015--2025 & {\color{Teal}\textbf{3.59M rows}}\\[-0.15cm]
+\multicolumn{3}{@{}l}{\color{Muted}Official auction shares and price}\\[0.15cm]
+\textbf{CRSP daily} & 2011--2025 & {\color{Teal}\textbf{4.93M rows}}\\[-0.15cm]
+\multicolumn{3}{@{}l}{\color{Muted}Stock history, volume and characteristics}\\[0.15cm]
+\textbf{Market and sector daily} & 2011--2025 & {\color{Teal}\textbf{49,036 rows}}\\[-0.15cm]
+\multicolumn{3}{@{}l}{\color{Muted}Market context and sector conditions}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\par\vspace{0.20cm}
+NYSE common-equity universe. PERMNO and date identify observations.
+\source{Sources: source inventory and project universe configuration. Counts describe source data, not the final model sample.}
+\note{Auction daily contains 3,594,398 rows, 2,766 dates and 2,149 securities, January 2, 2015 through December 31, 2025. CRSP contains 4,927,078 rows from January 3, 2011. Market daily has 3,772 rows and sector daily 45,264. Earlier CRSP history supports trailing features. Checkpoints are reserved for intraday modeling. Sources: outputs/eda/01\_data\_quality/dataset\_inventory.csv and blackrock\_data/config/project\_config.json. Suggested time: 35 seconds.}
+\end{frame}
+
+\begin{frame}{Auction labels cover eleven years}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.65\textwidth}
+\textbf{Observed auction labels (thousands)}\par\medskip
+\begin{tikzpicture}
+\begin{axis}[deck,width=\linewidth,height=4.4cm,ybar,bar width=10pt,xmin=2014.4,xmax=2025.6,ymax=400,ytick={0,100,200,300,400},xtick={2015,...,2025},xticklabel style={font=\tiny},xticklabel={\pgfmathprintnumber[1000 sep={}]{\tick}},enlarge x limits=false]
+\addplot[fill=Teal,draw=none] coordinates {\AnnualLabels};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.29\textwidth}
+\vspace{0.65cm}
+{\fontsize{18}{22}\selectfont\color{Teal}\bfseries\mbox{93.0--99.0\%}}\par\smallskip
+Annual target coverage\par\vspace{0.55cm}
+\bigstat{2,149}
+Distinct securities in\par the auction source
+\end{column}
+\end{columns}
+\medskip
+{\large\color{Muted}The security universe changes over time}
+\source{Source: annual\_target\_coverage.csv. Coverage uses the stock-day spine before the anomaly exclusion.}
+\note{Coverage is observed targets divided by stock-days. It ranges from 93.024 percent in 2022 to 98.964 percent in 2017. The 2,149 securities span the full source period, not every day. There are 3,499,401 eligible EDA labels after removing missing targets and the anomaly. Model history requirements can reduce this further. Sources: outputs/eda/01\_data\_quality/annual\_target\_coverage.csv and dataset\_inventory.csv. Suggested time: 35 seconds.}
+\end{frame}
+
+\begin{frame}{Auction volumes vary in scale and over time}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\textbf{A long upper tail}\par\medskip
+\begin{tikzpicture}
+\begin{axis}[deck,width=\linewidth,height=4.3cm,ybar,bar width=27pt,ymax=2500,ytick={0,500,...,2500},symbolic x coords={Median,90th,99th},xtick=data,point meta=y,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=0},enlarge x limits=0.3]
+\addplot[fill=Orange,draw=none] coordinates {(Median,55.226) (90th,420.623) (99th,2075.293)};
+\end{axis}
+\end{tikzpicture}
+{\scriptsize\color{Muted}Percentile of stock-day auction volume}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Rising annual median}\par\medskip
+\begin{tikzpicture}
+\begin{axis}[deck,width=\linewidth,height=4.3cm,xmin=2015,xmax=2025,ymax=140,ytick={0,35,70,105,140},xtick={2015,2017,2019,2021,2023,2025},xticklabel style={font=\tiny},xticklabel={\pgfmathprintnumber[1000 sep={}]{\tick}}]
+\addplot[Teal,thick,mark=*,mark size=1.8pt] coordinates {\AnnualMedian};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\medskip
+{\color{Teal}\bfseries Large spikes and changing volume levels motivate the target design}
+\source{Source: executed raw-data EDA. Eligible observed labels, 2015--2025. Both charts use thousands of shares.}
+\note{Across 3,499,401 eligible observed stock-days, the median is 55,226 shares and p99 is 2,075,293, about 37.6 times the median. The maximum is 205,378,788 shares, outside these displayed percentile summaries. The left chart is a percentile comparison, not a histogram. Annual medians rise from 26,179.5 to 123,273 shares. These pooled statistics use a changing universe and are not a within-stock growth estimate. Source: master\_research/01\_raw\_data\_eda\_and\_imputation.ipynb, distribution summary and target distribution by year. Suggested time: 45 seconds.}
+\end{frame}
+
+\begin{frame}{Missing auction labels concentrate in smaller stocks}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.63\textwidth}
+\textbf{Observed coverage by market-cap decile}\par\medskip
+\begin{tikzpicture}
+\begin{axis}[deck,width=\linewidth,height=4.2cm,ybar,bar width=12pt,xmin=0.4,xmax=10.6,ymax=100,ytick={0,25,50,75,100},yticklabel={\pgfmathprintnumber{\tick}\%},xtick={1,...,10},enlarge x limits=false]
+\addplot[fill=Teal,draw=none] coordinates {\SizeCoverage};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.32\textwidth}
+\textbf{Data decisions}\par\medskip
+{\color{Muted}Keep missing labels out of supervised scoring}\par\bigskip
+{\color{Muted}Exclude the flagged\par 12 Aug 2019 source anomaly}\par\bigskip
+{\color{Muted}Fit predictor imputation on historical data only}
+\end{column}
+\end{columns}
+\medskip
+{\color{Teal}\bfseries Coverage falls to 86.0\% in the smallest size decile}
+\source{Source: target\_coverage\_by\_size\_decile.csv. Decile 1 is smallest. Missing labels remain unobserved.}
+\note{Missing targets are not zeros. They are excluded from supervised fitting and scoring. The smallest decile has 85.959 percent coverage. August 12, 2019 is the supplied condition-6 auction source anomaly. Raw checks find no duplicate auction date-PERMNO groups or negative auction volumes. Preserve missing predictors until fitting and learn imputation, transformations and scaling within each chronological training window. Sources: outputs/eda/01\_data\_quality/target\_coverage\_by\_size\_decile.csv and master\_research/01\_raw\_data\_eda\_and\_imputation.ipynb. Suggested time: 40 seconds.}
+\end{frame}
+\end{document}

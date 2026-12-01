@@ -1,0 +1,29 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{Navy}{HTML}{101B2B}
+\definecolor{Teal}{HTML}{087E83}
+\definecolor{Mint}{HTML}{56CDC2}
+\definecolor{Muted}{HTML}{526174}
+\definecolor{Orange}{HTML}{CB5B31}
+\definecolor{Grid}{HTML}{DBE2E8}
+\definecolor{Paper}{HTML}{FAFBFC}
+\setbeamercolor{normal text}{fg=Navy,bg=Paper}
+\setbeamercolor{frametitle}{fg=Navy}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vspace{0.20cm}\insertframetitle\par\vspace{0.10cm}}
+\setbeamertemplate{footline}{\hfill{\color{Muted}\scriptsize\insertframenumber}\hspace{0.65cm}\vspace{0.20cm}}
+\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+\setbeameroption{hide notes}
+\newcommand{\lead}[1]{{\large\color{Teal}\bfseries #1}\par\medskip}
+\newcommand{\source}[1]{\par\vfill{\fontsize{6.5}{8}\selectfont\color{Muted}#1\par}}
+\newcommand{\bigstat}[1]{{\fontsize{25}{29}\selectfont\color{Teal}\bfseries #1}\par\smallskip}
+\pgfplotsset{deck/.style={axis line style={draw=none},tick style={draw=none},tick label style={font=\scriptsize,text=Muted},label style={font=\scriptsize,text=Muted},ymajorgrids=true,grid style={Grid},axis on top,scaled y ticks=false,ymin=0,clip=false}}
+\input{chart_data.tex}
+
+\title{Closing-Auction Volume Forecasting}
+\subtitle{Daily model}

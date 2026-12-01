@@ -1,0 +1,15 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Booster performance by year}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,width=12cm,height=3.8cm,ymin=0.4,xtick={2022,2023,2024,2025},xticklabel={\pgfmathprintnumber[1000 sep={}]{\tick}},ylabel={Log RMSE},legend style={font=\scriptsize,draw=none,at={(0.5,-0.22)},anchor=north,legend columns=-1},ymax=0.53]
+\addplot[Teal,thick,mark=*,mark size=1.6pt] coordinates {(2022,0.5046065) (2023,0.4543009) (2024,0.4331610) (2025,0.4222442)};
+\addlegendentry{LightGBM}
+\addplot[Orange,thick,mark=*,mark size=1.6pt] coordinates {(2022,0.5048087) (2023,0.4560122) (2024,0.4309946) (2025,0.4239690)};
+\addlegendentry{CatBoost}
+\addplot[Navy,thick,mark=*,mark size=1.6pt] coordinates {(2022,0.5121809) (2023,0.4564663) (2024,0.4313160) (2025,0.4265450)};
+\addlegendentry{XGBoost}
+\end{axis}
+\end{tikzpicture}\end{center}\small CatBoost minus LightGBM: $-0.00008$; 95\% interval $[-0.00193,\,+0.00152]$.\par\medskip XGBoost minus LightGBM: $+0.00263$; 95\% interval $[+0.00065,\,+0.00479]$.
+\source{Source: fresh booster study. Paired 20-session circular-block bootstrap, 5,000 draws; intervals are development differences.}
+\note{Lower is better. 2025 is confirmation and must not be averaged into the displayed development intervals. CatBoost and LightGBM log errors are highly correlated, around .984 pooled. XGBoost loses most strongly in 2022. Intervals condition on the fitted models and omit research-selection and refitting uncertainty. Suggested time: 45 seconds.}
+\end{frame}

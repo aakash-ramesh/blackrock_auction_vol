@@ -1,0 +1,22 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Event features help; aggregate and stock objectives diverge}
+\begin{center}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{Matched candidate} & \textbf{Log RMSE} & \textbf{Stock WAPE} & \textbf{Daily-total WAPE}\\
+\midrule
+Log control & 0.4711 & 35.47\% & 17.79\%\\[0.15cm]
+Log + event history & 0.4680 & 35.25\% & 17.59\%\\[0.15cm]
+Tweedie & 0.5262 & 37.79\% & 14.21\%\\[0.15cm]
+Tweedie + event history & 0.5177 & 37.58\% & 13.45\%\\[0.15cm]
+\bottomrule
+\end{tabular}
+\end{center}\begin{itemize}\setlength{\itemsep}{0.45em}
+\item Event inputs use known Russell-close dates and prior stock-specific event lifts.
+\item Tweedie plus events reduces daily-total WAPE to 13.45\%, with worse stock error.
+\end{itemize}
+\medskip\lead{Event additions still need a matched test on the tuned champion}
+
+\source{Source: four-way loss/event study, equal-year 2022--2024 averages. Same study controls, separate from the tuned model.}
+\note{Event additions: Russell-close flag, mean prior six same-type log lifts, lift count, lagged size percentile on event days. No current event outcome enters its history. Full point-in-time index membership and weights are unavailable. Russell improvements reflect only three development event dates. Matched log gain is .00314; do not claim this establishes .00314 on the tuned 61-source champion. Suggested time: 60 seconds.}
+\end{frame}

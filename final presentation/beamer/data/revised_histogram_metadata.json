@@ -1,0 +1,7 @@
+{
+  "sample_selection": "first 200000 eligible stock-days ordered by DuckDB hash(permno,date)",
+  "common_reference_rows": 198858,
+  "years": "2015-2025",
+  "display": "central 99 percent in each target native units; no fitting data removed",
+  "source": "raw CRSP and official auction Parquet files; historical windows match master notebook 02"
+}

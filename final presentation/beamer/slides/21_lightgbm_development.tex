@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{LightGBM: development and specification}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=12cm,height=4cm,xmin=0.455,ymin=0.4,ymax=5.6,ytick={1,2,3,4,5},yticklabels={{E: linear trees on C},{D: eight-config tuning},{C: larger samples},{B: three ratios},{A: initial 58-source fit}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.481]
+\addplot[fill=Teal,draw=none] coordinates {(0.47253920,5) (0.47009434,4) (0.46540918,3) (0.46357074,2) (0.47424355,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\small\textbf{Step gains:} ratios 0.00245; more rows 0.00469; tuning 0.00184.\par\medskip\color{Teal}\textbf{D is the selected recipe. Linear trees fail the comparison with C.}
+\source{Source: LightGBM development study. Development means use 2022--2024 annual log RMSE.}
+\note{A/B base caps 250k/120k/350k; C/D large caps 750k/150k/1M. D searches eight regularization/complexity configurations. Individual tuning gain is below 0.002 but D as a complete candidate clears the rule versus A. C is slightly better on inspected 2025, which does not determine selection. Published D 0.46357 is distinct from the fresh selected-recipe refit 0.46402. Suggested time: 55 seconds.}
+\end{frame}

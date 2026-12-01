@@ -1,0 +1,2 @@
+check,rows,passed
+independent pandas shift rolling median,14067,True

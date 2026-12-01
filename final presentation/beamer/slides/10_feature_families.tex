@@ -1,0 +1,13 @@
+% Revised opening section. Edit this slide directly.
+\begin{frame}{Feature engineering: compact inputs}
+\fontsize{8.5}{10.0}\selectfont\renewcommand{\arraystretch}{1.05}\par\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule\textbf{Family} & \textbf{Features considered} & \textbf{Transformations} & \textbf{Rationale}\\\midrule
+Auction history & Lags 1/2/5; means 5/20/60; medians 20/60 & Prior-row windows; fitted $\log(1+x)$ where skewed & Stock-specific auction scale and recent activity.\\[0.17cm]
+Variation / participation & Dispersion, CV, auction share; short/long and ADV ratios; prior spike & Rolling statistics and ratios; lagged flags & Separate stable participation from unusual auction demand.\\[0.17cm]
+Calendar & Weekday/month; month/quarter/year boundaries; expiry; early close & Category encoding; binary flags; distance-to-event counts & Capture scheduled participation and session-length changes.\\[0.17cm]
+Daily activity & Volume lags/means/dispersion; abnormal and dollar volume & Lagged logs; rolling means; relative-activity ratios & Capture trading activity beyond auction history.\\[0.17cm]
+Trading frictions & Turnover, Amihud, quoted spread, high--low range & Lagged/rolling measures; fitted log and clipping & Represent liquidity and trading-cost differences.\\[0.17cm]\bottomrule\end{tabularx}
+\par\vspace{0.18cm}\small Compact base: 19 auction-history + 23 calendar + 16 liquidity sources = 58.
+\source{Sources: approved daily-feature catalog and historical preprocessing specifications.}
+\note{Rows group the 58 source features rather than encoded matrix columns. Prior observation counts, days since last auction, and auction-history missingness are also included in the auction family. Log decisions, clipping thresholds, imputation and scale parameters are learned in each historical fitting window. No same-day realized auction share or final daily volume enters the daily forecast. Suggested time: 45 seconds.}
+\end{frame}

@@ -1,0 +1,10 @@
+% Edit this slide directly. Rebuild with build_final.sh.
+\begin{frame}{Global ridge versus segmented models}
+\begin{center}\begin{tikzpicture}
+\begin{axis}[deck,xbar,width=11.5cm,height=4.2cm,xmin=0.482,ymin=0.4,ymax=6.6,ytick={1,2,3,4,5,6},yticklabels={{Short-history specialist},{Event specialists},{Size x liquidity split},{Independent size thirds},{Size interactions},{Global compact ridge}},xmajorgrids=true,ymajorgrids=false,bar width=7pt,xlabel={Development log RMSE (lower is better)},xticklabel style={/pgf/number format/.cd,fixed,precision=3,zerofill},xtick distance=0.005,point meta=x,nodes near coords,nodes near coords style={font=\scriptsize,text=Navy,/pgf/number format/.cd,fixed,precision=4,zerofill},clip=true,xmax=0.493]
+\addplot[fill=Teal,draw=none] coordinates {(0.48764270,6) (0.48743419,5) (0.48648038,4) (0.48672820,3) (0.48906562,2) (0.48796076,1)};
+\end{axis}
+\end{tikzpicture}\end{center}\lead{The best size split improves log RMSE by 0.00116, below 0.002}
+\source{Source: ridge segmentation study. Assignments use available daily characteristics and historical preprocessing.}
+\note{Tested interactions, hard splits by size/liquidity/intensity, a 2x2 split, event specialists and a short-history specialist. The size split WAPE is 36.41 versus 36.80 percent for compact pooled ridge, but bias becomes more negative. Event and history specialists fall back to global models where necessary. The segmentation study uses a four-point penalty grid versus seven in the finalist study. Suggested time: 40 seconds.}
+\end{frame}
