@@ -1,10 +1,5 @@
-Final presentation
+Current presentation: output/daily_model_visual_revision.pptx
 
-Current complete draft: beamer/daily_model_final.pdf
-Editable master: beamer/daily_model_final.tex
-Individual slides: beamer/slides/
-Build: bash "final presentation/beamer/build_final.sh"
+28 main slides and five backup slides for a 25-minute daily-model presentation. The earlier output/daily_model_final.pptx is the previous PowerPoint draft.
 
-32 main slides and 5 appendix slides. Suggested main speaking time: about 23 minutes.
-
-The earlier PowerPoint and six-slide Beamer opening are preserved. The complete Beamer deck is the current presentation draft.
+The reference is ref/Final_Presentation_Regime_Basket_Classroom_v3.pptx. The deck uses notebook figures, editable charts, tables and diagrams. See pptx/README.txt for sources.

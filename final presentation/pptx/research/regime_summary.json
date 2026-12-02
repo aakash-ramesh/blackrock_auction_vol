@@ -1,0 +1,16 @@
+{
+  "development_control_log_rmse": 0.4638006817204204,
+  "development_augmented_log_rmse": 0.4678802018632126,
+  "development_change": 0.004079520142792188,
+  "confirmation_change": 0.008628206222508594,
+  "decision": "retain champion; added covariates worsen all four evaluated years",
+  "covariates": [
+    "prior-close activity",
+    "realized volatility",
+    "auction-share deviation",
+    "drawdown"
+  ],
+  "method": "same rows and historical champion configurations; each arm selects early-stopped tree count on the prior year; refit on rolling 5 years",
+  "source_recipe": "notebooks/challenger_utils.py",
+  "historical_study": "No HMM states or neural networks used. Raw market-state covariates only."
+}

@@ -1,35 +1,26 @@
 {
   "title": "Closing-Auction Volume Forecasting: Daily Model",
   "current_sections": [
-    "Introduction",
-    "Scope",
-    "Data",
+    "Scope and data",
     "Literature",
-    "Targets",
-    "Feature engineering",
-    "Metrics and evaluation",
-    "Ridge",
-    "LightGBM",
-    "CatBoost and XGBoost",
-    "Splines",
-    "Tail mixtures",
-    "Tweedie and events",
-    "HMM regimes",
-    "Final model and handoff"
+    "Target and feature engineering",
+    "Metrics and chronology",
+    "Ridge specification and segmentation",
+    "Boosted trees",
+    "Forecast errors and targeted methods",
+    "Daily model and handoff"
   ],
-  "slide_count": 37,
+  "slide_count": 33,
   "cloud_attempt": {
     "page_id": "page_5a4df9b89f2c81919d608d62edf342cd",
     "status": "empty: artifact preparation failed; local fallback used"
   },
-  "deliverable": "beamer/daily_model_final.pdf",
-  "authoring_script": ".build/build.mjs",
-  "suggested_opening_duration_minutes": 3.75,
-  "editable_master": "beamer/daily_model_final.tex",
-  "individual_slide_directory": "beamer/slides",
-  "main_slides": 32,
+  "deliverable": "output/daily_model_visual_revision.pptx",
+  "authoring_script": ".build/build_visual_ppt.mjs",
+  "editable_master": "output/daily_model_visual_revision.pptx",
+  "main_slides": 28,
   "appendix_slides": 5,
-  "suggested_main_duration_minutes": 22.916666666666668,
-  "revision": "Four model chapters; compact rerun and Tweedie material removed; opening preserved",
-  "model_chapters": 4
+  "revision": "Visual revision using notebook figures and slide-specific layouts from the reference deck.",
+  "format": "PowerPoint",
+  "target_talk_minutes": 25
 }

@@ -1,0 +1,3680 @@
+[
+  {
+    "title": "Closing-Auction Volume Forecasting",
+    "body": "BLACKROCK CAPSTONE\n Closing-Auction Forecasting\n Group 2\n Aakash Ramesh Arjo Bhattacharya\nAlisa Priyadarsini Ivan Sysoev",
+    "tables": [],
+    "axes": [],
+    "notes": "Both groups worked on the daily and intraday models. Group 2 presents the daily model first; the next group presents intraday updates. Names are taken from the midterm title page. Suggested time: 15 seconds.",
+    "source": "",
+    "key": "01_opening.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Project scope and objective",
+    "body": "Objective\nEstimate closing-auction liquidity to inform how much a trader can plan to execute at the close.\nThis presentation: daily closing-auction volume for NYSE-primary US common stocks.",
+    "tables": [
+      [
+        [
+          "Sponsor mandate",
+          "Requested deliverable"
+        ],
+        [
+          "Daily model",
+          "Predict end-of-day / closing-auction volume using information available through the previous close."
+        ],
+        [
+          "Intraday model",
+          "Update the daily forecast using information that arrives during the trading day."
+        ],
+        [
+          "Venue coverage",
+          "NYSE, Nasdaq, LSE, and ATS / dark pools in US or GB markets."
+        ],
+        [
+          "Research handoff",
+          "A findings report and Python code / notebooks to reproduce the analysis."
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "The sponsor screenshots distinguish a broad multi-venue mandate from what our available sources and completed modeling cover. Do not imply that Nasdaq, LSE or ATS/dark-pool models were implemented. The stated strategic benefit is to optimize execution at the close. Forecast accuracy supports that decision; this work does not demonstrate execution savings. Original screenshots: midterm presentation/sources/sponsor_brief_excerpt_1.png and sponsor_brief_excerpt_2.png. Suggested time: 35 seconds.",
+    "source": "Source: BlackRock sponsor-brief excerpts supplied with the midterm materials.",
+    "key": "02_opening.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Data sources",
+    "body": "",
+    "tables": [
+      [
+        [
+          "Data table",
+          "Source",
+          "Period",
+          "Information carried"
+        ],
+        [
+          "Auction daily",
+          "NYSE TAQ",
+          "2015\u20132025",
+          "Official closing-auction shares and price; historical auction activity."
+        ],
+        [
+          "Stock daily",
+          "CRSP",
+          "2011\u20132025",
+          "Daily volume, prices, returns, market capitalization and corporate-action fields."
+        ],
+        [
+          "Market daily",
+          "CRSP-derived",
+          "2011\u20132025",
+          "Market returns, volume, volatility and breadth."
+        ],
+        [
+          "Sector daily",
+          "CRSP-derived",
+          "2011\u20132025",
+          "Sector-level returns, activity and dispersion."
+        ],
+        [
+          "Event calendar",
+          "Project calendar",
+          "2011\u20132025",
+          "Month/quarter/year boundaries, expiry dates and short sessions."
+        ],
+        [
+          "Industry history",
+          "CRSP reference",
+          "1969\u20132025",
+          "Industry classification with validity intervals; joined to study dates."
+        ],
+        [
+          "Trade checkpoints",
+          "NYSE TAQ",
+          "2015\u20132025",
+          "Cumulative and recent trading activity at five checkpoints; intraday work."
+        ],
+        [
+          "Source anomalies",
+          "Supplied flags",
+          "12 Aug 2019",
+          "Identifies the date excluded because auction records are abnormally incomplete."
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "These are the eight directly read input tables documented in the raw-data audit. Source inventories and historical reference ranges are distinct from the modeling sample. Market and sector data are derived aggregates rather than independent exchange feeds. Industry-history coverage starts December 19, 1969, but only classifications valid on study dates enter the daily panel. Intraday checkpoint outcomes do not enter the prior-close daily model. Sources: midterm presentation/descriptive_stats/tables/dataset_inventory.csv and report.md; project data handoff. Suggested time: 30 seconds.",
+    "source": "Source: source-file inventory and extraction documentation. Stock-level tables join on PERMNO and date.",
+    "key": "03_opening.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Auction volume distribution",
+    "body": "\u2022 Raw shares have a long right tail: a few very large auctions dominate the scale.\n\u2022 Logs compress that range and make proportional differences easier to model.\n\u2022 The upper tail remains in model evaluation; only the plot range is capped.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              0.0434164,
+              60.4044092
+            ],
+            [
+              0.1299873,
+              15.2465578
+            ],
+            [
+              0.2165582,
+              7.3132587
+            ],
+            [
+              0.303129,
+              4.2306571
+            ],
+            [
+              0.3896999,
+              2.6838246
+            ],
+            [
+              0.4762707,
+              1.8822476
+            ],
+            [
+              0.5628416,
+              1.3446781
+            ],
+            [
+              0.6494125,
+              1.0183146
+            ],
+            [
+              0.7359833,
+              0.801577
+            ],
+            [
+              0.8225542,
+              0.6431725
+            ],
+            [
+              0.909125,
+              0.4867795
+            ],
+            [
+              0.9956959,
+              0.4239206
+            ],
+            [
+              1.0822668,
+              0.3389353
+            ],
+            [
+              1.1688376,
+              0.2831166
+            ],
+            [
+              1.2554085,
+              0.2469099
+            ],
+            [
+              1.3419793,
+              0.2102002
+            ],
+            [
+              1.4285502,
+              0.1895825
+            ],
+            [
+              1.5151211,
+              0.1463356
+            ],
+            [
+              1.6016919,
+              0.1282322
+            ],
+            [
+              1.6882628,
+              0.1206891
+            ],
+            [
+              1.7748337,
+              0.1051001
+            ],
+            [
+              1.8614045,
+              0.0950427
+            ],
+            [
+              1.9479754,
+              0.0880025
+            ],
+            [
+              2.0345462,
+              0.0653733
+            ],
+            [
+              2.1211171,
+              0.0593388
+            ],
+            [
+              2.207688,
+              0.0633618
+            ],
+            [
+              2.2942588,
+              0.05079
+            ],
+            [
+              2.3808297,
+              0.0437498
+            ],
+            [
+              2.4674005,
+              0.0512929
+            ],
+            [
+              2.5539714,
+              0.0397268
+            ],
+            [
+              2.6405423,
+              0.0326866
+            ],
+            [
+              2.7271131,
+              0.0377154
+            ],
+            [
+              2.813684,
+              0.0422412
+            ],
+            [
+              2.9002548,
+              0.0306752
+            ],
+            [
+              2.9868257,
+              0.031178
+            ],
+            [
+              3.0733966,
+              0.0251436
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "Auction volume",
+        "xlabel": "Millions of shares"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              5.0226558,
+              0.1342667
+            ],
+            [
+              5.3023635,
+              0.2127146
+            ],
+            [
+              5.5820712,
+              0.2328295
+            ],
+            [
+              5.8617789,
+              0.285631
+            ],
+            [
+              6.1414867,
+              0.3163061
+            ],
+            [
+              6.4211944,
+              0.4022971
+            ],
+            [
+              6.7009021,
+              0.4364924
+            ],
+            [
+              6.9806098,
+              0.5647246
+            ],
+            [
+              7.2603175,
+              0.7286607
+            ],
+            [
+              7.5400253,
+              0.9363465
+            ],
+            [
+              7.819733,
+              1.1706846
+            ],
+            [
+              8.0994407,
+              1.4346921
+            ],
+            [
+              8.3791484,
+              1.779159
+            ],
+            [
+              8.6588561,
+              2.1915135
+            ],
+            [
+              8.9385639,
+              2.7778616
+            ],
+            [
+              9.2182716,
+              3.4260628
+            ],
+            [
+              9.4979793,
+              4.2080278
+            ],
+            [
+              9.777687,
+              5.0629092
+            ],
+            [
+              10.0573947,
+              5.8564403
+            ],
+            [
+              10.3371025,
+              6.4347424
+            ],
+            [
+              10.6168102,
+              6.760603
+            ],
+            [
+              10.8965179,
+              6.9748263
+            ],
+            [
+              11.1762256,
+              6.8204447
+            ],
+            [
+              11.4559333,
+              6.6037072
+            ],
+            [
+              11.7356411,
+              6.1531344
+            ],
+            [
+              12.0153488,
+              5.5753352
+            ],
+            [
+              12.2950565,
+              4.9467459
+            ],
+            [
+              12.5747642,
+              4.2060164
+            ],
+            [
+              12.854472,
+              3.4336059
+            ],
+            [
+              13.1341797,
+              2.6938821
+            ],
+            [
+              13.4138874,
+              2.0808818
+            ],
+            [
+              13.6935951,
+              1.5413008
+            ],
+            [
+              13.9733028,
+              1.0937453
+            ],
+            [
+              14.2530106,
+              0.7251406
+            ],
+            [
+              14.5327183,
+              0.477225
+            ],
+            [
+              14.812426,
+              0.3258607
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "log(1+auction shares",
+        "xlabel": "Natural log units"
+      }
+    ],
+    "notes": "Histograms are rebuilt from raw eligible auction labels and the same common-reference sample used for target-distribution comparisons. Select 200,000 eligible stock-days by deterministic hash ordering, then retain observed positive references, leaving 198,858. Each bin is a fraction of all retained sample observations, so displayed mass is approximately 99 percent. This sample is descriptive; no training rows are dropped by the display cap. Log compression does not prove normality. Suggested time: 30 seconds.",
+    "source": "Descriptive sample: 198,858 stock-days, 2015\u20132025. Each plot displays its central 99%.",
+    "key": "04_opening.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Missing values and data treatment",
+    "body": "\u2022 Missing auction labels: retain as missing and exclude from supervised fitting and scoring. Do not replace with zero volume.\n\u2022 Source anomaly: exclude 12 August 2019 as a supervised outcome date.\n\u2022 Missing continuous predictors: use a median fitted on historical training data; add a missingness indicator when required.\n\u2022 Categories and flags: fit category levels historically; encode unknown levels and distinguish missing flags when required.\n\u2022 Extreme inputs: learn transformations, clipping thresholds and scaling inside each training window.\n\u2022 Short auction histories: use a training-label median when the target reference is unavailable; learn forecast bounds historically.",
+    "tables": [],
+    "axes": [],
+    "notes": "Continuous clipping uses the historical 0.5 and 99.5 percentiles; forecast bounds use label 0.1 and 99.9 percentiles. These are different operations. Binary fields use zero fill and a missing flag where needed. Rolling windows end before the forecast row; preserve missing history until fitting. A source anomaly is excluded as a label, while historical windows retain the recorded project treatment of that source row. No global full-sample median is used for imputation. Suggested time: 35 seconds.",
+    "source": "Sources: raw-data audit and model preprocessing / reconstruction specifications.",
+    "key": "05_opening.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Literature review: auction concentration",
+    "body": "Published finding\nBogousslavsky and Muravyev (2023) document growth in US closing-auction activity and links to indexing / ETFs.\nOur evidence\nAverage auction concentration rises from 8.26% in 2017 to 14.91% in 2025 in our NYSE sample.\nModel implication: use an adaptive historical auction reference and evaluate models chronologically.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              2017.0,
+              8.253665
+            ],
+            [
+              2018.0,
+              9.549561
+            ],
+            [
+              2019.0,
+              10.727874
+            ],
+            [
+              2020.0,
+              10.643605
+            ],
+            [
+              2021.0,
+              11.173337
+            ],
+            [
+              2022.0,
+              11.186697
+            ],
+            [
+              2023.0,
+              12.903176
+            ],
+            [
+              2024.0,
+              14.844126
+            ],
+            [
+              2025.0,
+              14.91333
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "",
+        "xlabel": ""
+      }
+    ],
+    "notes": "The graph averages stock-level auction/daily-volume ratios within each date and then averages dates within a year. It is equal-stock concentration, not volume-weighted market share. Invalid fractions are excluded. It qualitatively supports growth in our universe; it is not a direct replication of the paper period or all-US population. Index holdings are unavailable, so we cannot identify an ETF or passive-ownership mechanism. Literature: https://doi.org/10.1016/j.finmar.2023.100852 . Empirical source: master_research/empirical_evidence/daily_panel.csv. Suggested time: 40 seconds.",
+    "source": "Sources: Bogousslavsky and Muravyev (2023); project empirical study, 2017\u20132025.",
+    "key": "06_opening.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Literature review: calendar effects",
+    "body": "Published finding\nNYSE Research (2024) reports larger closing-auction fractions around quarterly options expiry and major index rebalances.\nOur evidence\nAuction concentration is higher on month-end, quarter-end and quarterly-expiry dates.\nModel implication: include known calendar flags and test historical event-response features.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.0,
+              11.401398
+            ],
+            [
+              1.0,
+              11.46882
+            ],
+            [
+              2.0,
+              11.236681
+            ]
+          ],
+          [
+            [
+              0.0,
+              16.87316
+            ],
+            [
+              1.0,
+              18.177821
+            ],
+            [
+              2.0,
+              32.525332
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "",
+        "xlabel": ""
+      }
+    ],
+    "notes": "Each event uses its own complement as control. Month-end here excludes quarter-end; quarter-end is separate. Quarterly expiry can overlap the other calendar categories. These are unadjusted descriptive means of daily equal-stock fractions, not causal estimates or verified index-rebalance effects. The separate adjusted project regressions retain positive associations. No expiry date is silently relabeled a rebalance. Source: master_research/empirical_evidence/calendar_raw_annual.csv. Literature: https://www.nyse.com/data-insights/nyse-introduces-daily-us-equity-market-statistics-report . Suggested time: 40 seconds.",
+    "source": "Sources: NYSE Research, 16 September 2024; project calendar comparisons, 2017\u20132025.",
+    "key": "07_literature.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Target variable exploration",
+    "body": "",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              0.0434164,
+              60.4044092
+            ],
+            [
+              0.1299873,
+              15.2465578
+            ],
+            [
+              0.2165582,
+              7.3132587
+            ],
+            [
+              0.303129,
+              4.2306571
+            ],
+            [
+              0.3896999,
+              2.6838246
+            ],
+            [
+              0.4762707,
+              1.8822476
+            ],
+            [
+              0.5628416,
+              1.3446781
+            ],
+            [
+              0.6494125,
+              1.0183146
+            ],
+            [
+              0.7359833,
+              0.801577
+            ],
+            [
+              0.8225542,
+              0.6431725
+            ],
+            [
+              0.909125,
+              0.4867795
+            ],
+            [
+              0.9956959,
+              0.4239206
+            ],
+            [
+              1.0822668,
+              0.3389353
+            ],
+            [
+              1.1688376,
+              0.2831166
+            ],
+            [
+              1.2554085,
+              0.2469099
+            ],
+            [
+              1.3419793,
+              0.2102002
+            ],
+            [
+              1.4285502,
+              0.1895825
+            ],
+            [
+              1.5151211,
+              0.1463356
+            ],
+            [
+              1.6016919,
+              0.1282322
+            ],
+            [
+              1.6882628,
+              0.1206891
+            ],
+            [
+              1.7748337,
+              0.1051001
+            ],
+            [
+              1.8614045,
+              0.0950427
+            ],
+            [
+              1.9479754,
+              0.0880025
+            ],
+            [
+              2.0345462,
+              0.0653733
+            ],
+            [
+              2.1211171,
+              0.0593388
+            ],
+            [
+              2.207688,
+              0.0633618
+            ],
+            [
+              2.2942588,
+              0.05079
+            ],
+            [
+              2.3808297,
+              0.0437498
+            ],
+            [
+              2.4674005,
+              0.0512929
+            ],
+            [
+              2.5539714,
+              0.0397268
+            ],
+            [
+              2.6405423,
+              0.0326866
+            ],
+            [
+              2.7271131,
+              0.0377154
+            ],
+            [
+              2.813684,
+              0.0422412
+            ],
+            [
+              2.9002548,
+              0.0306752
+            ],
+            [
+              2.9868257,
+              0.031178
+            ],
+            [
+              3.0733966,
+              0.0251436
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "Raw shares",
+        "xlabel": "Millions of shares"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              5.0226558,
+              0.1342667
+            ],
+            [
+              5.3023635,
+              0.2127146
+            ],
+            [
+              5.5820712,
+              0.2328295
+            ],
+            [
+              5.8617789,
+              0.285631
+            ],
+            [
+              6.1414867,
+              0.3163061
+            ],
+            [
+              6.4211944,
+              0.4022971
+            ],
+            [
+              6.7009021,
+              0.4364924
+            ],
+            [
+              6.9806098,
+              0.5647246
+            ],
+            [
+              7.2603175,
+              0.7286607
+            ],
+            [
+              7.5400253,
+              0.9363465
+            ],
+            [
+              7.819733,
+              1.1706846
+            ],
+            [
+              8.0994407,
+              1.4346921
+            ],
+            [
+              8.3791484,
+              1.779159
+            ],
+            [
+              8.6588561,
+              2.1915135
+            ],
+            [
+              8.9385639,
+              2.7778616
+            ],
+            [
+              9.2182716,
+              3.4260628
+            ],
+            [
+              9.4979793,
+              4.2080278
+            ],
+            [
+              9.777687,
+              5.0629092
+            ],
+            [
+              10.0573947,
+              5.8564403
+            ],
+            [
+              10.3371025,
+              6.4347424
+            ],
+            [
+              10.6168102,
+              6.760603
+            ],
+            [
+              10.8965179,
+              6.9748263
+            ],
+            [
+              11.1762256,
+              6.8204447
+            ],
+            [
+              11.4559333,
+              6.6037072
+            ],
+            [
+              11.7356411,
+              6.1531344
+            ],
+            [
+              12.0153488,
+              5.5753352
+            ],
+            [
+              12.2950565,
+              4.9467459
+            ],
+            [
+              12.5747642,
+              4.2060164
+            ],
+            [
+              12.854472,
+              3.4336059
+            ],
+            [
+              13.1341797,
+              2.6938821
+            ],
+            [
+              13.4138874,
+              2.0808818
+            ],
+            [
+              13.6935951,
+              1.5413008
+            ],
+            [
+              13.9733028,
+              1.0937453
+            ],
+            [
+              14.2530106,
+              0.7251406
+            ],
+            [
+              14.5327183,
+              0.477225
+            ],
+            [
+              14.812426,
+              0.3258607
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "Log shares",
+        "xlabel": "Natural log units"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              0.4742407,
+              22.8343843
+            ],
+            [
+              0.9696303,
+              41.5879673
+            ],
+            [
+              1.4650199,
+              17.6175965
+            ],
+            [
+              1.9604095,
+              6.7384767
+            ],
+            [
+              2.4557991,
+              3.1600439
+            ],
+            [
+              2.9511887,
+              1.794748
+            ],
+            [
+              3.4465783,
+              1.1752105
+            ],
+            [
+              3.9419679,
+              0.7874966
+            ],
+            [
+              4.4373575,
+              0.5974112
+            ],
+            [
+              4.9327471,
+              0.4359895
+            ],
+            [
+              5.4281367,
+              0.3389353
+            ],
+            [
+              5.9235263,
+              0.2780879
+            ],
+            [
+              6.4189159,
+              0.215229
+            ],
+            [
+              6.9143054,
+              0.1790222
+            ],
+            [
+              7.409695,
+              0.1664504
+            ],
+            [
+              7.9050846,
+              0.1307466
+            ],
+            [
+              8.4004742,
+              0.1206891
+            ],
+            [
+              8.8958638,
+              0.109626
+            ],
+            [
+              9.3912534,
+              0.0849853
+            ],
+            [
+              9.886643,
+              0.0719106
+            ],
+            [
+              10.3820326,
+              0.0658762
+            ],
+            [
+              10.8774222,
+              0.0648704
+            ],
+            [
+              11.3728118,
+              0.0533044
+            ],
+            [
+              11.8682014,
+              0.046767
+            ],
+            [
+              12.363591,
+              0.0422412
+            ],
+            [
+              12.8589806,
+              0.0432469
+            ],
+            [
+              13.3543702,
+              0.0276579
+            ],
+            [
+              13.8497598,
+              0.039224
+            ],
+            [
+              14.3451493,
+              0.0336924
+            ],
+            [
+              14.8405389,
+              0.0251436
+            ],
+            [
+              15.3359285,
+              0.023635
+            ],
+            [
+              15.8313181,
+              0.0241378
+            ],
+            [
+              16.3267077,
+              0.0226292
+            ],
+            [
+              16.8220973,
+              0.0191091
+            ],
+            [
+              17.3174869,
+              0.0211206
+            ],
+            [
+              17.8128765,
+              0.0216235
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "Median-relative ratio",
+        "xlabel": "A_t/M_20,t"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              -0.6872798,
+              17.4104135
+            ],
+            [
+              -0.1842542,
+              37.3130576
+            ],
+            [
+              0.3187713,
+              22.4235384
+            ],
+            [
+              0.8217968,
+              9.0416277
+            ],
+            [
+              1.3248223,
+              4.2321657
+            ],
+            [
+              1.8278479,
+              2.3463979
+            ],
+            [
+              2.3308734,
+              1.4512868
+            ],
+            [
+              2.8338989,
+              0.9574671
+            ],
+            [
+              3.3369245,
+              0.7326836
+            ],
+            [
+              3.83995,
+              0.5370667
+            ],
+            [
+              4.3429755,
+              0.4229148
+            ],
+            [
+              4.846001,
+              0.3248549
+            ],
+            [
+              5.3490266,
+              0.2559615
+            ],
+            [
+              5.8520521,
+              0.2132175
+            ],
+            [
+              6.3550776,
+              0.1755021
+            ],
+            [
+              6.8581032,
+              0.1629303
+            ],
+            [
+              7.3611287,
+              0.1156604
+            ],
+            [
+              7.8641542,
+              0.10158
+            ],
+            [
+              8.3671797,
+              0.1071116
+            ],
+            [
+              8.8702053,
+              0.085991
+            ],
+            [
+              9.3732308,
+              0.0668819
+            ],
+            [
+              9.8762563,
+              0.0698991
+            ],
+            [
+              10.3792819,
+              0.0683905
+            ],
+            [
+              10.8823074,
+              0.0447556
+            ],
+            [
+              11.3853329,
+              0.039224
+            ],
+            [
+              11.8883584,
+              0.0407326
+            ],
+            [
+              12.391384,
+              0.0367096
+            ],
+            [
+              12.8944095,
+              0.0331895
+            ],
+            [
+              13.397435,
+              0.0346981
+            ],
+            [
+              13.9004606,
+              0.0316809
+            ],
+            [
+              14.4034861,
+              0.0206177
+            ],
+            [
+              14.9065116,
+              0.0226292
+            ],
+            [
+              15.4095371,
+              0.0221263
+            ],
+            [
+              15.9125627,
+              0.0176005
+            ],
+            [
+              16.4155882,
+              0.0206177
+            ],
+            [
+              16.9186137,
+              0.0181034
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "One-day simple growth",
+        "xlabel": "A_t/A_t-1"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              -1.4182398,
+              0.2081888
+            ],
+            [
+              -1.2967764,
+              0.312786
+            ],
+            [
+              -1.1753131,
+              0.5033743
+            ],
+            [
+              -1.0538497,
+              0.7854851
+            ],
+            [
+              -0.9323863,
+              1.2104114
+            ],
+            [
+              -0.8109229,
+              1.8958252
+            ],
+            [
+              -0.6894596,
+              3.0911505
+            ],
+            [
+              -0.5679962,
+              4.6032848
+            ],
+            [
+              -0.4465328,
+              6.4025586
+            ],
+            [
+              -0.3250695,
+              8.2561426
+            ],
+            [
+              -0.2036061,
+              9.8049865
+            ],
+            [
+              -0.0821427,
+              10.3093665
+            ],
+            [
+              0.0393206,
+              10.0182039
+            ],
+            [
+              0.160784,
+              8.7207957
+            ],
+            [
+              0.2822474,
+              7.2810749
+            ],
+            [
+              0.4037107,
+              5.841857
+            ],
+            [
+              0.5251741,
+              4.4001247
+            ],
+            [
+              0.6466375,
+              3.3285058
+            ],
+            [
+              0.7681009,
+              2.4856933
+            ],
+            [
+              0.8895642,
+              1.9164429
+            ],
+            [
+              1.0110276,
+              1.4613443
+            ],
+            [
+              1.132491,
+              1.1686731
+            ],
+            [
+              1.2539543,
+              0.9670217
+            ],
+            [
+              1.3754177,
+              0.7452554
+            ],
+            [
+              1.4968811,
+              0.6371381
+            ],
+            [
+              1.6183444,
+              0.5104145
+            ],
+            [
+              1.7398078,
+              0.4153718
+            ],
+            [
+              1.8612712,
+              0.3424554
+            ],
+            [
+              1.9827345,
+              0.3007171
+            ],
+            [
+              2.1041979,
+              0.2499271
+            ],
+            [
+              2.2256613,
+              0.2107031
+            ],
+            [
+              2.3471247,
+              0.1724849
+            ],
+            [
+              2.468588,
+              0.1372839
+            ],
+            [
+              2.5900514,
+              0.1181748
+            ],
+            [
+              2.7115148,
+              0.0965513
+            ],
+            [
+              2.8329781,
+              0.0895111
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "Median-relative log residual",
+        "xlabel": "Log difference"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              -2.7056184,
+              0.1342667
+            ],
+            [
+              -2.5478477,
+              0.1820394
+            ],
+            [
+              -2.390077,
+              0.2081888
+            ],
+            [
+              -2.2323062,
+              0.3097688
+            ],
+            [
+              -2.0745355,
+              0.3489927
+            ],
+            [
+              -1.9167648,
+              0.4359895
+            ],
+            [
+              -1.7589941,
+              0.5878567
+            ],
+            [
+              -1.6012233,
+              0.7231291
+            ],
+            [
+              -1.4434526,
+              1.0057428
+            ],
+            [
+              -1.2856819,
+              1.243601
+            ],
+            [
+              -1.1279112,
+              1.7318891
+            ],
+            [
+              -0.9701405,
+              2.3665128
+            ],
+            [
+              -0.8123697,
+              3.3813073
+            ],
+            [
+              -0.654599,
+              4.6314456
+            ],
+            [
+              -0.4968283,
+              6.4644118
+            ],
+            [
+              -0.3390576,
+              8.6217301
+            ],
+            [
+              -0.1812869,
+              10.4743083
+            ],
+            [
+              -0.0235161,
+              11.1873799
+            ],
+            [
+              0.1342546,
+              10.4426274
+            ],
+            [
+              0.2920253,
+              8.9164127
+            ],
+            [
+              0.449796,
+              6.7736777
+            ],
+            [
+              0.6075667,
+              4.8914301
+            ],
+            [
+              0.7653375,
+              3.5910046
+            ],
+            [
+              0.9231082,
+              2.5938107
+            ],
+            [
+              1.0808789,
+              1.8978366
+            ],
+            [
+              1.2386496,
+              1.4025083
+            ],
+            [
+              1.3964203,
+              1.0811735
+            ],
+            [
+              1.5541911,
+              0.8518641
+            ],
+            [
+              1.7119618,
+              0.6592644
+            ],
+            [
+              1.8697325,
+              0.4998542
+            ],
+            [
+              2.0275032,
+              0.3967655
+            ],
+            [
+              2.185274,
+              0.2926712
+            ],
+            [
+              2.3430447,
+              0.2448984
+            ],
+            [
+              2.5008154,
+              0.1729878
+            ],
+            [
+              2.6585861,
+              0.1463356
+            ],
+            [
+              2.8163568,
+              0.105603
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "One-day log growth",
+        "xlabel": "Log difference"
+      }
+    ],
+    "notes": "All 13 targets: raw volume, square root, log level, one-day log growth, one-day simple growth, log residuals around median20/60 and mean20/60, median20 ratio, ADV20 ratio, ADV20 log residual, and median20 share residual. The six plots show representative families; the score comparison and stability evidence determine the retained target. Axes are native target units and are intentionally different. Source: raw reconstruction matching master notebook 02; data/revised_target_histograms.csv. Suggested time: 55 seconds.",
+    "source": "Six representative alternatives from 13 tested formulations. Same 198,858 stock-days; central 99% of each distribution.",
+    "key": "08_target.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Target variable comparison",
+    "body": "Selected target: r = log(1 + auction shares) \u2212 log(1 + trailing median20).\nReconstruct shares from the historical median and predicted residual.\nThis compresses extremes and adapts to each stock\u2019s volume scale.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.48811061,
+              4.0
+            ],
+            [
+              0.48818075,
+              3.0
+            ],
+            [
+              0.49098418,
+              2.0
+            ],
+            [
+              0.49647913,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "Direct log level",
+          "One-day log growth",
+          "60-row median residual",
+          "20-row median residual"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "2022\u20132024 equal-year averages. Current target 0.48811 versus growth 0.49098. The separate controlled tree study also retained the median-relative target. Stability tests on a balanced 1,003-stock cohort are descriptive and favor continuously covered stocks. Avoid treating a stationarity test as sufficient for target selection. Suggested time: 45 seconds.",
+    "source": "Source: 13-target ridge experiment. Same 58 sources, historical samples, log-RMSE selection and common forecast bounds.",
+    "key": "09_target_comparison.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Feature engineering: compact inputs",
+    "body": "Compact base: 19 auction-history + 23 calendar + 16 liquidity sources = 58.",
+    "tables": [
+      [
+        [
+          "Family",
+          "Features considered",
+          "Transformations",
+          "Rationale"
+        ],
+        [
+          "Auction history",
+          "Lags 1/2/5; means 5/20/60; medians 20/60",
+          "Prior-row windows; fitted log(1+x) where skewed",
+          "Stock-specific auction scale and recent activity."
+        ],
+        [
+          "Variation / participation",
+          "Dispersion, CV, auction share; short/long and ADV ratios; prior spike",
+          "Rolling statistics and ratios; lagged flags",
+          "Separate stable participation from unusual auction demand."
+        ],
+        [
+          "Calendar",
+          "Weekday/month; month/quarter/year boundaries; expiry; early close",
+          "Category encoding; binary flags; distance-to-event counts",
+          "Capture scheduled participation and session-length changes."
+        ],
+        [
+          "Daily activity",
+          "Volume lags/means/dispersion; abnormal and dollar volume",
+          "Lagged logs; rolling means; relative-activity ratios",
+          "Capture trading activity beyond auction history."
+        ],
+        [
+          "Trading frictions",
+          "Turnover, Amihud, quoted spread, high\u2013low range",
+          "Lagged/rolling measures; fitted log and clipping",
+          "Represent liquidity and trading-cost differences."
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "Rows group the 58 source features rather than encoded matrix columns. Prior observation counts, days since last auction, and auction-history missingness are also included in the auction family. Log decisions, clipping thresholds, imputation and scale parameters are learned in each historical fitting window. No same-day realized auction share or final daily volume enters the daily forecast. Suggested time: 45 seconds.",
+    "source": "Sources: approved daily-feature catalog and historical preprocessing specifications.",
+    "key": "10_feature_families.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Feature engineering: broader inputs and ratios",
+    "body": "Broad catalog: 99 sources. Compact 58 + three ratios = 61-source tree.",
+    "tables": [
+      [
+        [
+          "Family",
+          "Features considered",
+          "Transformations",
+          "Rationale"
+        ],
+        [
+          "Returns / price",
+          "Lagged return and gap; momentum and volatility over 5/20/60 rows; price",
+          "Signed returns; rolling moments; fitted clipping",
+          "Test whether recent movement and uncertainty affect demand."
+        ],
+        [
+          "Size / history",
+          "Market cap, shares outstanding, history/coverage counts, cross-sectional ranks",
+          "Lagged logs; prior-close percentiles; history counts",
+          "Distinguish stock scale, liquidity and short histories."
+        ],
+        [
+          "Market / sector",
+          "Return, volume, volatility, breadth, dispersion",
+          "Prior-close aggregates and rolling statistics",
+          "Test common trading conditions beyond stock history."
+        ],
+        [
+          "Security / actions",
+          "Dated industry; lagged dividend/distribution flags",
+          "Validity-interval joins; historical category encoding",
+          "Represent classification and corporate-event information."
+        ],
+        [
+          "Explicit ratios",
+          "Prior auction / median20; mean5 / median20; prior auction / median60",
+          "log[(1+x)/(1+m)] from prior-only histories",
+          "Let trees split directly on relative auction activity."
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "The broader catalog adds 11 return/price, 10 size/history, eight market, eight sector and four security/action sources to the compact 58. The ratio additions are separate from those 99. Continuous transformation rules are fit historically; do not imply every variable receives every transformation. Slide 12 retains the exact ratio equations as requested. Suggested time: 40 seconds.",
+    "source": "Sources: feature catalog and ratio definitions. Broader candidate families are not all retained by the final daily model.",
+    "key": "11_calendar.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Transformations and relative-activity ratios",
+    "body": "Historical preprocessing: log skewed inputs; fit clipping, imputation, category encoding and scaling inside each training window.\nThree relative-activity features:\nlog[(1 + prior auction)/(1 + median20)]\nlog[(1 + average5 auction)/(1 + median20)]\nlog[(1 + prior auction)/(1 + median60)]\nEvery realized input ends at the preceding stock row.",
+    "tables": [],
+    "axes": [],
+    "notes": "Predictor clipping uses historical 0.5 and 99.5 percentiles. Forecast clipping is separate, using label 0.1 and 99.9 percentiles. The three ratios are logged smoothed ratios, not simple raw ratios. Ridge can express a log ratio by differencing logged inputs. Explicit ratios help trees split on relative activity directly. Suggested time: 40 seconds.",
+    "source": "Source: master research notebook 03 and daily preprocessing helpers.",
+    "key": "12_transformations.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Model evaluation metrics",
+    "body": "Let e_i=log(1+Forecast shares_i)-log(1+A_i).\nPrimary selection: log RMSE. Report WAPE and bias alongside it.",
+    "tables": [
+      [
+        [
+          "Metric",
+          "Definition",
+          "Why it suits this problem"
+        ],
+        [
+          "Log RMSE",
+          "\u221an^-1\u03a3_i e_i^2",
+          "Auction sizes span orders of magnitude. Proportional error lets small and large stocks contribute, while squaring penalizes serious relative misses."
+        ],
+        [
+          "Stock WAPE",
+          "\u03a3_i|Forecast shares_i-A_i|/\u03a3_i A_i",
+          "Execution planning concerns shares. This measures total absolute share error without unstable division by each tiny auction."
+        ],
+        [
+          "Aggregate bias",
+          "\u03a3_iForecast shares_i/\u03a3_i A_i-1",
+          "Persistent over- or underprediction misstates total available liquidity, even when other errors look acceptable."
+        ],
+        [
+          "Log MAE",
+          "n^-1\u03a3_i|e_i|",
+          "A less outlier-sensitive companion checks whether gains are broad and supports paired uncertainty comparisons."
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "Raw-share MAE/RMSE, R-squared, rank correlation and coverage remain in the appendix. A pure share-RMSE objective can be dominated by the largest auctions, while MAPE gives unstable weights to tiny realized volumes. WAPE still emphasizes larger share errors by design. Bias permits cancellation, so it cannot replace WAPE. Log MAE uncertainty and the primary log RMSE practical threshold are deliberately different diagnostics. Suggested time: 50 seconds.",
+    "source": "Source: model-evaluation specifications. Development metrics average 2022\u20132024 annual values equally.",
+    "key": "13_metrics.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "Chronological tuning, validation and refitting",
+    "body": "Development: 2022\u20132024. Retrospective confirmation: 2025.\nChallenger replacement: at least 0.002 lower mean development log RMSE, no year more than 0.002 worse, and favorable paired log-MAE uncertainty.",
+    "tables": [
+      [
+        [
+          "Forecast year",
+          "Tuning fit",
+          "Validation",
+          "Final refit"
+        ],
+        [
+          "2022",
+          "2016\u20132020",
+          "2021",
+          "2017\u20132021"
+        ],
+        [
+          "2023",
+          "2017\u20132021",
+          "2022",
+          "2018\u20132022"
+        ],
+        [
+          "2024",
+          "2018\u20132022",
+          "2023",
+          "2019\u20132023"
+        ],
+        [
+          "2025",
+          "2019\u20132023",
+          "2024",
+          "2020\u20132024"
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "No random train-test split. The preceding year selects penalties, tree count and configurations; final refitting includes that year. Histories update during the forecast year but model parameters stay fixed. All years were already inspected; 2025 is not an untouched holdout. Ridge finalist selection uses a practical tie rule, while later challenger replacement has additional conditions. Some spline/tail gates also require no WAPE deterioration. Resampling methods differ by study. Suggested time: 65 seconds.",
+    "source": "Source: master research notebooks 04\u201306. All eligible test rows are scored. Earlier studies have documented rule variants.",
+    "key": "14_folds.tex",
+    "section": "PROJECT"
+  },
+  {
+    "title": "1. Ridge: model specification",
+    "body": "Ridge minimizes residual squared error plus \u03bb \u00d7 \u03a3\u03b2\u00b2.\nOne pooled model across stocks, with an unpenalized intercept.\nValidate shrinkage historically; test windows, weights, features and segmentation.\nSelected: 58 sources, median-relative log target, uniform weights and five-year rolling history.",
+    "tables": [],
+    "axes": [],
+    "notes": "Preprocessing is learned historically. The selected finalist uses tuning/validation/refit caps of 250k/120k/350k and a seven-penalty grid from 1e-7 to 1e-1. Ridge is not being presented as a causal explanation. The next slides summarize the specification search and separate models. Suggested time: 40 seconds.",
+    "source": "Source: master research notebook 04. Coefficients describe conditional associations in transformed inputs.",
+    "key": "15_ridge_model.tex",
+    "section": "RIDGE"
+  },
+  {
+    "title": "Ridge: historical baselines",
+    "body": "Learned adjustments add signal beyond a trailing historical level",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.62113569,
+              5.0
+            ],
+            [
+              0.62872615,
+              4.0
+            ],
+            [
+              0.69825359,
+              3.0
+            ],
+            [
+              0.71392039,
+              2.0
+            ],
+            [
+              0.50039544,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "Initial global ridge",
+          "Previous auction",
+          "5-row average",
+          "60-row median",
+          "20-row median with fallback"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "The initial global ridge uses 99 sources and direct log level; it is not the final compact ridge. Unfallbacked historical rules are scored on available rows, while the fallback median and ridge cover the eligible universe. Therefore the unfallbacked rule comparisons also reflect slight sample differences. All headline baseline metrics are development-only despite some original tables averaging four years. Suggested time: 35 seconds.",
+    "source": "Source: historical baseline annual files, recomputed as equal-year 2022\u20132024 averages. Rule coverage differs.",
+    "key": "16_baselines.tex",
+    "section": "RIDGE"
+  },
+  {
+    "title": "Ridge: specification exploration",
+    "body": "Compact ridge: 0.48764. Best larger model: 0.48677. Gap: 0.00088.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.49897713,
+              7.0
+            ],
+            [
+              0.49609171,
+              6.0
+            ],
+            [
+              0.49220277,
+              5.0
+            ],
+            [
+              0.49058764,
+              4.0
+            ],
+            [
+              0.4876427,
+              3.0
+            ],
+            [
+              0.48710268,
+              2.0
+            ],
+            [
+              0.48676537,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "Recent-weighted full, 99",
+          "Full residual, 99",
+          "Compact + liquidity, 58",
+          "Auction + calendar, 42",
+          "Rolling 3y, residual, 99",
+          "Rolling 5y, log level, 99",
+          "Expanding, log level, 99"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "The 58-source auction/calendar/liquidity model is within the practical tie range, so it becomes the frozen linear benchmark. The 42-source auction/calendar model falls outside that range. Rolling versus expanding, residual versus level, recent weights and broader inputs were compared. Fewer features is a tie-break, not a claim that the compact model has the lowest numerical score. Suggested time: 45 seconds.",
+    "source": "Source: global ridge finalist study. Within 0.002 of best, prefer fewer source features.",
+    "key": "17_ridge_selection.tex",
+    "section": "RIDGE"
+  },
+  {
+    "title": "Ridge: global and segmented models",
+    "body": "The best size split improves log RMSE by 0.00116, below 0.002",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.4876427,
+              6.0
+            ],
+            [
+              0.48743419,
+              5.0
+            ],
+            [
+              0.48648038,
+              4.0
+            ],
+            [
+              0.4867282,
+              3.0
+            ],
+            [
+              0.48906562,
+              2.0
+            ],
+            [
+              0.48796076,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "Short-history specialist",
+          "Event specialists",
+          "Size x liquidity split",
+          "Independent size thirds",
+          "Size interactions",
+          "Global compact ridge"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "Tested interactions, hard splits by size/liquidity/intensity, a 2x2 split, event specialists and a short-history specialist. The size split WAPE is 36.41 versus 36.80 percent for compact pooled ridge, but bias becomes more negative. Event and history specialists fall back to global models where necessary. The segmentation study uses a four-point penalty grid versus seven in the finalist study. Suggested time: 40 seconds.",
+    "source": "Source: ridge segmentation study. Assignments use available daily characteristics and historical preprocessing.",
+    "key": "18_segmentation.tex",
+    "section": "RIDGE"
+  },
+  {
+    "title": "Ridge: coefficients and variable interpretation",
+    "body": "Dots show mean coefficients across development fits. Lines show the fitted minimum\u2013maximum range.\nSigns are stable for these inputs. Coefficient magnitudes are not a universal importance ranking across flags and scaled continuous variables.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              0.0,
+              0.4
+            ],
+            [
+              0.0,
+              6.6
+            ]
+          ],
+          [
+            [
+              1.6100937,
+              6.0
+            ],
+            [
+              1.6229275,
+              6.0
+            ]
+          ],
+          [
+            [
+              1.6185868,
+              6.0
+            ]
+          ],
+          [
+            [
+              0.7010388,
+              5.0
+            ],
+            [
+              0.7254675,
+              5.0
+            ]
+          ],
+          [
+            [
+              0.7105293,
+              5.0
+            ]
+          ],
+          [
+            [
+              -0.6403203,
+              4.0
+            ],
+            [
+              -0.5031148,
+              4.0
+            ]
+          ],
+          [
+            [
+              -0.5851792,
+              4.0
+            ]
+          ],
+          [
+            [
+              0.3274767,
+              3.0
+            ],
+            [
+              0.3925012,
+              3.0
+            ]
+          ],
+          [
+            [
+              0.357802,
+              3.0
+            ]
+          ],
+          [
+            [
+              0.1514916,
+              2.0
+            ],
+            [
+              0.2109482,
+              2.0
+            ]
+          ],
+          [
+            [
+              0.1883145,
+              2.0
+            ]
+          ],
+          [
+            [
+              0.2180656,
+              1.0
+            ],
+            [
+              0.2920359,
+              1.0
+            ]
+          ],
+          [
+            [
+              0.2504473,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "20-row mean dollar volume"
+        ],
+        "title": "",
+        "xlabel": "Coefficient in transformed inputs"
+      }
+    ],
+    "notes": "Interpret coefficients jointly with model specification and feature-family tests. These are conditional associations, not causal effects. Correlated histories can share or offset signal. The negative median20 coefficient partly reflects target normalization, so this display uses selected calendar, auction and liquidity inputs rather than ranking all slopes by magnitude. Full evidence remains in data/ridge_coefficient_evidence.csv. Suggested time: 40 seconds.",
+    "source": "Source: selected compact ridge, coefficients from the 2022\u20132024 evaluation fits. Ranges are not confidence intervals.",
+    "key": "19_ridge_importance.tex",
+    "section": "RIDGE"
+  },
+  {
+    "title": "2. Tree methods",
+    "body": "Common comparison: median-relative log target, 61 sources, historical validation and the same eligible evaluation rows.\nTrees allow thresholds and interactions between auction history, liquidity and known events.",
+    "tables": [
+      [
+        [
+          "Model",
+          "Fitting approach",
+          "Tuning explored"
+        ],
+        [
+          "LightGBM",
+          "Leaf-wise boosted trees",
+          "Leaves, learning rate, minimum leaf size, row/feature sampling and penalties. Eight final configurations."
+        ],
+        [
+          "CatBoost",
+          "Symmetric boosted trees",
+          "Depth 6/8 and L2 penalty 3/10, with learning rate 0.08. Four configurations."
+        ],
+        [
+          "XGBoost",
+          "Regularized histogram-based boosting",
+          "Depth 4/6/8, learning rate, child weight, sampling and penalties. Four declared configurations."
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "Open the tree section as its own model-development stage. The starting LightGBM fit uses the 58 compact sources; its later ratios make 61. The fresh three-family comparison uses 750k tuning, 150k validation and 1M refit caps with shared samples and preprocessing. LightGBM historical choices came from eight configurations; CatBoost and XGBoost each search four. The learning procedures differ, so this is a comparison of declared recipes, not exhaustive family optimization. Suggested time: 45 seconds.",
+    "source": "Sources: saved LightGBM search and fresh CatBoost/XGBoost experiment plan. Grids are bounded research searches.",
+    "key": "20_tree_methods.tex",
+    "section": "TREE METHODS"
+  },
+  {
+    "title": "LightGBM: development and specification",
+    "body": "Step gains: ratios 0.00245; more rows 0.00469; tuning 0.00184.\nD is the selected recipe. Linear trees fail the comparison with C.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.4725392,
+              5.0
+            ],
+            [
+              0.47009434,
+              4.0
+            ],
+            [
+              0.46540918,
+              3.0
+            ],
+            [
+              0.46357074,
+              2.0
+            ],
+            [
+              0.47424355,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "E: linear trees on C",
+          "D: eight-config tuning",
+          "C: larger samples",
+          "B: three ratios",
+          "A: initial 58-source fit"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "A/B base caps 250k/120k/350k; C/D large caps 750k/150k/1M. D searches eight regularization/complexity configurations. Individual tuning gain is below 0.002 but D as a complete candidate clears the rule versus A. C is slightly better on inspected 2025, which does not determine selection. Published D 0.46357 is distinct from the fresh selected-recipe refit 0.46402. Suggested time: 55 seconds.",
+    "source": "Source: LightGBM development study. Development means use 2022\u20132024 annual log RMSE.",
+    "key": "21_lightgbm_development.tex",
+    "section": "TREE METHODS"
+  },
+  {
+    "title": "Tree methods: chronological tuning",
+    "body": "Illustration: tune on 2016\u20132020 and validate on 2021 before forecasting 2022.\nEach family selects a configuration and tree count from historical validation. Refit on 2017\u20132021, then score all eligible 2022 rows.\nFull comparison: repeat the chronology for 2022\u20132025. Only 2022\u20132024 drive development selection.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              1.0,
+              0.5697581
+            ],
+            [
+              2.0,
+              0.5715644
+            ],
+            [
+              3.0,
+              0.5753789
+            ],
+            [
+              4.0,
+              0.5700312
+            ],
+            [
+              5.0,
+              0.5698383
+            ],
+            [
+              6.0,
+              0.5720212
+            ],
+            [
+              7.0,
+              0.575177
+            ],
+            [
+              8.0,
+              0.5718189
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "LightGBM",
+        "xlabel": "Configuration"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              1.0,
+              0.5712424
+            ],
+            [
+              2.0,
+              0.5710243
+            ],
+            [
+              3.0,
+              0.5715952
+            ],
+            [
+              4.0,
+              0.5701349
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "CatBoost",
+        "xlabel": "Configuration"
+      },
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              1.0,
+              0.5741089
+            ],
+            [
+              2.0,
+              0.5712008
+            ],
+            [
+              3.0,
+              0.5708691
+            ],
+            [
+              4.0,
+              0.5705803
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "XGBoost",
+        "xlabel": "Configuration"
+      }
+    ],
+    "notes": "Configuration numbers are display labels beginning at one. LightGBM chooses published config 0 (display 1) with 671 trees; CatBoost chooses config 3 (display 4), and XGBoost config 3 (display 4). Historical LightGBM and fresh booster searches have slightly different runtime/sample provenance. Use curves to show within-family selection, not a new matched validation ranking. The subsequent fresh out-of-time comparison supplies the matched performance conclusion. Suggested time: 50 seconds.",
+    "source": "Plots: historical 2022-fold LightGBM search and fresh 2022-fold CatBoost/XGBoost searches. Vertical axis: validation log RMSE.",
+    "key": "22_tree_tuning.tex",
+    "section": "TREE METHODS"
+  },
+  {
+    "title": "Tree methods: variable importance",
+    "body": "Split gain describes fitted training use. Correlated features can share the same signal.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              17.74262607,
+              8.0
+            ],
+            [
+              7.85705931,
+              7.0
+            ],
+            [
+              7.37007147,
+              6.0
+            ],
+            [
+              5.89531967,
+              5.0
+            ],
+            [
+              4.91621146,
+              4.0
+            ],
+            [
+              4.78922746,
+              3.0
+            ],
+            [
+              4.40344475,
+              2.0
+            ],
+            [
+              3.75753982,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "Previous-day abnormal volume",
+          "Trading day within month",
+          "Days to year-end",
+          "Average5 / median20",
+          "Previous auction / median20",
+          "Days to month-end",
+          "Days to quarter-end",
+          "Quarterly options expiry"
+        ],
+        "title": "",
+        "xlabel": "Mean split-gain share across development fits (percent)"
+      }
+    ],
+    "notes": "These are mean gain shares across the three development fits, not causal importance and not out-of-sample permutation effects. Do not infer a feature has standalone predictive value simply because it has high gain. The ratio ablation gives stronger evidence for the three added ratios. Suggested time: 35 seconds.",
+    "source": "Source: published tuned LightGBM feature importance. Encoded-column gain is aggregated to each source feature.",
+    "key": "23_tree_importance.tex",
+    "section": "TREE METHODS"
+  },
+  {
+    "title": "LightGBM, CatBoost and XGBoost: results",
+    "body": "",
+    "tables": [
+      [
+        [
+          "Model",
+          "Stock WAPE",
+          "2025 log RMSE"
+        ],
+        [
+          "LightGBM",
+          "34.86%",
+          "0.4222"
+        ],
+        [
+          "CatBoost",
+          "35.15%",
+          "0.4240"
+        ],
+        [
+          "XGBoost",
+          "35.10%",
+          "0.4265"
+        ]
+      ]
+    ],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.46402284,
+              3.0
+            ],
+            [
+              0.46393848,
+              2.0
+            ],
+            [
+              0.46665442,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "XGBoost",
+          "CatBoost",
+          "LightGBM refit"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "CatBoost depth 6/8 crossed with L2 3/10, learning rate .08. XGBoost four declared configurations vary depth, shrinkage and regularization. LightGBM reuses historically chosen eight-grid settings rather than rerunning its full search. CatBoost is ahead by only 0.000084, with higher WAPE; neither challenger passes replacement. The historical CatBoost result 0.46367 remains separately recorded. Suggested time: 50 seconds.",
+    "source": "Source: fresh matched four-fold booster comparison. Same fitting rows, sources, preprocessing and forecast bounds.",
+    "key": "24_booster_comparison.tex",
+    "section": "TREE METHODS"
+  },
+  {
+    "title": "Tree methods: results by year",
+    "body": "CatBoost minus LightGBM: -0.00008; 95% interval [-0.00193, ,+0.00152].\n XGBoost minus LightGBM: +0.00263; 95% interval [+0.00065, ,+0.00479].",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              2022.0,
+              0.5046065
+            ],
+            [
+              2023.0,
+              0.4543009
+            ],
+            [
+              2024.0,
+              0.433161
+            ],
+            [
+              2025.0,
+              0.4222442
+            ]
+          ],
+          [
+            [
+              2022.0,
+              0.5048087
+            ],
+            [
+              2023.0,
+              0.4560122
+            ],
+            [
+              2024.0,
+              0.4309946
+            ],
+            [
+              2025.0,
+              0.423969
+            ]
+          ],
+          [
+            [
+              2022.0,
+              0.5121809
+            ],
+            [
+              2023.0,
+              0.4564663
+            ],
+            [
+              2024.0,
+              0.431316
+            ],
+            [
+              2025.0,
+              0.426545
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "",
+        "xlabel": ""
+      }
+    ],
+    "notes": "Lower is better. 2025 is confirmation and must not be averaged into the displayed development intervals. CatBoost and LightGBM log errors are highly correlated, around .984 pooled. XGBoost loses most strongly in 2022. Intervals condition on the fitted models and omit research-selection and refitting uncertainty. Suggested time: 45 seconds.",
+    "source": "Source: fresh booster study. Paired 20-session circular-block bootstrap, 5,000 draws; intervals are development differences.",
+    "key": "25_booster_years.tex",
+    "section": "TREE METHODS"
+  },
+  {
+    "title": "Persistent problems: smooth nonlinear effects",
+    "body": "Additive cubic splines model smooth nonlinear feature effects.\nA second candidate adds a shrunk stock-specific residual effect.\nBoth remain behind the verified compact tree; the stock correction adds little.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.46941412,
+              3.0
+            ],
+            [
+              0.48534635,
+              2.0
+            ],
+            [
+              0.48525577,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "Splines + shrunk stock effect",
+          "Pooled cubic splines",
+          "Verified compact LightGBM"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "Cubic B-splines use quantile-spaced knots; binary and categorical columns pass linearly. Search knots 4/6/8 and normalized ridge strengths 1e-5/1e-4/1e-3. Stock correction shrinkage searches 25/100/250 and is zero for unseen stocks. A paired log-MAE interval for adding stock effects includes zero. Historical source ridge discrepancies are not used to claim a precise matched ridge improvement. Suggested time: 50 seconds.",
+    "source": "Source: saved spline models reconstructed across all four evaluation years. Reference is the verified compact tree.",
+    "key": "26_splines.tex",
+    "section": "PERSISTENT FORECAST PROBLEMS"
+  },
+  {
+    "title": "Persistent problems: auction spikes",
+    "body": "A historical spike classifier supplies probability p.\nNormal and spike regressors predict z\u2080 and z\u2081.\nLog mixture: (1 \u2212 p)z\u2080 + pz\u2081.\nGain: 0.00090 log RMSE, below the 0.002 replacement threshold.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": true,
+        "bar": true,
+        "series": [
+          [
+            [
+              0.46941412,
+              3.0
+            ],
+            [
+              0.46851609,
+              2.0
+            ],
+            [
+              0.48276136,
+              1.0
+            ]
+          ]
+        ],
+        "labels": [
+          "Mixture in share space",
+          "Mixture in log space",
+          "Verified compact LightGBM"
+        ],
+        "title": "",
+        "xlabel": "Development log RMSE (lower is better)"
+      }
+    ],
+    "notes": "A spike is relative to the stock historical median, not membership in the largest raw-volume stocks. AUC ranges .828\u2013.923 across four years, but class ranking does not guarantee a good point forecast. Log-mixture WAPE 35.14 versus 35.45 percent; bias -16.08 versus -14.40 percent. Component and aggregate clipping occur at different stages in the two implementations. Suggested time: 55 seconds.",
+    "source": "Source: saved tail-mixture study and four-year reconstruction. Historical 90th/95th residual-percentile thresholds.",
+    "key": "27_tail_mixture.tex",
+    "section": "PERSISTENT FORECAST PROBLEMS"
+  },
+  {
+    "key": "post_bias",
+    "title": "Persistent problems: stock-level bias correction",
+    "section": "PERSISTENT FORECAST PROBLEMS",
+    "body": "",
+    "tables": [],
+    "axes": [],
+    "notes": "",
+    "source": ""
+  },
+  {
+    "key": "bias_features",
+    "title": "Persistent problems: bias as model inputs",
+    "section": "PERSISTENT FORECAST PROBLEMS",
+    "body": "",
+    "tables": [],
+    "axes": [],
+    "notes": "",
+    "source": ""
+  },
+  {
+    "key": "regime",
+    "title": "Persistent problems: market-state covariates",
+    "section": "PERSISTENT FORECAST PROBLEMS",
+    "body": "",
+    "tables": [],
+    "axes": [],
+    "notes": "",
+    "source": ""
+  },
+  {
+    "title": "Daily model selection",
+    "body": "Why this choice: clear improvement from the compact tree through ratios, larger samples and tuning.\nRemaining work: improve spike-day forecasts and aggregate underprediction, then validate on an untouched forward period.",
+    "tables": [
+      [
+        [
+          "Role",
+          "Selected model or evidence",
+          "Development log RMSE"
+        ],
+        [
+          "Daily champion",
+          "Tuned 61-source LightGBM (published)",
+          "0.4636"
+        ],
+        [
+          "Fresh refit check",
+          "Same selected LightGBM recipe",
+          "0.4640"
+        ],
+        [
+          "Linear benchmark",
+          "Compact 58-source global ridge",
+          "0.4876"
+        ],
+        [
+          "Close challenger",
+          "CatBoost in fresh matched study",
+          "0.4639"
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "Published tuning metrics use source study summaries; original tuned row forecasts are absent in this checkout. The fresh selected-recipe LightGBM, CatBoost and XGBoost have full saved forecasts and verification. The authoritative ridge is .48764 rather than the slightly different .48788 local tuning-study reference. Preserve both numbers and their provenance. Suggested time: 50 seconds.",
+    "source": "Source: consolidated daily-model results ledger. Rows retain their evidence type; this is a role summary, not one matched leaderboard.",
+    "key": "30_final_decision.tex",
+    "section": "CONCLUSIONS"
+  },
+  {
+    "title": "Daily forecasts and remaining spike errors",
+    "body": "JPM (PERMNO 47896), January\u2013June 2024. Illustration from the fresh selected-recipe refit.",
+    "tables": [],
+    "axes": [
+      {
+        "horizontal": false,
+        "bar": false,
+        "series": [
+          [
+            [
+              0.0,
+              1.65162
+            ],
+            [
+              1.0,
+              1.438635
+            ],
+            [
+              2.0,
+              1.786628
+            ],
+            [
+              3.0,
+              1.627472
+            ],
+            [
+              4.0,
+              2.525535
+            ],
+            [
+              5.0,
+              1.830497
+            ],
+            [
+              6.0,
+              1.890329
+            ],
+            [
+              7.0,
+              1.709616
+            ],
+            [
+              8.0,
+              1.29865
+            ],
+            [
+              9.0,
+              2.448031
+            ],
+            [
+              10.0,
+              1.455861
+            ],
+            [
+              11.0,
+              1.296775
+            ],
+            [
+              12.0,
+              1.753532
+            ],
+            [
+              13.0,
+              1.31283
+            ],
+            [
+              14.0,
+              0.929384
+            ],
+            [
+              15.0,
+              1.088938
+            ],
+            [
+              16.0,
+              1.433696
+            ],
+            [
+              17.0,
+              1.057931
+            ],
+            [
+              18.0,
+              1.393638
+            ],
+            [
+              19.0,
+              1.731315
+            ],
+            [
+              20.0,
+              1.749169
+            ],
+            [
+              21.0,
+              0.939022
+            ],
+            [
+              22.0,
+              1.12133
+            ],
+            [
+              23.0,
+              1.619818
+            ],
+            [
+              24.0,
+              0.796905
+            ],
+            [
+              25.0,
+              1.143498
+            ],
+            [
+              26.0,
+              1.176731
+            ],
+            [
+              27.0,
+              1.597197
+            ],
+            [
+              28.0,
+              1.47554
+            ],
+            [
+              29.0,
+              1.128403
+            ],
+            [
+              30.0,
+              1.235199
+            ],
+            [
+              31.0,
+              1.503962
+            ],
+            [
+              32.0,
+              1.392116
+            ],
+            [
+              33.0,
+              1.546577
+            ],
+            [
+              34.0,
+              0.842032
+            ],
+            [
+              35.0,
+              1.752719
+            ],
+            [
+              36.0,
+              1.586586
+            ],
+            [
+              37.0,
+              1.476616
+            ],
+            [
+              38.0,
+              0.736761
+            ],
+            [
+              39.0,
+              0.875543
+            ],
+            [
+              40.0,
+              2.720519
+            ],
+            [
+              41.0,
+              1.374939
+            ],
+            [
+              42.0,
+              0.81998
+            ],
+            [
+              43.0,
+              0.94042
+            ],
+            [
+              44.0,
+              0.973602
+            ],
+            [
+              45.0,
+              1.130338
+            ],
+            [
+              46.0,
+              0.925469
+            ],
+            [
+              47.0,
+              0.837216
+            ],
+            [
+              48.0,
+              0.860925
+            ],
+            [
+              49.0,
+              1.282816
+            ],
+            [
+              50.0,
+              2.906687
+            ],
+            [
+              51.0,
+              5.617035
+            ],
+            [
+              52.0,
+              2.395187
+            ],
+            [
+              53.0,
+              1.791409
+            ],
+            [
+              54.0,
+              1.450665
+            ],
+            [
+              55.0,
+              2.469983
+            ],
+            [
+              56.0,
+              1.106791
+            ],
+            [
+              57.0,
+              1.771116
+            ],
+            [
+              58.0,
+              1.224879
+            ],
+            [
+              59.0,
+              1.388132
+            ],
+            [
+              60.0,
+              1.7649
+            ],
+            [
+              61.0,
+              0.814443
+            ],
+            [
+              62.0,
+              1.124149
+            ],
+            [
+              63.0,
+              1.785573
+            ],
+            [
+              64.0,
+              1.374288
+            ],
+            [
+              65.0,
+              0.85827
+            ],
+            [
+              66.0,
+              0.79456
+            ],
+            [
+              67.0,
+              0.739854
+            ],
+            [
+              68.0,
+              0.87681
+            ],
+            [
+              69.0,
+              1.721678
+            ],
+            [
+              70.0,
+              2.039999
+            ],
+            [
+              71.0,
+              1.074276
+            ],
+            [
+              72.0,
+              1.807823
+            ],
+            [
+              73.0,
+              1.285527
+            ],
+            [
+              74.0,
+              1.23772
+            ],
+            [
+              75.0,
+              2.666125
+            ],
+            [
+              76.0,
+              2.243817
+            ],
+            [
+              77.0,
+              1.245642
+            ],
+            [
+              78.0,
+              1.129643
+            ],
+            [
+              79.0,
+              1.512105
+            ],
+            [
+              80.0,
+              0.973972
+            ],
+            [
+              81.0,
+              0.954917
+            ],
+            [
+              82.0,
+              1.562952
+            ],
+            [
+              83.0,
+              0.814018
+            ],
+            [
+              84.0,
+              1.112789
+            ],
+            [
+              85.0,
+              0.904315
+            ],
+            [
+              86.0,
+              0.816411
+            ],
+            [
+              87.0,
+              1.034595
+            ],
+            [
+              88.0,
+              1.022141
+            ],
+            [
+              89.0,
+              1.132142
+            ],
+            [
+              90.0,
+              1.03139
+            ],
+            [
+              91.0,
+              0.815751
+            ],
+            [
+              92.0,
+              1.211234
+            ],
+            [
+              93.0,
+              1.15595
+            ],
+            [
+              94.0,
+              1.235078
+            ],
+            [
+              95.0,
+              1.236232
+            ],
+            [
+              96.0,
+              1.505467
+            ],
+            [
+              97.0,
+              1.477302
+            ],
+            [
+              98.0,
+              1.403489
+            ],
+            [
+              99.0,
+              2.039748
+            ],
+            [
+              100.0,
+              2.052972
+            ],
+            [
+              101.0,
+              0.947084
+            ],
+            [
+              102.0,
+              0.91151
+            ],
+            [
+              103.0,
+              1.008796
+            ],
+            [
+              104.0,
+              5.641731
+            ],
+            [
+              105.0,
+              0.860895
+            ],
+            [
+              106.0,
+              0.826036
+            ],
+            [
+              107.0,
+              0.888911
+            ],
+            [
+              108.0,
+              1.049287
+            ],
+            [
+              109.0,
+              0.951689
+            ],
+            [
+              110.0,
+              1.127721
+            ],
+            [
+              111.0,
+              1.286785
+            ],
+            [
+              112.0,
+              1.252384
+            ],
+            [
+              113.0,
+              1.178577
+            ],
+            [
+              114.0,
+              0.965283
+            ],
+            [
+              115.0,
+              1.639821
+            ],
+            [
+              116.0,
+              2.00287
+            ],
+            [
+              117.0,
+              1.230535
+            ],
+            [
+              118.0,
+              5.485178
+            ],
+            [
+              119.0,
+              1.574288
+            ],
+            [
+              120.0,
+              1.180326
+            ],
+            [
+              121.0,
+              1.623526
+            ],
+            [
+              122.0,
+              1.539391
+            ],
+            [
+              123.0,
+              4.879054
+            ]
+          ],
+          [
+            [
+              0.0,
+              1.653776
+            ],
+            [
+              1.0,
+              1.656186
+            ],
+            [
+              2.0,
+              1.70892
+            ],
+            [
+              3.0,
+              1.584353
+            ],
+            [
+              4.0,
+              1.654033
+            ],
+            [
+              5.0,
+              1.470119
+            ],
+            [
+              6.0,
+              1.515148
+            ],
+            [
+              7.0,
+              1.501582
+            ],
+            [
+              8.0,
+              1.597036
+            ],
+            [
+              9.0,
+              1.879001
+            ],
+            [
+              10.0,
+              1.888383
+            ],
+            [
+              11.0,
+              1.600659
+            ],
+            [
+              12.0,
+              1.944464
+            ],
+            [
+              13.0,
+              1.679693
+            ],
+            [
+              14.0,
+              1.380483
+            ],
+            [
+              15.0,
+              1.250519
+            ],
+            [
+              16.0,
+              1.282268
+            ],
+            [
+              17.0,
+              1.219538
+            ],
+            [
+              18.0,
+              1.185916
+            ],
+            [
+              19.0,
+              1.194655
+            ],
+            [
+              20.0,
+              3.130334
+            ],
+            [
+              21.0,
+              1.412598
+            ],
+            [
+              22.0,
+              1.233445
+            ],
+            [
+              23.0,
+              1.228767
+            ],
+            [
+              24.0,
+              1.252608
+            ],
+            [
+              25.0,
+              1.117326
+            ],
+            [
+              26.0,
+              1.141912
+            ],
+            [
+              27.0,
+              1.101302
+            ],
+            [
+              28.0,
+              1.103344
+            ],
+            [
+              29.0,
+              1.242663
+            ],
+            [
+              30.0,
+              1.225861
+            ],
+            [
+              31.0,
+              1.191493
+            ],
+            [
+              32.0,
+              1.661335
+            ],
+            [
+              33.0,
+              1.35516
+            ],
+            [
+              34.0,
+              1.337888
+            ],
+            [
+              35.0,
+              1.220258
+            ],
+            [
+              36.0,
+              1.350609
+            ],
+            [
+              37.0,
+              1.432883
+            ],
+            [
+              38.0,
+              1.384706
+            ],
+            [
+              39.0,
+              1.265465
+            ],
+            [
+              40.0,
+              2.657504
+            ],
+            [
+              41.0,
+              1.302367
+            ],
+            [
+              42.0,
+              1.26712
+            ],
+            [
+              43.0,
+              1.186218
+            ],
+            [
+              44.0,
+              1.31037
+            ],
+            [
+              45.0,
+              1.242127
+            ],
+            [
+              46.0,
+              1.22931
+            ],
+            [
+              47.0,
+              1.236435
+            ],
+            [
+              48.0,
+              1.145867
+            ],
+            [
+              49.0,
+              1.440562
+            ],
+            [
+              50.0,
+              1.382507
+            ],
+            [
+              51.0,
+              7.131977
+            ],
+            [
+              52.0,
+              1.622525
+            ],
+            [
+              53.0,
+              1.667723
+            ],
+            [
+              54.0,
+              1.46448
+            ],
+            [
+              55.0,
+              1.47021
+            ],
+            [
+              56.0,
+              1.612878
+            ],
+            [
+              57.0,
+              1.157893
+            ],
+            [
+              58.0,
+              1.215245
+            ],
+            [
+              59.0,
+              1.150487
+            ],
+            [
+              60.0,
+              1.9747
+            ],
+            [
+              61.0,
+              1.261004
+            ],
+            [
+              62.0,
+              1.098468
+            ],
+            [
+              63.0,
+              1.280946
+            ],
+            [
+              64.0,
+              1.332677
+            ],
+            [
+              65.0,
+              1.393335
+            ],
+            [
+              66.0,
+              1.137685
+            ],
+            [
+              67.0,
+              1.10822
+            ],
+            [
+              68.0,
+              1.087925
+            ],
+            [
+              69.0,
+              1.066815
+            ],
+            [
+              70.0,
+              1.158239
+            ],
+            [
+              71.0,
+              1.649158
+            ],
+            [
+              72.0,
+              1.405852
+            ],
+            [
+              73.0,
+              1.521865
+            ],
+            [
+              74.0,
+              1.284185
+            ],
+            [
+              75.0,
+              1.592849
+            ],
+            [
+              76.0,
+              1.28149
+            ],
+            [
+              77.0,
+              1.359825
+            ],
+            [
+              78.0,
+              1.267794
+            ],
+            [
+              79.0,
+              1.161186
+            ],
+            [
+              80.0,
+              1.234423
+            ],
+            [
+              81.0,
+              1.087787
+            ],
+            [
+              82.0,
+              2.084994
+            ],
+            [
+              83.0,
+              1.18749
+            ],
+            [
+              84.0,
+              1.044084
+            ],
+            [
+              85.0,
+              1.062875
+            ],
+            [
+              86.0,
+              1.055505
+            ],
+            [
+              87.0,
+              1.032521
+            ],
+            [
+              88.0,
+              1.088354
+            ],
+            [
+              89.0,
+              1.108034
+            ],
+            [
+              90.0,
+              1.030623
+            ],
+            [
+              91.0,
+              1.011818
+            ],
+            [
+              92.0,
+              1.000679
+            ],
+            [
+              93.0,
+              1.156283
+            ],
+            [
+              94.0,
+              1.079295
+            ],
+            [
+              95.0,
+              1.528034
+            ],
+            [
+              96.0,
+              1.109633
+            ],
+            [
+              97.0,
+              1.264171
+            ],
+            [
+              98.0,
+              1.332777
+            ],
+            [
+              99.0,
+              1.291972
+            ],
+            [
+              100.0,
+              1.421634
+            ],
+            [
+              101.0,
+              1.504722
+            ],
+            [
+              102.0,
+              1.221433
+            ],
+            [
+              103.0,
+              1.061418
+            ],
+            [
+              104.0,
+              2.450149
+            ],
+            [
+              105.0,
+              1.176631
+            ],
+            [
+              106.0,
+              1.072472
+            ],
+            [
+              107.0,
+              1.231794
+            ],
+            [
+              108.0,
+              1.172113
+            ],
+            [
+              109.0,
+              1.155991
+            ],
+            [
+              110.0,
+              1.047276
+            ],
+            [
+              111.0,
+              1.053383
+            ],
+            [
+              112.0,
+              1.174102
+            ],
+            [
+              113.0,
+              1.416112
+            ],
+            [
+              114.0,
+              1.601515
+            ],
+            [
+              115.0,
+              1.204342
+            ],
+            [
+              116.0,
+              1.325572
+            ],
+            [
+              117.0,
+              1.443851
+            ],
+            [
+              118.0,
+              5.163632
+            ],
+            [
+              119.0,
+              1.242139
+            ],
+            [
+              120.0,
+              1.311211
+            ],
+            [
+              121.0,
+              1.231734
+            ],
+            [
+              122.0,
+              1.045666
+            ],
+            [
+              123.0,
+              3.576479
+            ]
+          ]
+        ],
+        "labels": [],
+        "title": "",
+        "xlabel": ""
+      }
+    ],
+    "notes": "This example is not the original published tuned-model prediction panel. Model parameters were fitted before 2024; lagged histories update during 2024. One stock and one period cannot establish overall performance. Use this chart to explain why event and tail errors remain a limitation, without suggesting that all peaks are missed. Suggested time: 40 seconds.",
+    "source": "Source: saved out-of-time fresh booster forecasts. Stock and half-year fixed for illustration, not selected by forecast accuracy.",
+    "key": "31_forecast_example.tex",
+    "section": "CONCLUSIONS"
+  },
+  {
+    "title": "Daily-model conclusions and handoff",
+    "body": "Tuned LightGBM is the selected daily stock-level forecast\n\u2022 Historical scale and known events matter. A median-relative target and compact auction/calendar/liquidity features form the base.\n\u2022 Inputs and training data deliver the clearest gains. Explicit ratios and larger samples improve the tree.\n\u2022 Residual limits remain. Extreme auctions and aggregate underprediction require further work.\n Next: what does information arriving during the day add?",
+    "tables": [],
+    "axes": [],
+    "notes": "Reiterate shared contribution by both groups if useful. Do not introduce intraday results here. Handoff: the next group starts from the daily forecast and investigates updates using same-day information. An untouched forward period and a cost-linked acceptance rule remain future validation needs. Suggested time: 40 seconds.",
+    "source": "Conclusions apply to the tested daily recipes and retrospectively evaluated years. Forecast accuracy does not establish execution savings.",
+    "key": "32_conclusion.tex",
+    "section": "CONCLUSIONS"
+  },
+  {
+    "title": "Appendix: tuning budgets and model settings",
+    "body": "The full tuning-grid snapshot is saved with the presentation data.",
+    "tables": [
+      [
+        [
+          "Family",
+          "Historical search",
+          "Tune / validate / refit"
+        ],
+        [
+          "Ridge",
+          "7 penalties, 10^-7 to 10^-1",
+          "250k / 120k / 350k"
+        ],
+        [
+          "Tuned LightGBM",
+          "8 LightGBM configurations",
+          "750k / 150k / 1M"
+        ],
+        [
+          "CatBoost",
+          "Depth 6/8 \u00d7 L2 3/10",
+          "750k / 150k / 1M"
+        ],
+        [
+          "XGBoost",
+          "4 declared configurations",
+          "750k / 150k / 1M"
+        ],
+        [
+          "Spline",
+          "Knots 4/6/8 \u00d7 3 penalties",
+          "250k / 120k / 350k"
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "The fresh booster LightGBM refit reuses historical selections. CatBoost and XGBoost each search four settings. These are bounded searches; results do not rank every possible implementation of a model family. Suggested time: 0 seconds.",
+    "source": "Sources: model plans and saved validation tables. Hyperparameters are selected before each evaluation year.",
+    "key": "34_search_appendix.tex",
+    "section": "BACKUP"
+  },
+  {
+    "title": "Appendix: additional metrics and aggregation",
+    "body": "Development aggregation: calculate each annual metric first, then average 2022\u20132024 equally.\nBias: opposite share errors can cancel. Stock WAPE: absolute errors cannot cancel.",
+    "tables": [
+      [
+        [
+          "Diagnostic",
+          "Interpretation"
+        ],
+        [
+          "MAE in shares",
+          "Average absolute share miss per stock-day."
+        ],
+        [
+          "RMSE in shares",
+          "Strongly emphasizes the largest share misses."
+        ],
+        [
+          "Share R^2",
+          "Squared-share error relative to an evaluation-sample constant mean."
+        ],
+        [
+          "Rank correlation",
+          "Rank association, including persistent differences in stock scale."
+        ],
+        [
+          "Forecast coverage",
+          "Valid forecasts divided by eligible observed labels."
+        ],
+        [
+          "Daily-total WAPE",
+          "Absolute errors after summing stocks within each date."
+        ]
+      ]
+    ],
+    "axes": [],
+    "notes": "Do not substitute mean daily WAPE or daily-total WAPE for stock WAPE. On an identical sample daily-total WAPE cannot exceed stock WAPE. Annual averaging differs from pooling all stock-days before computing a nonlinear metric. Suggested time: 0 seconds.",
+    "source": "Source: master research notebooks 04 and 08.",
+    "key": "35_extra_metrics.tex",
+    "section": "BACKUP"
+  },
+  {
+    "title": "Appendix: evidence and uncertainty limits",
+    "body": "2025 was previously inspected. All performance evidence is retrospective.\nPublished tuned results and fresh recipe refits differ slightly with samples and runtime.\nStudies use different samples and controls.\nPaired intervals condition on fitted forecasts and omit repeated research choices.",
+    "tables": [],
+    "axes": [],
+    "notes": "Tuning/HMM/neural and spline/tail source intervals use independent whole dates, despite some filenames saying date-block. Fresh booster supplementary intervals use 20-session blocks. Source ridge summary discrepancies are recorded in master notebooks 08\u201309. Suggested time: 0 seconds.",
+    "source": "Source: consolidated daily results and source-specific audit notes.",
+    "key": "36_limitations.tex",
+    "section": "BACKUP"
+  },
+  {
+    "title": "Appendix: references and project evidence",
+    "body": "[L1] Bogousslavsky, V. and Muravyev, D. (2023). Who trades at the close? Implications for price discovery and liquidity. Journal of Financial Markets, 66, 100852.\nhttps://doi.org/10.1016/j.finmar.2023.100852\n[L2] Kandel, E., Rindi, B. and Bosetti, L. (2012). The effect of a closing call auction on market quality and trading strategies. Journal of Financial Intermediation, 21(1), 23\u201349.\nhttps://didattica.unibocconi.it/mypage/upload/48636_20130115_025154_KRBIMPACTOFCLOSINGCALLAUCTIONJFI2012.PDFAuthor-hosted published article\n[L3] Biakowski, J., Darolles, S. and Le Fol, G. (2008). Improving VWAP strategies: A dynamic volume approach. Journal of Banking and Finance, 32(9), 1709\u20131722.\nhttps://doi.org/10.1016/j.jbankfin.2007.09.023\nProject evidence: master research notebooks 01\u201309; consolidated daily results in experiment 31; source snapshots and hashes accompany this deck.",
+    "tables": [],
+    "axes": [],
+    "notes": "References checked against publisher, author-hosted or university primary sources. The per-slide notes and data source manifest identify the project artifacts. All presented model results are saved studies or labelled fresh historical refits, not new model training during slide preparation. Suggested time: 0 seconds.",
+    "source": "External literature provides motivation. Forecast results come from this project's saved experiments.",
+    "key": "37_references.tex",
+    "section": "BACKUP"
+  }
+]
