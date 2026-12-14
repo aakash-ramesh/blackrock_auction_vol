@@ -94,6 +94,9 @@ outputs/eda/16f_stock_bias_correction/predictions/
 outputs/eda/16f_stock_bias_correction/error_stream/
 outputs/eda/16g_stock_bias_features/predictions/
 outputs/eda/16h_refit_frequency_pilot/predictions/
+outputs/eda/18_intraday_model/_work/
+# Intraday sprint row-level predictions; rerun the track notebooks to rebuild.
+outputs/experiments/34_intraday_sprint/submissions/
 
 # IPython
 profile_default/
