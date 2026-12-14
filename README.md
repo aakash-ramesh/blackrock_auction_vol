@@ -1,4 +1,4 @@
-# NYSE closing-auction volume forecasting
+# Closing-auction volume forecasting
 
 Research on predicting closing-auction volume for individual NYSE stocks, using daily information and intraday updates. The repository covers data quality, feature construction, rolling out-of-time model evaluation, and empirical analysis of auction activity.
 
