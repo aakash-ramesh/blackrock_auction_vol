@@ -48,4 +48,4 @@ Near-zero average log residual and negative raw-share volume bias can coexist: p
 - `largest_share_errors.csv`, `largest_log_errors.csv`, `stock_error_summary.csv`, `date_error_summary.csv`: detailed audit tables.
 - `validation_checks.csv`, `input_fingerprints.csv`, `experiment_plan.json`, `experiment_summary.json`: chronology, exact-input and forecast checks.
 
-Run `.venv/bin/python notebooks/diagnose_and_calibrate.py` with the step-03 OpenMP environment. Append `--summarize` to rebuild diagnostics from existing forecasts without model fitting.
+Run `.venv/bin/python scripts/diagnose_and_calibrate.py` with the step-03 OpenMP environment. Append `--summarize` to rebuild diagnostics from existing forecasts without model fitting.

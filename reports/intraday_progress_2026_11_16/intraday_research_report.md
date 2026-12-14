@@ -196,18 +196,18 @@ All paths are relative to the project root. The source CSVs and JSON manifests, 
 
 Daily foundation. outputs/reproduction/01_daily_panel, 02_benchmark_reconciliation and 03_compact_nonlinear; outputs/experiments/17_target_formulations and 18_error_diagnosis_calibration. Original data provenance is in blackrock_data/BlackRock Capstone Handoff — Predicting NYSE Closing Auction Volume.docx. Original notebooks and reports were preserved.
 
-19. outputs/experiments/19_intraday_1530. Annual 15:30 design, comparisons, checkpoints, models, preprocessing, samples, coverage, bootstrap and 124 validation checks. Entry point notebooks/build_intraday_1530_update.py.
+19. outputs/experiments/19_intraday_1530. Annual 15:30 design, comparisons, checkpoints, models, preprocessing, samples, coverage, bootstrap and 124 validation checks. Entry point scripts/build_intraday_1530_update.py.
 
-20. outputs/experiments/20_intraday_noon. Noon comparisons, source-availability correction record, matched timing checks and 124 validation checks. Entry points notebooks/build_intraday_noon_update.py and compare_intraday_times.py.
+20. outputs/experiments/20_intraday_noon. Noon comparisons, source-availability correction record, matched timing checks and 124 validation checks. Entry points scripts/build_intraday_noon_update.py and compare_intraday_times.py.
 
-21. outputs/experiments/21_intraday_robustness. Annual/monthly and group diagnostics, 5/20-date log-MAE sensitivity, and frozen-forecast reconciliation. Entry point notebooks/audit_intraday_robustness.py.
+21. outputs/experiments/21_intraday_robustness. Annual/monthly and group diagnostics, 5/20-date log-MAE sensitivity, and frozen-forecast reconciliation. Entry point scripts/audit_intraday_robustness.py.
 
-22. outputs/experiments/22_intraday_ridge_control. Exact matched daily-only ridge experiment and 60 checks. Entry point notebooks/fit_intraday_ridge_control.py.
+22. outputs/experiments/22_intraday_ridge_control. Exact matched daily-only ridge experiment and 60 checks. Entry point scripts/fit_intraday_ridge_control.py.
 
-23. outputs/experiments/23_intraday_feature_ablation. Group definitions, eight variants, annual and segment results, paired intervals and 179 checks. Entry points notebooks/ablate_intraday_ridge_features.py and summarize_intraday_ablation.py.
+23. outputs/experiments/23_intraday_feature_ablation. Group definitions, eight variants, annual and segment results, paired intervals and 179 checks. Entry points scripts/ablate_intraday_ridge_features.py and summarize_intraday_ablation.py.
 
-24. outputs/experiments/24_intraday_shrinkage. Frozen variant plan and development decision, historical strengths, sparse-cell fallback, annual and segment results, and 152 checks. Entry points notebooks/shrink_intraday_ridge_update.py and summarize_intraday_shrinkage.py.
+24. outputs/experiments/24_intraday_shrinkage. Frozen variant plan and development decision, historical strengths, sparse-cell fallback, annual and segment results, and 152 checks. Entry points scripts/shrink_intraday_ridge_update.py and summarize_intraday_shrinkage.py.
 
-25. outputs/experiments/25_frozen_intraday_evaluation. Written evaluation protocol, direct RMSE/WAPE/bias intervals, 94 checks, subgroup suppressions and metadata-only unused-period audit. Entry points notebooks/evaluate_frozen_intraday.py, audit_unused_intraday_period.py and summarize_frozen_intraday_evaluation.py.
+25. outputs/experiments/25_frozen_intraday_evaluation. Written evaluation protocol, direct RMSE/WAPE/bias intervals, 94 checks, subgroup suppressions and metadata-only unused-period audit. Entry points scripts/evaluate_frozen_intraday.py, audit_unused_intraday_period.py and summarize_frozen_intraday_evaluation.py.
 
-26. outputs/experiments/26_quarterly_intraday_audit. Frozen quarterly plan, fold manifest, all penalty trials, realized sample keys, fitted preprocessors and coefficients, full quarter predictions, annual/quarter/segment metrics, direct metric intervals and verification summary. Entry point notebooks/quarterly_intraday_walkforward.py. The companion reader notebook displays saved results without retraining.
+26. outputs/experiments/26_quarterly_intraday_audit. Frozen quarterly plan, fold manifest, all penalty trials, realized sample keys, fitted preprocessors and coefficients, full quarter predictions, annual/quarter/segment metrics, direct metric intervals and verification summary. Entry point scripts/quarterly_intraday_walkforward.py. The companion reader notebook displays saved results without retraining.

@@ -48,9 +48,9 @@ Acquire compatible post-2025 source data or begin prospective collection. Before
 From the repository root, run:
 
 ```sh
-python notebooks/evaluate_frozen_intraday.py
-python notebooks/audit_unused_intraday_period.py
-python notebooks/summarize_frozen_intraday_evaluation.py
+python scripts/evaluate_frozen_intraday.py
+python scripts/audit_unused_intraday_period.py
+python scripts/summarize_frozen_intraday_evaluation.py
 ```
 
 The existing local project environment is sufficient. No model fitting or new external dependency is needed. Large historical row-level forecasts under experiment 19 must be present or regenerated using that experiment's documented pipeline. The reader notebook displays saved results.

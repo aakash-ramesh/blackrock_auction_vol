@@ -1,6 +1,6 @@
 # Sequential checkpoint and Kalman exploration
 
-[Master notebook 11](../../../master_research/11_sequential_intraday_and_kalman_filters.ipynb) explains and executes the [research implementation](../../../notebooks/explore_intraday_kalman.py).
+[Master notebook 11](../../../master_research/11_sequential_intraday_and_kalman_filters.ipynb) explains and executes the [research implementation](../../../scripts/explore_intraday_kalman.py).
 
 ## Decision
 
@@ -51,4 +51,4 @@ Checks include known scalar-filter arithmetic, equality to a batch Gaussian upda
 - `uncertainty_diagnostics.csv`, `availability_sensitivity.csv`, `annual_segment_metrics.csv`: calibration, missingness and subgroup diagnostics.
 - `decision.json`, `notebook_verification.json`, `notebook_environment.json`, `fitted_source_manifest.csv`, `independent_history_checks.csv`: decisions, environment and verification records.
 
-From the project root, with the project model dependencies available, run `python -m notebooks.explore_intraday_kalman`. Existing complete forecasts are reconstructed and verified rather than refitted. A changed pinned plan requires an explicit new run/rebuild. Execution-control ideation remains deferred.
+From the project root, with the project model dependencies available, run `python -m scripts.explore_intraday_kalman`. Existing complete forecasts are reconstructed and verified rather than refitted. A changed pinned plan requires an explicit new run/rebuild. Execution-control ideation remains deferred.

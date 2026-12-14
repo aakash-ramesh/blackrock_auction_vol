@@ -246,3 +246,19 @@ outputs/experiments/**/.matplotlib/
 outputs/reproduction/**/*.sqlite
 outputs/experiments/**/*.sqlite
 .DS_Store
+# Office document lock files (the documents themselves remain tracked).
+~$*
+
+# Frozen submission archive and optional working extraction; see submissions/README.md.
+/submissions/Closing_Auction_Final_Project.zip
+/submissions/final_project/
+
+# Disposable local build and rendering workspaces; keep final deliverables tracked.
+.build/
+.chart-data-*/
+.matplotlib/
+.ipython/
+.jupyter_runtime/
+/tmp/
+/output/pdf/*-*.png
+/output/pdf/*-*.jpg

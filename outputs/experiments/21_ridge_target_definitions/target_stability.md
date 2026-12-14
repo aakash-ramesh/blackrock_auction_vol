@@ -24,4 +24,4 @@ The descriptive comparison uses 1,003 stocks with an eligible label and positive
 
 These charts describe changes in level, spread and serial dependence over this period. They support visual screening for stationarity. See the [NIST stationarity reference](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc442.htm).
 
-Reproduce with `.venv/bin/python notebooks/plot_auction_targets.py`.
+Reproduce with `.venv/bin/python scripts/plot_auction_targets.py`.

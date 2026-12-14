@@ -40,4 +40,4 @@ Reproduce the original compact nonlinear candidates in isolation against the ver
 - `input_fingerprints.csv`: exact input and code fingerprints.
 - `verified_benchmark_manifest.json`: verified reference, caveats, and prediction-file fingerprints.
 
-Run `.venv/bin/python notebooks/reconcile_saved_benchmarks.py` from the project root to reproduce this audit.
+Run `.venv/bin/python scripts/reconcile_saved_benchmarks.py` from the project root to reproduce this audit.

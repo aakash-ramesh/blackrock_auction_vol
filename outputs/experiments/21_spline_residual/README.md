@@ -46,5 +46,5 @@ For development dates, the hierarchical candidate minus pooled-spline mean date-
 Run from the repository root with:
 
 ```sh
-.venv/bin/python -u notebooks/run_spline_residual_experiment.py
+.venv/bin/python -u scripts/run_spline_residual_experiment.py
 ```

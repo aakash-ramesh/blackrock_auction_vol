@@ -40,7 +40,7 @@ The event types are Russell close, other quarter-end, and other month-end, in th
 From the repository root with LightGBM 4.6.0 and its OpenMP runtime available in the Python environment:
 
 ```sh
-.venv/bin/python -u notebooks/compare_daily_tweedie_and_rebalance.py
+.venv/bin/python -u scripts/compare_daily_tweedie_and_rebalance.py
 ```
 
 The script supports individual `--year` runs and a final `--summarize` run. The summary includes paired 95% intervals from 4,000 circular moving-block draws of 20 trading sessions within each development year. The intervals condition on the fitted forecasts and use common resampled sessions across models. The top 1% segment uses realized volume for evaluation. The annual fit manifests record sample fingerprints and selections.

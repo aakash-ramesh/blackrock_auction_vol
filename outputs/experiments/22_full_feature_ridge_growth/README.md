@@ -30,4 +30,4 @@ The project has previously inspected 2025. The frozen Notebook 09 forecast is in
 
 All 76 verification checks passed across 1,271,378 evaluation stock-days per specification. Checks cover historical sample identity, fold chronology, matching compact-model metrics, reconstruction from saved coefficients, and alignment with the frozen benchmark.
 
-Run `.venv/bin/python -u notebooks/compare_full_ridge_growth.py` with Notebook 21's panel and sample files available. The [annual metrics](annual_metrics.csv), [validation scores](validation_grid.csv), saved coefficients and share forecasts are in this directory.
+Run `.venv/bin/python -u scripts/compare_full_ridge_growth.py` with Notebook 21's panel and sample files available. The [annual metrics](annual_metrics.csv), [validation scores](validation_grid.csv), saved coefficients and share forecasts are in this directory.

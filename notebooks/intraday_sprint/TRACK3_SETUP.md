@@ -12,19 +12,21 @@ git switch intraday-sprint
 git pull
 ```
 
-## 2. Copy in the Track 3 files
+## 2. Locate the Track 3 files
 
-Put these three files in `notebooks/intraday_sprint/`:
+The feature implementation is `src/auction_volume/intraday_sprint/track3_features.py`. The notebook and this guide remain in `notebooks/intraday_sprint/`:
 
-- `track3_features.py`: builds the features
 - `track3_intraday_seasonality.ipynb`: the Track 3 notebook
 - `TRACK3_SETUP.md`: this guide
 
-## 3. Python environment (one time; Python 3.12 recommended)
+## 3. Python environment (one time)
+
+For the tested macOS / Python 3.13 lockfile and OpenMP setting, follow the [root setup guide](../../README.md#setup). The platform-independent requirements route is:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-models.txt pyarrow
+.venv/bin/python -m pip install -r requirements-models.txt
+.venv/bin/python -m pip install --no-deps -e .
 .venv/bin/python -m ipykernel install --prefix "$PWD/.venv" --name auction-local
 export JUPYTER_PATH="$PWD/.venv/share/jupyter"
 ```
@@ -37,10 +39,10 @@ export JUPYTER_PATH="$PWD/.venv/share/jupyter"
 ## 4. Rebuild the large files that aren't in Git (one time, about 15 minutes)
 
 ```sh
-.venv/bin/python notebooks/reproduce_daily_panel.py            # about 1 min; must end with "all_checks_passed": true
+.venv/bin/python scripts/reproduce_daily_panel.py            # about 1 min; must end with "all_checks_passed": true
 export AUCTION_DAILY_PANEL="$PWD/outputs/reproduction/01_daily_panel/enriched_daily_panel.parquet"
-.venv/bin/python notebooks/compare_intraday_anchors.py tree    # about 9 min: daily LightGBM anchors 2021–2025
-.venv/bin/python notebooks/compare_intraday_anchors.py compare # about 5 min: checkpoint panel + incumbent ridge
+.venv/bin/python scripts/compare_intraday_anchors.py tree    # about 9 min: daily LightGBM anchors 2021–2025
+.venv/bin/python scripts/compare_intraday_anchors.py compare # about 5 min: checkpoint panel + incumbent ridge
 git restore outputs/reproduction outputs/experiments/27_intraday_anchor_comparison
 ```
 
@@ -79,7 +81,7 @@ Expected development log RMSE (incumbent 0.45427 on the reference run):
 
 ```sh
 git switch intraday-sprint
-git add notebooks/intraday_sprint/track3_features.py \
+git add src/auction_volume/intraday_sprint/track3_features.py \
         notebooks/intraday_sprint/track3_intraday_seasonality.ipynb \
         notebooks/intraday_sprint/TRACK3_SETUP.md \
         outputs/experiments/34_intraday_sprint/leaderboard.csv

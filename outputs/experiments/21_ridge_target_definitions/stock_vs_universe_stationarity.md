@@ -32,4 +32,4 @@ ADF includes an intercept and selects from 0 to 20 lags by BIC. KPSS uses automa
 
 The daily-change ratios compare the IQR of aggregate first differences with the median stock's first-difference IQR. Ratios below one indicate a smaller typical day-to-day range in the aggregate, in the target's native units. The four-year complete-coverage cohort favors continuously observed stocks.
 
-Reproduce with `VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python notebooks/test_auction_target_stationarity.py` using Statsmodels 0.15.0.
+Reproduce with `VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/test_auction_target_stationarity.py` using Statsmodels 0.15.0.

@@ -629,7 +629,7 @@ doc.add_page_break()
 doc.add_heading("Reproducibility and Artifact Map", level=1)
 add_paragraph(
     doc,
-    "The project root is the Capstone directory. Notebook builders are stored under notebooks and outputs are stored under outputs/eda. The paths below are relative to the project root.",
+    "The project root is the Capstone directory. Notebook builders and research runners are stored under scripts, shared Python helpers under src/auction_volume, and outputs under outputs/eda. The paths below are relative to the project root.",
 )
 
 artifact_rows = [
@@ -658,7 +658,7 @@ add_bullets(doc, [
 doc.add_page_break()
 doc.add_heading("Implementation Notes", level=2)
 add_bullets(doc, [
-    "Shared leakage safe preprocessing and ridge helpers are in notebooks/modeling_utils.py.",
+    "Shared leakage safe preprocessing and ridge helpers are in src/auction_volume/modeling_utils.py.",
     "Notebook construction scripts are named build_notebook_03.py through build_notebook_13.py, with the first two notebooks built by build_eda_notebooks.py.",
     "The master panel keeps all 99 approved features even though the frozen model uses 58. This is intentional because the remaining variables may support nonlinear models, diagnostics, or future segmentation tests.",
     "The 2015 stock plots contain actual values only. Leakage safe rolling forecasts begin in 2016 because the available auction history starts in 2015.",

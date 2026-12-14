@@ -48,7 +48,7 @@ The information gate requires at least 0.002 mean development log-RMSE improveme
 - `segment_diagnostics.csv`: size, history, event, tail and availability diagnostics.
 - `validation_checks.csv`, `input_fingerprints.csv`, `training_sample_fingerprints.csv`, `experiment_plan.json`, `experiment_summary.json`: checks and reproducibility records.
 
-Run `.venv/bin/python notebooks/build_intraday_1530_update.py` with the preceding OpenMP runtime environment. Append `--summarize` to verify and rebuild reports from saved forecasts without model fitting.
+Run `.venv/bin/python scripts/build_intraday_1530_update.py` with the preceding OpenMP runtime environment. Append `--summarize` to verify and rebuild reports from saved forecasts without model fitting.
 
 ## Final-tree-count convention
 

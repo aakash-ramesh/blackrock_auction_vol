@@ -49,5 +49,5 @@ The classifier has useful out-of-time discrimination: annual ROC AUC ranges from
 Run from the repository root with:
 
 ```sh
-.venv/bin/python -u notebooks/run_tail_mixture_experiment.py
+.venv/bin/python -u scripts/run_tail_mixture_experiment.py
 ```

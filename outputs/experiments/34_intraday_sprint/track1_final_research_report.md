@@ -35,7 +35,7 @@ $$
 \right]\right).
 $$
 
-The bounds are quantiles of log1p actual shares learned on the fitting partition. An unavailable checkpoint returns the daily anchor exactly. Early closes are excluded from evaluation. [Harness](../../../notebooks/intraday_sprint/intraday_harness.py) · [Checkpoint construction](../../../notebooks/build_intraday_1530_update.py) · [Preprocessing](../../../notebooks/modeling_utils.py)
+The bounds are quantiles of log1p actual shares learned on the fitting partition. An unavailable checkpoint returns the daily anchor exactly. Early closes are excluded from evaluation. [Harness](../../../src/auction_volume/intraday_sprint/intraday_harness.py) · [Checkpoint construction](../../../scripts/build_intraday_1530_update.py) · [Preprocessing](../../../src/auction_volume/modeling_utils.py)
 
 ### 4. Experimental methodology
 
@@ -58,7 +58,7 @@ The paired percentile bootstrap resamples circular blocks of 20 trading dates wi
 | Development WAPE | Candidate ≤ incumbent |
 | Paired development log RMSE interval | Upper endpoint of the 95% interval is strictly below zero |
 
-Fit and scoring partitions remain chronological within each fold. The research team inspected 2024 while developing candidates, making the full comparison retrospective. The intervals are conditional on the saved forecasts and carry no adjustment for repeated specification exploration. [Sprint protocol](../../../notebooks/intraday_sprint/README.md) · [Fold, bootstrap and gate implementation](../../../notebooks/intraday_sprint/intraday_harness.py)
+Fit and scoring partitions remain chronological within each fold. The research team inspected 2024 while developing candidates, making the full comparison retrospective. The intervals are conditional on the saved forecasts and carry no adjustment for repeated specification exploration. [Sprint protocol](../../../notebooks/intraday_sprint/README.md) · [Fold, bootstrap and gate implementation](../../../src/auction_volume/intraday_sprint/intraday_harness.py)
 
 ### 5. Experiment A — Nonlinear Ridge
 

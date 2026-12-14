@@ -1,6 +1,6 @@
 # Close-targeted execution prototype
 
-Reproduce from the repository root with `.venv/bin/python notebooks/simulate_execution_control.py`. The replay uses the project's 2024–2025 auction and trade-checkpoint Parquet files and requires DuckDB, NumPy, pandas, and Matplotlib.
+Reproduce from the repository root with `.venv/bin/python scripts/simulate_execution_control.py`. The replay uses the project's 2024–2025 auction and trade-checkpoint Parquet files and requires DuckDB, NumPy, pandas, and Matplotlib.
 
 ## Replay design
 

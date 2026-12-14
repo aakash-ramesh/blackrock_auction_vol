@@ -56,11 +56,11 @@ From the repository root, using its local virtual environment:
 
 ```sh
 .venv/bin/python -m ipykernel install --prefix .venv --name auction-local
-.venv/bin/python -u notebooks/reproduce_daily_panel.py
+.venv/bin/python -u scripts/reproduce_daily_panel.py
 ```
 
 To rerun only the checks on an already rebuilt panel:
 
 ```sh
-.venv/bin/python -u notebooks/reproduce_daily_panel.py --audit-only
+.venv/bin/python -u scripts/reproduce_daily_panel.py --audit-only
 ```

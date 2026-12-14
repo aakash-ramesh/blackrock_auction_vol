@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blackrock-auction-vol"
+version = "0.1.0"
+description = "Shared research helpers for NYSE closing-auction volume forecasting"
+requires-python = ">=3.11"
+# Install research dependencies from requirements-*.txt or the platform lockfile.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["auction_volume*"]

@@ -52,4 +52,4 @@ All metrics below are calculated after inverse transformation to shares. Log RMS
 - `verification_checks.csv`: panel eligibility/counts, date separation, unique and complete keys, finite/nonnegative predictions, agreement with the existing ridge solver, and reconstruction from every saved model.
 - [Target stability diagnostics](target_stability.md): plots and within-stock summaries for all targets on a fixed 2022–2025 cohort.
 
-Run `.venv/bin/python -u notebooks/compare_ridge_targets.py`. Use `--summarize` to rebuild the compact tables, figure and reader notebook from annual metrics. Large generated Parquet files remain local and ignored by Git.
+Run `.venv/bin/python -u scripts/compare_ridge_targets.py`. Use `--summarize` to rebuild the compact tables, figure and reader notebook from annual metrics. Large generated Parquet files remain local and ignored by Git.

@@ -1,138 +1,165 @@
-# blackrock_auction_vol
+# NYSE closing-auction volume forecasting
 
-Closing-auction volume prediction with leakage-safe daily features and rolling out-of-time evaluation.
+Research on predicting closing-auction volume for individual NYSE stocks, using daily information and intraday updates. The repository covers data quality, feature construction, rolling out-of-time model evaluation, and empirical analysis of auction activity.
 
-## Where to start
+## Start here
 
-- [`master_research/`](master_research/README.md): consolidated research, from the data through daily and intraday modeling.
-- [`feature_template/`](feature_template/README.md): rebuilds the E0–E5 daily features from the raw data (load, clean, build, save), with the formula and source of every feature. [`feature_template/data_build/`](feature_template/data_build/) rebuilds the options data from OptionMetrics on WRDS.
+For a first read, use the **consolidated notebooks in [`master_research/`](master_research/README.md)**. They explain the research and collect the main results. The separate [`notebooks/`](notebooks/) directory holds the original detailed studies; the two notebook series have separate numbering. Reusable Python code lives in [`src/auction_volume/`](src/auction_volume/), and fitting/audit runners and notebook builders live in [`scripts/`](scripts/).
 
-## Environment
+| If you want to… | Start with |
+| --- | --- |
+| Understand the data, target, and features | Master [01 — data quality](master_research/01_raw_data_eda_and_imputation.ipynb), [02 — targets](master_research/02_target_variables.ipynb), and [03 — features](master_research/03_features_and_transformations.ipynb) |
+| See the daily-model conclusion | [Master 09 — daily results and decision](master_research/09_daily_model_results_and_decision.ipynb), then the [results ledger guide](outputs/experiments/31_daily_model_summary/README.md) |
+| Understand the intraday updates | [Master 10 — intraday forecasts and controls](master_research/10_intraday_forecasts_controls_and_pairings.ipynb), then [11 — sequential updates and Kalman filters](master_research/11_sequential_intraday_and_kalman_filters.ipynb) |
+| Study auction-volume relationships | [Master 13 — empirical literature study](master_research/13_auction_volume_empirical_literature_study.ipynb) and its [evidence tables](master_research/empirical_evidence/) |
+| Build the standalone E0–E5 feature specifications | [Feature-template guide](feature_template/README.md) |
+| Rebuild the modeling panel or run experiments | [Setup](#setup) and [reproduction guidance](#reproducing-the-analysis) below |
 
-The EDA notebooks use `requirements-eda.txt`. Nonlinear model challengers additionally use LightGBM and scikit-learn:
+Read saved notebook outputs before executing them; some notebooks fit models and can take hours. Master notebook 09 summarizes completed studies without retraining. Master notebook 12 is reserved for execution-control work, so the numbering intentionally skips from 11 to 13.
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-models.txt
-```
+**Contents:** [Repository map](#repository-map) · [Research workflow](#research-workflow) · [Setup](#setup) · [Data and artifacts](#data-and-artifacts) · [Reproduction](#reproducing-the-analysis) · [Detailed studies](#detailed-studies-and-reports)
 
-## Notebook sequence
+## Repository map
 
-Run the numbered notebooks from the repository root. Notebook 05 generates the local, Git-ignored `enriched_daily_panel.parquet`; Notebook 09 freezes the global ridge benchmark; Notebook 16 evaluates nonlinear residual-model challengers against that frozen benchmark.
+| Location | Purpose and how to use it |
+| --- | --- |
+| [`master_research/`](master_research/README.md) | Main reading path: consolidated narrative and results. Its README indexes every master notebook. |
+| [`notebooks/`](notebooks/) | Original numbered analysis notebooks and intraday sprint notebooks, with saved results. |
+| [`src/auction_volume/`](src/auction_volume/) | Importable shared preprocessing, model, regime, sequence, bias, refit, and intraday harness code. |
+| [`scripts/`](scripts/) | Runnable experiments, data reconstruction, audits, summaries, and notebook builders. Script basenames are preserved from the earlier layout. |
+| [`feature_template/`](feature_template/README.md) | Standalone E0–E5 feature pipeline, formulas, and source-data rebuild notebooks. This is separate from the enriched modeling panel. |
+| [`blackrock_data/`](blackrock_data/) | Source datasets, reference tables, configuration, manifests, and quality checks. |
+| [`outputs/eda/`](outputs/eda/) | Original notebook results and the 16a–16h daily experiments: feature catalogs, benchmarks, metrics, and diagnostics. |
+| [`outputs/reproduction/`](outputs/reproduction/) | Isolated panel reconstruction and audits of historical benchmarks. |
+| [`outputs/experiments/`](outputs/experiments/) | Later daily/intraday studies, fitted artifacts, and consolidated audits. Each study's README or findings file explains its protocol and files. |
+| [`reports/`](reports/) | Longer explanations of experiments, findings, and limitations; selected reports are linked below. |
+| `requirements-*.txt` | Python dependencies for EDA, model experiments, and report authoring. |
 
-```bash
-.venv/bin/jupyter nbconvert --to notebook --execute \
-  notebooks/16_nonlinear_model_challengers.ipynb \
-  --output-dir /tmp/blackrock_auction_vol_executed \
-  --ExecutePreprocessor.kernel_name=python3 \
-  --ExecutePreprocessor.timeout=-1
-```
+Presentation folders contain supporting deliverables. The duplicated submission tree has been archived; [submission archive notes](submissions/README.md) document its location, checksum, and recovery instructions.
 
-Notebook 16 is generated from `notebooks/build_notebook_16.py`, matching the existing generated-notebook convention. Its compact CSV, JSON, and PNG results are written under `outputs/eda/16_nonlinear_challengers/`; yearly prediction Parquet files are stored in the nested `predictions/` directory.
+## Research workflow
 
+1. **Inspect the source data:** master notebooks 01–03 explain quality, targets, and features.
+2. **Build the enriched daily panel:** original Notebook 05 in `notebooks/` creates the panel; the reproduction script can rebuild it in an isolated output folder.
+3. **Establish the daily baseline:** original notebooks 07–09 develop and freeze the ridge benchmark.
+4. **Compare daily models:** original notebooks 16 and 16a–16h test nonlinear models and extensions. Master 04–09 consolidate daily-model research.
+5. **Update forecasts intraday:** daily forecasts and trade checkpoints feed noon/15:30 corrections and sequential studies, consolidated in master 10–11.
+6. **Inspect results:** numerical artifacts live under `outputs/`; `master_research/` and `reports/` explain the decisions.
 
-## Verified local continuation through November 4 2026
+The consolidated daily-model decision retains **tuned 61-source LightGBM** as the stock-level champion and **compact global ridge** as the linear benchmark. The preferred intraday pairing is that daily LightGBM forecast plus an **annual 15:30 ridge correction**. See master 09–11 and the [sequential-study decision](outputs/experiments/33_intraday_kalman/README.md) for comparisons and qualifications.
 
-The original research remains intact. New reproducibility audits and controlled experiments extend it with verified nonlinear daily models, target comparisons, historical calibration, and noon and 15:30 updates.
+Daily studies generally use five-year rolling training windows, historical validation, 2022–2024 development scores, and separate 2025 confirmation. The 2025 period was previously inspected and is retrospective confirmation. Intraday studies have their own fitting windows and regular-session cohorts: compare models within a study's matched sample rather than ranking scores from different folders as one leaderboard. Forecast accuracy alone does not establish an execution benefit.
 
-- [Detailed project progress report](reports/project_progress_2026_11_04/project_progress_report.md) and [editable Word report](reports/project_progress_2026_11_04/NYSE_Closing_Auction_Project_Progress_Report.docx).
-- [Daily panel reconstruction](outputs/reproduction/01_daily_panel/README.md): 23 checks.
-- [Saved benchmark reconciliation](outputs/reproduction/02_benchmark_reconciliation/README.md): 81 checks; records the historical Notebook 16 summary discrepancy.
-- [Verified compact nonlinear rerun](outputs/reproduction/03_compact_nonlinear/README.md): 60 checks, complete daily evaluation, saved models and preprocessing.
-- [Target formulation comparison](outputs/experiments/17_target_formulations/README.md): 92 checks; retains the median-relative log target over tested direct-level and one-day-growth alternatives.
-- [Ridge-only target comparison](outputs/experiments/21_ridge_target_definitions/README.md) covers 13 targets, including simple day-over-day growth, and scores all forecasts in auction shares. [Target stability plots](outputs/experiments/21_ridge_target_definitions/target_stability.md) and the [reader notebook](notebooks/21_ridge_target_definition_comparison.ipynb) show the results.
-- [Stock and universe target stationarity](outputs/experiments/21_ridge_target_definitions/stock_vs_universe_stationarity.md) compares four individual stocks with daily universe aggregates and reports ADF and KPSS results across the fixed cohort.
-- [Full-feature log-growth ridge comparison](outputs/experiments/22_full_feature_ridge_growth/README.md) crosses 58 and 99 daily features with one-day log growth and the current median-relative target.
-- [Error diagnosis and calibration](outputs/experiments/18_error_diagnosis_calibration/README.md): 87 checks; no tested correction passes the combined gate.
-- [15:30 intraday update](outputs/experiments/19_intraday_1530/README.md): 124 checks; ridge has the best aggregate point estimates and intraday LightGBM passes its information gate.
-- [Noon update and matched timing comparison](outputs/experiments/20_intraday_noon/README.md): 124 checks plus timing/source audits; 15:30 improves on noon for both learned update families.
+## Setup
 
-The daily squared-error LightGBM improves mean annual 2022–2024 log RMSE from 0.48764 to 0.46941 versus frozen ridge. On the separate, common regular-session universe, the 15:30 ridge update improves log RMSE from 0.46949 for the daily anchor to 0.45995. These two comparisons use different cohorts. The previously inspected 2025 period is confirmation evidence, not an untouched holdout. No production or economic execution claim is made.
-
-## Spline residual experiment through November 16 2026
-
-The [bounded spline experiment](outputs/experiments/21_spline_residual/README.md) tests a pooled penalized cubic-spline residual model and the identical spline plus a shrunk stock-specific residual effect. Both use the frozen 58-feature set, five-year rolling folds, previous-year validation, the median-relative log target, and verified daily anchors. The pooled spline improves modestly on frozen ridge but remains materially behind squared-error LightGBM. The shrunk stock effect is statistically indistinguishable from the pooled spline in development and is not retained. All 20 forecast and reconstruction checks pass.
-
-The [tail-aware mixture experiment](outputs/experiments/22_tail_mixture/README.md) adds a historically selected spike-probability classifier and separate normal/spike residual regressors. Its log-space mixture improves development log RMSE from 0.46941 to 0.46852 and WAPE from 35.45% to 35.14%, with a favorable paired log-MAE interval. The gain is below the project's 0.002 practical RMSE threshold and negative aggregate bias worsens, so the model remains a promising challenger rather than replacing the daily LightGBM anchor. All 24 checks pass.
-
-### Reproduce the new stages
-
-Use the existing project model environment and run these scripts sequentially from the repository root:
-
-```sh
-python notebooks/reproduce_daily_panel.py
-python notebooks/reconcile_saved_benchmarks.py
-python notebooks/reproduce_compact_nonlinear.py
-python notebooks/compare_target_formulations.py
-python notebooks/diagnose_and_calibrate.py
-python notebooks/build_intraday_1530_update.py
-python notebooks/build_intraday_noon_update.py
-python notebooks/compare_intraday_times.py
-python notebooks/run_spline_residual_experiment.py
-python notebooks/run_tail_mixture_experiment.py
-```
-
-For the macOS environment used in these runs, LightGBM required the local OpenMP library path:
-
-```sh
-export DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.11/site-packages/sklearn/.dylibs${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
-```
-
-Use an OpenMP installation appropriate to your own platform if that local path does not exist. Recorded environment versions and lockfiles are retained in the reproduction outputs. Report authoring additionally uses `requirements-reports.txt`.
-
-### What is committed and what stays local
-
-The repository includes new scripts, reader and executed notebooks, reports, fitted model files, preprocessing/reconstruction settings, numerical summaries, diagnostics, figures, validation checks, source fingerprints, and sample fingerprints. Approximately 6.95 GB of regenerated Parquet files (panels, sampled training rows and row-level forecasts) and local databases are omitted from this commit. An exact path/size inventory is in [generated_artifacts_not_committed.json](outputs/generated_artifacts_not_committed.json). Recreate those files by running the stages above with the existing source data. Fingerprints document the original run; exact reproduction can depend on the recorded software versions and sampling behavior.
-
-The reader notebooks display committed compact results without retraining. Scripts that rebuild summaries or verify row-level forecasts require the regenerated local Parquet files. The noon comparison reuses historical sample keys produced by the 15:30 stage, so the stated order matters. Local virtual environments and rendering/cache files are not committed.
-
-
-## Intraday continuation through November 16 2026
-
-The original annual forecasts remain preserved. New retrospective studies are documented here:
-
-- [21 — Frozen forecast robustness](outputs/experiments/21_intraday_robustness/README.md).
-- [22 — Matched daily-only ridge control](outputs/experiments/22_intraday_ridge_control/README.md).
-- [23 — Feature-group ablation](outputs/experiments/23_intraday_feature_ablation/findings.md).
-- [24 — Historical correction shrinkage](outputs/experiments/24_intraday_shrinkage/findings.md).
-- [25 — Direct metric-matched evaluation and forward-data audit](outputs/experiments/25_frozen_intraday_evaluation/README.md).
-- [26 — Quarterly walk-forward audit](outputs/experiments/26_quarterly_intraday_audit/README.md).
-- [Complete intraday research report](reports/intraday_progress_2026_11_16/intraday_research_report.md) and [editable Word report](reports/intraday_progress_2026_11_16/NYSE_Intraday_Forecasting_Research_Report.docx).
-
-Reader notebooks 22–26 are in `notebooks/`. Each study's README and notebook identify its fitting and summary scripts. Run fitting stages in numerical order using the existing project environment and source data. Quarterly fitting saves actual sample keys, preprocessors, coefficients and full forecasts locally; the committed fingerprints and fold manifest document the run. Generated Parquet files and local databases are not included in this update. See [the publication inventory](outputs/intraday_publication_2026_11_16.json) for omitted files.
-
-The quarterly audit passes 178 checks and improves on the daily anchor in all 16 quarters of 2022–2025. Its small development advantage over the annual intraday ridge is not established by the paired intervals. All years were previously inspected, so this remains retrospective evidence. The local forward-data audit finds core source coverage ending December 31, 2025; no new forward period was scored.
-
-## Daily model experiments 16a–16h (through December 1 2026)
-
-These notebooks try to improve the daily forecast made by the close of the previous trading day. Each one is tested against the Notebook 16 protocol: residual target against the 20-day median, five-year rolling windows, 2022–2024 development and 2025 confirmation. A candidate replaces the champion only if it is at least 0.002 better in mean development log RMSE, no development year is more than 0.002 worse, and a paired date-block log-MAE bootstrap favours it. The full story, covering why each idea was tried, how it was run and how it compared, is in the [daily model experiments report](reports/daily_model_experiments/daily_model_experiments_report.md) and its [Word version](reports/daily_model_experiments/NYSE_Closing_Auction_Daily_Model_Experiments.docx).
-
-| Notebook | Question | Outcome |
-| --- | --- | --- |
-| `16a_lightgbm_improvements` | Ratio features, 3× training rows, wider tuning, linear trees | **Champion `lgbm_61_ratios_large_tuned`**: development log RMSE 0.4636, against 0.4879 for the frozen ridge |
-| `16b_catboost_challenger` | CatBoost on the same rows and features | Ties the champion (0.4637); not adopted |
-| `16c_regime_motivation` | Do market regimes leave room in the champion's errors? (analysis) | Hindsight ceiling about 0.001; weak case |
-| `16d_hmm_regime_features` | HMM regime probabilities as LightGBM features | Every variant worse; rejected |
-| `16e_sequence_neural_networks` | CNN + inception + LSTM on 60-day histories, MLP, 50/50 blend | No network passes; blend gain is diversification only |
-| `16f_stock_bias_correction` | Per-stock bias, learned from honest out-of-sample errors, added after the champion | −0.0009 in development, every year better; below the threshold |
-| `16g_stock_bias_features` | The same bias information as LightGBM features (two-level stacking) | Does not pass or beat 16f; model learns to trust the bias only about 6% |
-| `16h_refit_frequency_pilot` | Quarterly instead of yearly refits (2024–2025 pilot) | No gain (+0.0005); yearly refits stay |
-
-**Code.** Each notebook is generated by `notebooks/build_notebook_16X.py`; edit the builder, not the notebook. Shared helpers live in `notebooks/`:
-- `challenger_utils.py`: protocol, data loading, folds and the replacement rule
-- `regime_utils.py`: 16c and 16d
-- `sequence_utils.py`: 16e
-- `bias_utils.py`: honest error stream, bias estimators and bias features (16f and 16g)
-- `refit_utils.py`: hash-sampled refits and paired bootstrap (16h)
-
-**Running.** Run from `notebooks/` (or the repository root) with the project environment (`requirements-models.txt`), for example:
+Run commands from the repository root. The current locked environment targets **Python 3.13 on macOS Apple Silicon**, matching the available project interpreter. Historical reproduction runs used Python 3.11; their exact versions remain saved with individual studies.
 
 ```bash
-cd notebooks
-python build_notebook_16f.py
-jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 16f_stock_bias_correction.ipynb
+python3.13 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r requirements-macos-arm64-py313.lock.txt
+.venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+export DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.13/site-packages/sklearn/.dylibs${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+.venv/bin/python -m ipykernel install --prefix "$PWD/.venv" --name auction-local
+.venv/bin/jupyter lab
 ```
 
-Set `CHALLENGER_SMOKE=1` for a quick end-to-end run on tiny samples; results then go to `outputs/eda/<name>_smoke/`. Run 16a before 16f–16h, which read its champion forecasts, and run 16f before 16g, which reads 16f's cached error stream. Approximate run times on the laptop used: 16f about 1 hour (mostly the walk-forward fits), 16g 1.5–2 hours and 16h about 17 minutes.
+Select the `auction-local` kernel when opening notebooks. The panel-reconstruction script also expects this kernel name. The macOS library-path setting exposes the OpenMP runtime bundled with the locked scikit-learn wheel so LightGBM can load; set it before starting Jupyter or model scripts.
 
-**Outputs.** Compact CSV, JSON and PNG results are committed under `outputs/eda/16X_*/`. The 16f, 16g and 16h folders each have a README explaining their mechanism and files. Row-level forecasts (`predictions/`) and 16f's cached walk-forward forecasts (`error_stream/`) are git-ignored (about 650 MB across the series); rerun the notebooks to rebuild them.
+The editable install makes `auction_volume` available to scripts and notebook kernels without adding the old `notebooks/` helper directory to Python's search path. Re-run that install once in any existing project environment after adopting this layout. Keep the checkout in place while using the editable environment.
+
+| Dependency file | Scope |
+| --- | --- |
+| [`requirements-eda.txt`](requirements-eda.txt) | DuckDB, pandas, NumPy, plotting, and Jupyter for data exploration |
+| [`requirements-models.txt`](requirements-models.txt) | Includes EDA dependencies plus LightGBM, scikit-learn, CatBoost, XGBoost, HMMs, and PyTorch |
+| [`requirements-reports.txt`](requirements-reports.txt) | Additional dependency for Word report authoring |
+| [`requirements-macos-arm64-py313.lock.txt`](requirements-macos-arm64-py313.lock.txt) | Exact versions and distribution hashes for the combined EDA, model, and report environment on macOS Apple Silicon / Python 3.13 |
+
+The EDA requirements declare `pyarrow` for Python Parquet I/O, plus SciPy and Statsmodels used directly by the statistical studies. On other platforms, or for EDA alone, install the appropriate `requirements-*.txt` file in a separate environment, then run `python -m pip install --no-deps -e .`; this resolves version ranges rather than reproducing the platform-specific lock. On macOS, LightGBM may also need an OpenMP runtime. Rebuilding OptionMetrics inputs requires a WRDS account with access to that dataset; see the feature-template guide.
+
+To intentionally refresh the lockfile, use `uv` on the target platform, then validate the result in a fresh environment:
+
+```bash
+uv pip compile requirements-models.txt requirements-reports.txt \
+  --python-version 3.13 --python-platform aarch64-apple-darwin \
+  --generate-hashes --only-binary :all: \
+  --output-file requirements-macos-arm64-py313.lock.txt
+```
+
+This lock provides a reproducible current software environment; it does not replace the historical study lockfiles or guarantee identical historical model scores. The operating system and separately installed native runtimes are outside the Python lock.
+
+## Data and artifacts
+
+Most stock-level tables use `date` and CRSP `permno` as keys. The source configuration covers 2011–2025; the daily modeling panel covers 2015–2025, using earlier history where needed for lagged features.
+
+| Input location | Contents |
+| --- | --- |
+| [`blackrock_data/stock_daily/`](blackrock_data/stock_daily/) | CRSP daily data, closing-auction prints, and options aggregates |
+| [`blackrock_data/stock_intraday/trade_checkpoints/`](blackrock_data/stock_intraday/trade_checkpoints/) | Intraday trade checkpoints used for forecast updates |
+| [`blackrock_data/reference/`](blackrock_data/reference/) | Trading calendar, security identifiers, industry history, and TAQ–CRSP links |
+| `blackrock_data/market/`, `sector/`, `events/`, and `rebalancing/` | Market/sector context and event or rebalance inputs |
+| [`blackrock_data/quality/`](blackrock_data/quality/) | Coverage, anomalies, and upstream validation records |
+| [`blackrock_data/config/project_config.json`](blackrock_data/config/project_config.json) | Source universe, date range, storage format, and checkpoint times |
+
+For enriched-panel feature definitions, read the [feature catalog](outputs/eda/05_feature_engineering/enriched_feature_catalog.csv) and [approved feature list](outputs/eda/05_feature_engineering/approved_enriched_daily_features.csv). The standalone template documents its own formulas and timing separately.
+
+Compact result tables, figures, fitted-model artifacts, and verification records are saved in the repository. **A clone does not contain every generated panel or row-level forecast.** Many large Parquet files, local databases, and prediction caches are Git-ignored and must be regenerated before fitting or rescoring. Reading saved results and rerunning a model have different prerequisites.
+
+The [generated-artifact inventory](outputs/generated_artifacts_not_committed.json) and [intraday publication inventory](outputs/intraday_publication_2026_11_16.json) record omissions from those research releases. Each study's README documents its inputs, outputs, fingerprints, and software versions.
+
+## Reproducing the analysis
+
+### Rebuild the enriched daily panel
+
+With the source files under `blackrock_data/` and the environment above installed:
+
+```bash
+.venv/bin/python scripts/reproduce_daily_panel.py
+```
+
+This executes original Notebook 05 with outputs redirected to `outputs/reproduction/01_daily_panel/`, producing `enriched_daily_panel.parquet` and validation records. It preserves the original `outputs/eda/05_feature_engineering/` artifacts. The [reconstruction guide](outputs/reproduction/01_daily_panel/README.md) explains the checks and data-treatment limits.
+
+Some later experiments accept a panel-path override:
+
+```bash
+export AUCTION_DAILY_PANEL="$PWD/outputs/reproduction/01_daily_panel/enriched_daily_panel.parquet"
+```
+
+This works with `challenger_utils.py` and the intraday sprint workflow; it is not a universal setting for every historical notebook. Other notebooks may expect `outputs/eda/05_feature_engineering/enriched_daily_panel.parquet`, which original Notebook 05 builds.
+
+### Choose a research branch
+
+| Goal | Route and dependencies |
+| --- | --- |
+| Audit the historical daily reference | After panel reconstruction, run `scripts/reconcile_saved_benchmarks.py`. See the [reconciliation guide](outputs/reproduction/02_benchmark_reconciliation/README.md) for required saved Notebook 09 forecasts and the Notebook 16 discrepancy. |
+| Reproduce the compact nonlinear audit | Run `scripts/reproduce_compact_nonlinear.py` after reconciliation; follow the [compact-rerun guide](outputs/reproduction/03_compact_nonlinear/README.md). This is distinct from the later tuned champion. |
+| Refit tuned daily models or extensions | Use original notebooks 16a–16h and the [daily experiments report](reports/daily_model_experiments/daily_model_experiments_report.md). They require the enriched panel and frozen Notebook 09 benchmark artifacts. Run 16a before 16f–16h, and 16f before 16g. |
+| Reproduce historical noon/15:30 studies | Follow the [15:30](outputs/experiments/19_intraday_1530/README.md) and [noon](outputs/experiments/20_intraday_noon/README.md) guides for daily-anchor prerequisites. The noon comparison reuses sample keys from the 15:30 stage. |
+| Try a new intraday model | Follow the [sprint setup and harness guide](notebooks/intraday_sprint/README.md), then run its harness-check notebook. This route rebuilds the tuned daily anchors and incumbent directly. |
+
+Historical audits can enforce exact input fingerprints. Saved manifests retain the original code paths and hashes from their research runs, including paths under the former `notebooks/` code layout. Use the recorded Git revision for exact historical source verification; a new run after this reorganization needs fresh audit records. Matching dimensions alone is insufficient. Scripts can also rewrite saved summaries under `outputs/`, so review the working-tree diff after a run.
+
+Original notebooks 16 and 16a–16h are generated by `scripts/build_notebook_16*.py`; edit the corresponding builder when changing their source. Builders still write to `notebooks/`. Shared helpers include [`modeling_utils.py`](src/auction_volume/modeling_utils.py), [`challenger_utils.py`](src/auction_volume/challenger_utils.py), and the regime, sequence, bias, and refit utilities beside them. The sprint harness, event router, and calendar features live under [`auction_volume.intraday_sprint`](src/auction_volume/intraday_sprint/). For 16a–16h, `CHALLENGER_SMOKE=1` uses small samples and separate `_smoke` output folders; those results check execution, not model selection.
+
+For example, regenerate a notebook from the repository root with `.venv/bin/python scripts/build_notebook_16a.py`, or `.venv/bin/python -m scripts.build_notebook_16a`. In notebook code, import helpers through the package:
+
+```python
+from auction_volume.modeling_utils import fit_preprocessor, forecast_metrics
+from auction_volume.intraday_sprint.intraday_harness import Harness
+```
+
+Local `.build/`, `.chart-data-*/`, plotting/Jupyter caches, and the root `tmp/` workspace are Git-ignored. Render previews under `output/pdf/` are ignored by image pattern; final PDFs, editable sources, and the research summaries under `outputs/` remain available for version control.
+
+After installing the package and EDA dependencies, run `.venv/bin/python -m unittest discover -s tests -v` for the package, helper, ignore-rule, and notebook-builder checks. Builders are tested in a temporary checkout so this check preserves saved analysis outputs.
+
+## Detailed studies and reports
+
+| Topic | References |
+| --- | --- |
+| Daily models, 16a–16h | [Report](reports/daily_model_experiments/daily_model_experiments_report.md): tuned LightGBM, CatBoost, regimes, neural networks, stock-bias corrections, and refit frequency |
+| Target definitions | [Target formulations](outputs/experiments/17_target_formulations/README.md), [ridge targets](outputs/experiments/21_ridge_target_definitions/README.md), and [full-feature growth comparison](outputs/experiments/22_full_feature_ridge_growth/README.md) |
+| Calibration and daily challengers | [Error diagnosis](outputs/experiments/18_error_diagnosis_calibration/README.md), [splines](outputs/experiments/21_spline_residual/README.md), [tail mixtures](outputs/experiments/22_tail_mixture/README.md), and [Tweedie/events](outputs/experiments/23_tweedie_and_rebalance/README.md) |
+| Intraday controls and robustness | [Research report](reports/intraday_progress_2026_11_16/intraday_research_report.md), [daily-only control](outputs/experiments/22_intraday_ridge_control/README.md), [ablation](outputs/experiments/23_intraday_feature_ablation/findings.md), and [shrinkage](outputs/experiments/24_intraday_shrinkage/findings.md) |
+| Intraday evaluation and pairing | [Frozen evaluation](outputs/experiments/25_frozen_intraday_evaluation/README.md), [quarterly audit](outputs/experiments/26_quarterly_intraday_audit/README.md), [anchor comparison](outputs/experiments/27_intraday_anchor_comparison/README.md), and [master audit](outputs/experiments/32_intraday_master_audit/README.md) |
+| Sequential updates | [Kalman study and decision](outputs/experiments/33_intraday_kalman/README.md) |
+| Execution-control research | [Literature/formulation memo](reports/optimal_control_literature_review_2026_11_18/research_memo.md) and [earlier simulation](outputs/experiments/24_execution_control/README.md) |
+| Earlier reconstruction and handoff | [Project progress report](reports/project_progress_2026_11_04/project_progress_report.md) |

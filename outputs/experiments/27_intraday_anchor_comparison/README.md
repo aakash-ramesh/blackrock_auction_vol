@@ -33,9 +33,9 @@ Use the model dependencies in `requirements-models.txt`. The hybrid stage uses
 Apple MPS when available.
 
 ```sh
-.venv/bin/python notebooks/compare_intraday_anchors.py tree
-.venv/bin/python notebooks/compare_intraday_anchors.py hybrid
-.venv/bin/python notebooks/compare_intraday_anchors.py compare
+.venv/bin/python scripts/compare_intraday_anchors.py tree
+.venv/bin/python scripts/compare_intraday_anchors.py hybrid
+.venv/bin/python scripts/compare_intraday_anchors.py compare
 ```
 
 The standalone runner uses the standard Notebook 05 panel, or the copy in the

@@ -47,4 +47,4 @@ Saved forecasts were checked for unique keys, completeness, nonnegative finite v
 
 ## Reproduce
 
-Use `.venv/bin/python notebooks/compare_target_formulations.py` with the macOS OpenMP library environment used in step 03. To rebuild only summaries/checks from existing forecasts, append `--summarize`. This reuses existing source data and samples; it does not change prior experiments.
+Use `.venv/bin/python scripts/compare_target_formulations.py` with the macOS OpenMP library environment used in step 03. To rebuild only summaries/checks from existing forecasts, append `--summarize`. This reuses existing source data and samples; it does not change prior experiments.

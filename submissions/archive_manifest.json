@@ -1,0 +1,18 @@
+{
+  "archive": "submissions/Closing_Auction_Final_Project.zip",
+  "archive_created": "2026-12-10",
+  "cleanup_verified": "2026-12-14",
+  "bytes": 165657803,
+  "sha256": "c29d01a83b7fdb997648df693c2769caca664a41c4560826574d4bec7b26d406",
+  "archive_root": "Closing_Auction_Final_Project",
+  "recorded_source_commit": "c7503e7175beee14d2905297de3e0de79bef62e7",
+  "source_note": "The original submission includes local deliverables beyond this source commit; the archive checksum identifies the complete frozen submission.",
+  "archive_files": 1719,
+  "internal_manifest_files_verified": 1718,
+  "expanded_files_matched": 1719,
+  "discarded_finder_metadata_files": 11,
+  "crc_check": "passed",
+  "expanded_copy": "submissions/final_project/",
+  "expanded_copy_removed": true,
+  "storage": "Existing local archive retained unchanged and ignored by Git; no external upload performed."
+}

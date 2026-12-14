@@ -9,9 +9,9 @@ if not panel.exists():
  ns['con']=duckdb.connect();ns['con'].execute("set threads=4");ns['con'].execute("set memory_limit='3GB'");ns['sql']=lambda q:ns['con'].execute(q).df()
  exec(''.join(n['cells'][3]['source']),ns);exec(''.join(n['cells'][5]['source']),ns)
 os.environ['AUCTION_DAILY_PANEL']=str(panel);sys.path.insert(0,str(ROOT/'notebooks'))
-import challenger_utils as cu
+from auction_volume import challenger_utils as cu
 import lightgbm as lgb
-from modeling_utils import fit_preprocessor,apply_preprocessor,forecast_metrics
+from auction_volume.modeling_utils import fit_preprocessor,apply_preprocessor,forecast_metrics
 reg=duckdb.sql("select date,regime_activity,regime_realized_vol,regime_auction_share_dev,regime_drawdown from read_parquet('outputs/experiments/29_regimes_neural_master_audit/hmm_features_2022.parquet')").df()
 features=list(reg.columns[1:]);plan=json.load(open('outputs/experiments/28_daily_booster_comparison/experiment_plan.json'));metrics=[]
 for yr in [2022,2023,2024,2025]:

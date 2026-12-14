@@ -309,14 +309,14 @@ All paths below are relative to the repository root. Original notebooks, raw inp
 
 | Stage | Entry point | Main output directory |
 | --- | --- | --- |
-| Daily panel reconstruction | notebooks/reproduce_daily_panel.py | outputs/reproduction/01_daily_panel |
-| Saved benchmark reconciliation | notebooks/reconcile_saved_benchmarks.py | outputs/reproduction/02_benchmark_reconciliation |
-| Compact nonlinear rerun | notebooks/reproduce_compact_nonlinear.py | outputs/reproduction/03_compact_nonlinear |
-| Target formulation comparison | notebooks/compare_target_formulations.py | outputs/experiments/17_target_formulations |
-| Error diagnosis and calibration | notebooks/diagnose_and_calibrate.py | outputs/experiments/18_error_diagnosis_calibration |
-| 15:30 update | notebooks/build_intraday_1530_update.py | outputs/experiments/19_intraday_1530 |
-| Noon update | notebooks/build_intraday_noon_update.py | outputs/experiments/20_intraday_noon |
-| Matched checkpoint comparison | notebooks/compare_intraday_times.py | outputs/experiments/20_intraday_noon |
+| Daily panel reconstruction | scripts/reproduce_daily_panel.py | outputs/reproduction/01_daily_panel |
+| Saved benchmark reconciliation | scripts/reconcile_saved_benchmarks.py | outputs/reproduction/02_benchmark_reconciliation |
+| Compact nonlinear rerun | scripts/reproduce_compact_nonlinear.py | outputs/reproduction/03_compact_nonlinear |
+| Target formulation comparison | scripts/compare_target_formulations.py | outputs/experiments/17_target_formulations |
+| Error diagnosis and calibration | scripts/diagnose_and_calibrate.py | outputs/experiments/18_error_diagnosis_calibration |
+| 15:30 update | scripts/build_intraday_1530_update.py | outputs/experiments/19_intraday_1530 |
+| Noon update | scripts/build_intraday_noon_update.py | outputs/experiments/20_intraday_noon |
+| Matched checkpoint comparison | scripts/compare_intraday_times.py | outputs/experiments/20_intraday_noon |
 
 The new experiment reader notebooks are 17_target_formulation_comparison.ipynb, 18_error_diagnosis_calibration.ipynb, 19_intraday_1530_update.ipynb and 20_intraday_noon_update.ipynb. Executed versions live in their output directories. Rebuilt feature and nonlinear notebooks are retained in the reproduction folders. Models, preprocessors, reconstruction settings, actual samples and forecast files make later verification possible without relying on notebook display state.
 
@@ -346,4 +346,4 @@ R6. outputs/experiments/19_intraday_1530/README.md, experiment_summary.json, int
 
 R7. outputs/experiments/20_intraday_noon/README.md, experiment_summary.json, intraday_comparison.csv, selected_hyperparameters.csv, checkpoint_time_comparison.csv, paired_checkpoint_time_bootstrap.csv, timing_alignment_checks.csv and full_checkpoint_availability_audit.csv.
 
-R8. notebooks/modeling_utils.py. Source definitions for transformation, imputation, encoding, ridge fitting and forecast metrics. New scripts retain additional stage specific chronological, prediction and reconstruction checks.
+R8. src/auction_volume/modeling_utils.py. Source definitions for transformation, imputation, encoding, ridge fitting and forecast metrics. New scripts retain additional stage specific chronological, prediction and reconstruction checks.

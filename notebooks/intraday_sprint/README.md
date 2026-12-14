@@ -12,15 +12,17 @@ against the incumbent (that anchor plus the annual 15:30 ridge, from master note
 The harness needs the regenerated incumbent files, which are not in Git (they are large). From the repository root:
 
 ```sh
-python3 -m venv .venv && .venv/bin/python -m pip install -r requirements-models.txt pyarrow
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-models.txt
+.venv/bin/python -m pip install --no-deps -e .
 .venv/bin/python -m ipykernel install --prefix "$PWD/.venv" --name auction-local
-.venv/bin/python notebooks/reproduce_daily_panel.py                 # daily panel, about 1 minute
+.venv/bin/python scripts/reproduce_daily_panel.py                 # daily panel, about 1 minute
 export AUCTION_DAILY_PANEL="$PWD/outputs/reproduction/01_daily_panel/enriched_daily_panel.parquet"
-.venv/bin/python notebooks/compare_intraday_anchors.py tree         # tuned daily LightGBM anchors, 2021–2025
-.venv/bin/python notebooks/compare_intraday_anchors.py compare      # checkpoint panel + incumbent ridge
+.venv/bin/python scripts/compare_intraday_anchors.py tree         # tuned daily LightGBM anchors, 2021–2025
+.venv/bin/python scripts/compare_intraday_anchors.py compare      # checkpoint panel + incumbent ridge
 ```
 
-`pyarrow` is needed for Parquet files but is not in `requirements-models.txt` yet. The `ipykernel` line registers
+`pyarrow` is included through `requirements-eda.txt`. The editable install exposes the shared `auction_volume` package. For the tested macOS environment and OpenMP setting, see the [root setup guide](../../README.md#setup). The `ipykernel` line registers
 the `auction-local` Jupyter kernel that `reproduce_daily_panel.py` expects. If that script fails with
 `No module named pip`, run `.venv/bin/python -m ensurepip` first. Do not run `reproduce_compact_nonlinear.py` or
 `diagnose_and_calibrate.py`: they check byte-for-byte fingerprints that a rebuilt panel never matches, and the
@@ -34,7 +36,7 @@ Then run `00_harness_check.ipynb` once. It must report that the harness reproduc
 ## Using it
 
 ```python
-from intraday_harness import Harness, leaderboard
+from auction_volume.intraday_sprint.intraday_harness import Harness, leaderboard
 
 h = Harness()                 # Harness(quick=True) scores 2024 only, for fast iteration
 for fold in h.folds():        # test years 2022, 2023, 2024 (development) and 2025 (confirmation)
@@ -96,7 +98,7 @@ A clean negative result is still a result. Record it with a clear `description`.
 
 ## Files
 
-- `intraday_harness.py`: the harness.
+- `src/auction_volume/intraday_sprint/intraday_harness.py`: the harness (path from the repository root).
 - `00_harness_check.ipynb`: proves the harness reproduces the incumbent; run it first.
 - `trackN_<topic>.ipynb`: one notebook per person.
 - `outputs/experiments/34_intraday_sprint/leaderboard.csv`: committed results table.
